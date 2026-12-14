@@ -1,5 +1,5 @@
-// Meu Ano com Deus 2027 — funciona sem internet. Versão 202612042100
-const CACHE='mlc-pt-202612042100';
+// Meu Ano com Deus 2027 — funciona sem internet. Versão 202612141201
+const CACHE='mlc-pt-202612141201';
 const BASE=['./','index.html','manifest.webmanifest','icone-192.png','icone-512.png','icone-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()));});
 // apaga só os caches antigos DESTE idioma (os outros idiomas têm caches próprios)

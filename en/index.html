@@ -381,7 +381,7 @@ select{width:100%;font:inherit;font-size:17px;font-weight:600;color:var(--titulo
 <body>
 <div id="app"></div><nav id="nav" aria-label="App sections"></nav><div id="toast" role="status" aria-live="polite"></div>
 <script>window.MLC_PREVIA=false;
-// Church calendar (United States, USCCB) — Nov 22, 2026 to Jan 31, 2027
+// Church calendar (United States, USCCB) — Nov 22, 2026 to Mar 31, 2027
 // Differences from the Brazilian calendar: Thanksgiving Day (11/26), Bl. Miguel Pro (11/23),
 // St. Elizabeth Ann Seton (1/4), St. John Neumann (1/5), St. André Bessette (1/6),
 // Day of Prayer for the Legal Protection of Unborn Children (1/22), St. Vincent and St. Marianne Cope (1/23).
@@ -391,7 +391,9 @@ window.TEMPOS = [
   {ini:"2026-11-29", fim:"2026-12-24", id:"advento", nome:"Advent", sub:"A time to wait for Jesus with a prepared heart", cor:"roxo"},
   {ini:"2026-12-25", fim:"2027-01-10", id:"natal", nome:"Christmas Season", sub:"God came to dwell among us", cor:"branco"},
   {ini:"2027-01-11", fim:"2027-02-09", id:"comum", nome:"Ordinary Time", sub:"Following Jesus day by day", cor:"verde"},
-  {ini:"2027-02-10", fim:"2027-03-27", id:"quaresma", nome:"Lent", sub:"Forty days of coming back to the heart of God", cor:"roxo"}
+  {ini:"2027-02-10", fim:"2027-03-24", id:"quaresma", nome:"Lent", sub:"Forty days of coming back to the heart of God", cor:"roxo"},
+  {ini:"2027-03-25", fim:"2027-03-27", id:"triduo", nome:"Easter Triduum", sub:"The three holiest days of the year", cor:"roxo"},
+  {ini:"2027-03-28", fim:"2027-05-16", id:"pascoa", nome:"Easter Season", sub:"Christ is risen, alleluia!", cor:"branco"}
 ];
 
 window.CAL = {
@@ -465,14 +467,73 @@ window.CAL = {
 "2027-01-28":{t:"St. Thomas Aquinas",g:"Memorial",cor:"branco",s:"St. Thomas Aquinas",b:"One of the Church’s greatest scholars, yet very humble. He prayed before he studied.",x:"Pray with your kids before homework."},
 "2027-01-29":{t:"Friday of the Third Week in Ordinary Time",cor:"verde",b:"The Kingdom of God grows like a tiny seed, even when we can’t see it.",x:"Don’t lose heart over fruit that hasn’t appeared yet: keep sowing."},
 "2027-01-30":{t:"Saturday of the Third Week in Ordinary Time",cor:"verde",b:"Jesus calms the storm. He is in your family’s boat.",x:"Give Jesus the “storm” of this week."},
-"2027-01-31":{t:"Fourth Sunday in Ordinary Time",g:"Sunday",cor:"verde",s:"St. John Bosco",b:"The Lord’s Day. St. John Bosco raised children with joy, reason and lots of love.",x:"Play with your kids today: joy teaches too."}
+"2027-01-31":{t:"Fourth Sunday in Ordinary Time",g:"Sunday",cor:"verde",s:"St. John Bosco",b:"The Lord’s Day. St. John Bosco raised children with joy, reason and lots of love.",x:"Play with your kids today: joy teaches too."},
+"2027-02-01":{t:"Monday of the Fourth Week in Ordinary Time",cor:"verde",b:"Jesus frees a tormented man and sends him back home to tell his family all that the Lord has done for him.",x:"Tell someone at home one good thing God did for you this week."},
+"2027-02-02":{t:"The Presentation of the Lord",g:"Feast",cor:"branco",b:"Mary and Joseph bring baby Jesus to the Temple. Old Simeon takes him in his arms and calls him a light for all the nations. Candles are blessed today, which is why it is also called Candlemas.",x:"Light a candle at dinner and offer each of your children to God, as Mary and Joseph offered Jesus."},
+"2027-02-03":{t:"Wednesday of the Fourth Week in Ordinary Time",cor:"verde",s:"St. Blaise; St. Ansgar",b:"St. Blaise was a bishop and, tradition says, a doctor. The Church remembers him with the blessing of throats, asking for health of body and kindness in our words.",x:"Ask St. Blaise to protect your family’s health, and let the words spoken at home be words of blessing."},
+"2027-02-04":{t:"Thursday of the Fourth Week in Ordinary Time",cor:"verde",b:"Jesus sends the disciples out two by two, carrying only what they need. Those who trust God travel light.",x:"Choose one thing your home has too much of and give it to someone in need."},
+"2027-02-05":{t:"St. Agatha",g:"Memorial",cor:"vermelho",s:"St. Agatha",b:"A young woman from Sicily who chose to stay faithful to Jesus rather than give in to threats. She is remembered as a protector of women.",x:"Pray today for a woman who is suffering and needs courage."},
+"2027-02-06":{t:"St. Paul Miki and Companions",g:"Memorial",cor:"vermelho",s:"St. Paul Miki and Companions",b:"Twenty-six Christians in Japan, boys among them, who gave their lives for Jesus while forgiving those who condemned them.",x:"Teach your children that forgiving is something strong people do."},
+"2027-02-07":{t:"Fifth Sunday in Ordinary Time",g:"Sunday",cor:"verde",b:"The Lord’s Day. Jesus heals Peter’s mother-in-law, and she gets up to serve. Early in the morning, he goes off to pray.",x:"Go to Mass as a family, and take a little time to pray before everyone wakes up."},
+"2027-02-08":{t:"Monday of the Fifth Week in Ordinary Time",cor:"verde",s:"St. Jerome Emiliani; St. Josephine Bakhita",b:"Bakhita was enslaved as a little girl in Sudan. She came to know Jesus, gained her freedom and became a religious sister full of kindness. She is the patron of victims of human trafficking.",x:"Pray for the children and women who still live without freedom."},
+"2027-02-09":{t:"Tuesday of the Fifth Week in Ordinary Time",cor:"verde",b:"God created man and woman in his image and saw that everything was very good. Lent begins tomorrow.",x:"Talk as a family about what each of you will offer God this Lent."},
+"2027-02-10":{t:"Ash Wednesday",cor:"roxo",b:"Lent begins: forty days to come back to the heart of God through prayer, fasting and almsgiving. The ashes remind us that we are small and deeply loved.",x:"A day of fasting (ages 18 to 59) and abstinence from meat (age 14 and up). Go to Mass and receive ashes."},
+"2027-02-11":{t:"Thursday after Ash Wednesday",cor:"roxo",s:"Our Lady of Lourdes",b:"Today is the World Day of the Sick. At Lourdes, Our Lady appeared to young Bernadette and called herself the Immaculate Conception.",x:"Call or text someone who is sick and tell them you are praying for them."},
+"2027-02-12":{t:"Friday after Ash Wednesday",cor:"roxo",b:"The fast that pleases God is sharing bread with the hungry and not closing our hearts to others.",x:"Fridays of Lent are days of abstinence from meat. How about setting aside what you save for a donation?"},
+"2027-02-13":{t:"Saturday after Ash Wednesday",cor:"roxo",b:"Jesus calls Levi, a tax collector, and eats with sinners. He came to call those who need healing.",x:"Invite someone who is lonely or far away to share a meal with you."},
+"2027-02-14":{t:"First Sunday of Lent",g:"Sunday",cor:"roxo",b:"Jesus goes into the desert, is tempted and wins. Then he proclaims: repent, and believe in the gospel.",x:"Go to Mass as a family and choose, together with the children, a small sacrifice for the week."},
+"2027-02-15":{t:"Monday of the First Week of Lent",cor:"roxo",b:"Whatever we do for one of the least of his brothers and sisters, Jesus says, we do for him. Jesus is in those in need.",x:"Set aside clothes or food to donate this week."},
+"2027-02-16":{t:"Tuesday of the First Week of Lent",cor:"roxo",b:"Jesus teaches the Our Father: prayer is not about many words; it is speaking from the heart to a Father who already knows what we need.",x:"Pray the Our Father very slowly with the children before bed."},
+"2027-02-17":{t:"Wednesday of the First Week of Lent",cor:"roxo",s:"The Seven Holy Founders of the Servite Order",b:"The city of Nineveh turned back to God after Jonah preached. It is never too late to start over with God.",x:"Ask someone at home to forgive you for something from this week."},
+"2027-02-18":{t:"Thursday of the First Week of Lent",cor:"roxo",b:"Ask and it will be given to you; seek and you will find; knock and the door will be opened. God is a Father who loves to give good things.",x:"Write down an important prayer request and place it before an image of Our Lady."},
+"2027-02-19":{t:"Friday of the First Week of Lent",cor:"roxo",b:"Before bringing our gift to the altar, Jesus asks us to go first and make peace with our brother or sister.",x:"Abstinence from meat. Make peace with someone, even if only with a message."},
+"2027-02-20":{t:"Saturday of the First Week of Lent",cor:"roxo",b:"Love your enemies and pray for those who persecute you. It is the love that looks most like God’s.",x:"Pray by name for a person you find difficult."},
+"2027-02-21":{t:"Second Sunday of Lent",g:"Sunday",cor:"roxo",b:"On the mountain, Jesus is transfigured before Peter, James and John, and the Father says: this is my beloved Son, listen to him.",x:"After Mass, ask each person in the family what Jesus said in today’s Gospel."},
+"2027-02-22":{t:"The Chair of St. Peter the Apostle",g:"Feast",cor:"branco",s:"St. Peter",b:"We celebrate the mission Jesus entrusted to Peter: to strengthen his brothers and sisters in faith. It is a day to pray for the Pope.",x:"Pray an Our Father, a Hail Mary and a Glory Be for the Pope and the Church."},
+"2027-02-23":{t:"Tuesday of the Second Week of Lent",cor:"roxo",s:"St. Polycarp",b:"Jesus teaches that the greatest is the one who serves. At home, whoever serves with love looks like him.",x:"Do a household chore today that usually belongs to someone else."},
+"2027-02-24":{t:"Wednesday of the Second Week of Lent",cor:"roxo",b:"Jesus speaks of his Passion and says that he came to serve and to give his life.",x:"Serve someone in your family cheerfully, without expecting thanks."},
+"2027-02-25":{t:"Thursday of the Second Week of Lent",cor:"roxo",b:"Those who trust in the Lord are like a tree planted beside the waters, unafraid when the heat comes.",x:"Give God a worry that is stealing your peace."},
+"2027-02-26":{t:"Friday of the Second Week of Lent",cor:"roxo",b:"Joseph, sold by his brothers, would later save the whole family. God can write straight with crooked lines.",x:"Abstinence from meat. Pray the Stations of the Cross at home or at your parish."},
+"2027-02-27":{t:"Saturday of the Second Week of Lent",cor:"roxo",b:"The parable of the prodigal son: the father runs, embraces and throws a party. He waits for each of us to come home.",x:"Look up your parish confession times and plan your Lenten confession."},
+"2027-02-28":{t:"Third Sunday of Lent",g:"Sunday",cor:"roxo",b:"Jesus cleanses the Temple. He wants our hearts free, like a house of prayer.",x:"Tidy up your home’s prayer corner together with the children."},
+"2027-03-01":{t:"Monday of the Third Week of Lent",cor:"roxo",b:"Naaman is healed when he humbly obeys and washes in the Jordan River. God works through simple things.",x:"Do something simple that God has been asking of you and you keep putting off."},
+"2027-03-02":{t:"Tuesday of the Third Week of Lent",cor:"roxo",b:"Peter asks how many times he must forgive. Jesus answers: seventy-seven times. In other words, always.",x:"Forgive an old hurt in your heart. If you like, write the name down and tear up the paper."},
+"2027-03-03":{t:"Wednesday of the Third Week of Lent",cor:"roxo",s:"St. Katharine Drexel",b:"Jesus did not come to abolish the Law but to fulfill it. St. Katharine Drexel, an heiress from Philadelphia, gave her whole fortune to open schools for Native American and Black children.",x:"Teach the children the Ten Commandments in a simple way."},
+"2027-03-04":{t:"Thursday of the Third Week of Lent",cor:"roxo",s:"St. Casimir",b:"Listen to my voice, says the Lord. Lent is a time to listen more.",x:"Turn off the TV and phones for an hour and talk as a family."},
+"2027-03-05":{t:"Friday of the Third Week of Lent",cor:"roxo",b:"The first commandment: love God with all your heart, and your neighbor as yourself.",x:"Abstinence from meat. Visit or call an elderly person."},
+"2027-03-06":{t:"Saturday of the Third Week of Lent",cor:"roxo",b:"The Pharisee boasts; the tax collector only says: O God, be merciful to me a sinner. God hears the humble heart.",x:"Repeat the tax collector’s prayer several times throughout the day."},
+"2027-03-07":{t:"Fourth Sunday of Lent (Laetare Sunday)",g:"Sunday",cor:"rosa",b:"Easter is getting close! God so loved the world that he gave his only Son. Purple turns to rose for joy.",x:"Make Sunday lunch a little special and thank God together for his love."},
+"2027-03-08":{t:"Monday of the Fourth Week of Lent",cor:"roxo",s:"St. John of God",b:"A royal official trusts the word of Jesus, and his son is healed.",x:"Thank God for the women in your life and pray for the mothers who are tired."},
+"2027-03-09":{t:"Tuesday of the Fourth Week of Lent",cor:"roxo",s:"St. Frances of Rome",b:"St. Frances of Rome was a wife and mother who cared for the poor of Rome. She showed that we can become saints while caring for our homes.",x:"Offer God today’s household tasks, one by one."},
+"2027-03-10":{t:"Wednesday of the Fourth Week of Lent",cor:"roxo",b:"Can a mother forget her infant? Even should she forget, says the Lord, I will never forget you. The novena to St. Joseph begins today.",x:"Begin the Novena to St. Joseph today (Pray tab) so it ends on the eve of his feast."},
+"2027-03-11":{t:"Thursday of the Fourth Week of Lent",cor:"roxo",b:"Moses intercedes for the people, and God shows mercy. A mother’s prayer for her children is powerful.",x:"Pray for each child by name, asking a specific grace for each one."},
+"2027-03-12":{t:"Friday of the Fourth Week of Lent",cor:"roxo",b:"Many want to arrest Jesus, but his hour has not yet come. He walks in peace, in the Father’s hands.",x:"Abstinence from meat. Pray the Stations of the Cross and give Jesus one of your fears."},
+"2027-03-13":{t:"Saturday of the Fourth Week of Lent",cor:"roxo",b:"The guards come back saying that no one has ever spoken like this man. The word of Jesus touches open hearts.",x:"Read tomorrow’s Gospel with your family and talk about it."},
+"2027-03-14":{t:"Fifth Sunday of Lent",g:"Sunday",cor:"roxo",b:"Unless a grain of wheat falls to the ground and dies, it remains just a grain; but if it dies, it produces much fruit. To love is to give ourselves.",x:"Plant a bean on cotton together and watch it grow until Easter."},
+"2027-03-15":{t:"Monday of the Fifth Week of Lent",cor:"roxo",b:"Jesus does not condemn the woman everyone wanted to stone: neither do I condemn you; go, and from now on do not sin any more.",x:"Trade one criticism for a word of mercy today."},
+"2027-03-16":{t:"Tuesday of the Fifth Week of Lent",cor:"roxo",b:"In the desert, whoever looked at the bronze serpent was healed. Looking at Jesus on the cross heals the heart.",x:"Place a crucifix where everyone can see it and explain to the children what it means."},
+"2027-03-17":{t:"Wednesday of the Fifth Week of Lent",cor:"roxo",s:"St. Patrick",b:"The truth will set you free. Three young men in the fiery furnace stay firm in faith, and God protects them. Today is also St. Patrick’s Day.",x:"Pray for the young people in your family, that they may stand firm in faith."},
+"2027-03-18":{t:"Thursday of the Fifth Week of Lent",cor:"roxo",s:"St. Cyril of Jerusalem",b:"God makes a covenant with Abraham and promises he will be the father of many nations. God keeps his promises. Tomorrow is the solemnity of St. Joseph!",x:"Finish the St. Joseph novena today and plan a little surprise for the dad of the house."},
+"2027-03-19":{t:"St. Joseph, Spouse of the Blessed Virgin Mary",g:"Solemnity",cor:"branco",s:"St. Joseph",b:"The just and quiet man who cared for Jesus and Mary. He is patron of the universal Church, of families and of fathers.",x:"Consecrate your home to St. Joseph and pray for the fathers and grandfathers in your family."},
+"2027-03-20":{t:"Saturday of the Fifth Week of Lent",cor:"roxo",b:"God promises to gather his people and make a covenant of peace with them. Holy Week begins tomorrow.",x:"Get ready for tomorrow’s procession with palms, together with the children."},
+"2027-03-21":{t:"Palm Sunday of the Passion of the Lord",g:"Sunday",cor:"vermelho",b:"Jesus enters Jerusalem riding a colt, and the people cry out: Hosanna! Holy Week begins, the most important week of the year.",x:"Bring palms to Mass, and at home place the blessed palms behind the crucifix."},
+"2027-03-22":{t:"Monday of Holy Week",cor:"roxo",b:"In Bethany, Mary anoints the feet of Jesus with very costly perfume. True love does not keep count.",x:"Do something “extravagant” out of love for someone in your family."},
+"2027-03-23":{t:"Tuesday of Holy Week",cor:"roxo",b:"At the Supper, Jesus foretells Judas’ betrayal and Peter’s denial. Even so, he keeps loving to the end.",x:"Pray for those who are far from Jesus, without judging them."},
+"2027-03-24":{t:"Wednesday of Holy Week",cor:"roxo",b:"Judas sells Jesus for thirty pieces of silver. The disciples prepare the Passover. The Easter Triduum begins tomorrow.",x:"Go to confession before Easter if you haven’t yet, and plan your week to take part in the liturgies."},
+"2027-03-25":{t:"Holy Thursday",g:"Easter Triduum",cor:"branco",b:"In the evening, the Mass of the Lord’s Supper: Jesus washes his disciples’ feet and gives us the Eucharist and the priesthood. This year the Annunciation of the Lord moves to April 5.",x:"Before dinner, wash (or gently dry) the hands or feet of each child, as Jesus did, and pray together."},
+"2027-03-26":{t:"Good Friday of the Passion of the Lord",g:"Easter Triduum",cor:"vermelho",b:"Jesus dies on the cross out of love for us. It is the only day of the year without Mass: the Church celebrates the Lord’s Passion and venerates the Cross.",x:"A day of fasting and abstinence from meat. At 3 p.m., keep a minute of silence as a family before the crucifix."},
+"2027-03-27":{t:"Holy Saturday",g:"Easter Triduum",cor:"roxo",b:"A day of silence at the tomb, waiting with Mary. At night, the Easter Vigil, the mother of all vigils, proclaims: He is risen!",x:"Go to the Easter Vigil and get the house ready for the feast: flowers, a white tablecloth and a lit candle."},
+"2027-03-28":{t:"Easter Sunday of the Resurrection of the Lord",g:"Solemnity",cor:"branco",b:"Christ is risen, alleluia! Death does not have the last word. It is the greatest feast of the year.",x:"Go to Mass and share a festive meal. Tell each person: “Jesus is alive!”"},
+"2027-03-29":{t:"Monday within the Octave of Easter",g:"Solemnity",cor:"branco",b:"For eight days, the Church celebrates Easter as one great Sunday. The women run to announce that Jesus is alive.",x:"Send an Easter message to the people you love: “He is alive!”"},
+"2027-03-30":{t:"Tuesday within the Octave of Easter",g:"Solemnity",cor:"branco",b:"Mary Magdalene weeps at the tomb until she hears Jesus call her by name. He knows your name too.",x:"Tell each of your children, by name, that Jesus loves them."},
+"2027-03-31":{t:"Wednesday within the Octave of Easter",g:"Solemnity",cor:"branco",b:"On the road to Emmaus, Jesus walks with two sad disciples and is recognized in the breaking of the bread.",x:"Take a family walk and finish with a shared snack and a prayer."}
 };
 
 // Dates shown on the calendar as “coming soon” (content arrives with the update)
 window.CAL_FUTURO = {
-"2027-02-02":"The Presentation of the Lord",
-"2027-02-10":"Ash Wednesday: Lent begins",
-"2027-02-11":"Our Lady of Lourdes"
+"2027-04-04":"Second Sunday of Easter (Divine Mercy Sunday)",
+"2027-04-05":"The Annunciation of the Lord (transferred)",
+"2027-04-25":"St. Mark, Evangelist"
 };
 
 // My moment with God — 5 minutes a day
@@ -548,7 +609,66 @@ window.MOMENTO = {
 "2027-01-28":{v:"Is a lamp brought in to be placed under a bushel basket or under a bed, and not to be placed on a lampstand?",r:"Mk 4:21",p:"Your faith is not meant to stay hidden. It lights up the whole house.",q:"How can I let God’s light shine at home today?",o:"Lord, may my life be a lamp that stays lit in my home."},
 "2027-01-29":{v:"and the seed would sprout and grow, he knows not how.",r:"Mk 4:27",p:"God works quietly in our children’s hearts, even when we see no results.",q:"For which child (or person) do I need to keep trusting?",o:"Lord, I trust your quiet work in the hearts of those I love."},
 "2027-01-30":{v:"Why are you terrified? Do you not yet have faith?",r:"Mk 4:40",p:"Jesus was in the boat the whole time. He is in your family’s boat too.",q:"What storm am I facing right now?",o:"Jesus, calm the storms in my home. I know you are with me."},
-"2027-01-31":{v:"Blessed are the meek, for they will inherit the land.",r:"Mt 5:5",p:"Meekness is not weakness. It is strength with gentleness, the kind that changes the mood of a home.",q:"At what time of day do I most need meekness?",o:"Jesus, meek and humble of heart, make my heart like unto thine."}
+"2027-01-31":{v:"Blessed are the meek, for they will inherit the land.",r:"Mt 5:5",p:"Meekness is not weakness. It is strength with gentleness, the kind that changes the mood of a home.",q:"At what time of day do I most need meekness?",o:"Jesus, meek and humble of heart, make my heart like unto thine."},
+"2027-02-01":{v:"Go home to your family and announce to them all that the Lord in his pity has done for you.",r:"Mk 5:19",p:"Jesus didn’t send that man far away. He sent him back home. The first place to share God’s love is inside our own home.",q:"What has God done for me that my family doesn’t know yet?",o:"Lord, may my home come to know your mercy through my life."},
+"2027-02-02":{v:"for my eyes have seen your salvation…",r:"Lk 2:30",p:"Simeon waited his whole life and recognized Jesus in a baby held in his mother’s arms. God reveals himself in the simple things of everyday life.",q:"Where have my eyes stopped seeing God this week?",o:"Jesus, light of the nations, shine in my home and open my eyes to see you."},
+"2027-02-03":{v:"Is he not the carpenter, the son of Mary…",r:"Mk 6:3",p:"In Nazareth they knew Jesus so well that they couldn’t see who he really was. Sometimes familiarity keeps us from seeing the grace that is right next to us.",q:"Who in my home have I stopped looking at with wonder?",o:"Lord, renew the way I see the people I live with."},
+"2027-02-04":{v:"He summoned the Twelve and began to send them out two by two",r:"Mk 6:7",p:"No one was sent out alone. In the mission of raising children and caring for a home, God also places people beside us.",q:"Who can I share the weight I’ve been carrying alone with?",o:"Lord, thank you for the people who walk with me. Teach me to ask for help."},
+"2027-02-05":{v:"Let mutual love continue.",r:"Heb 13:1",p:"Love in a family doesn’t keep itself going. It continues when we tend it a little every day.",q:"What simple gesture could strengthen the love in my home today?",o:"Lord, guard the love in my family and let it continue."},
+"2027-02-06":{v:"Come away by yourselves to a deserted place and rest a while.",r:"Mk 6:31",p:"Jesus cares about his friends’ tiredness. Resting is also a way of trusting God.",q:"What do I need to rest from this week?",o:"Jesus, I come to you tired. Give me your rest."},
+"2027-02-07":{v:"Rising very early before dawn, he left and went off to a deserted place, where he prayed.",r:"Mk 1:35",p:"Even with so many people needing him, Jesus kept time alone with the Father. Prayer was the strength of his day.",q:"When is my quiet moment with God each day?",o:"Father, teach me to begin my day with you, even if only for a few minutes."},
+"2027-02-08":{v:"Then God said: Let there be light, and there was light.",r:"Gn 1:3",p:"The first thing God created was light. Wherever there is darkness in your life, he keeps saying: let there be light.",q:"Where do I need God’s light this week?",o:"Lord, speak over my life and my home: let there be light!"},
+"2027-02-09":{v:"God created mankind in his image; in the image of God he created them; male and female he created them.",r:"Gn 1:27",p:"Every person in your home carries the image of God. That changes the way we speak, correct and love.",q:"What would it look like to treat each person in my family as God’s image?",o:"Lord, let me see your face in each person in my home."},
+"2027-02-10":{v:"return to me with your whole heart…",r:"Jl 2:12",p:"Lent begins with an invitation, not a demand. God doesn’t ask for perfection: he asks for your whole heart back.",q:"What has been taking God’s place in my heart?",o:"Lord, I come back to you. Receive my heart this Lent."},
+"2027-02-11":{v:"Choose life, then…",r:"Dt 30:19",p:"Every day we make small choices: the words we say, the time we give, the forgiveness we offer. Choosing life is choosing love.",q:"What life-giving choice can I make at home today?",o:"Lord, help me choose life and love in every small decision."},
+"2027-02-12":{v:"Is it not sharing your bread with the hungry…",r:"Is 58:7",p:"The fast that pleases God isn’t just going without food. It is opening our hands and hearts to those in need.",q:"With whom can I share something this Lent?",o:"Lord, may my fasting become bread for the hungry."},
+"2027-02-13":{v:"I have not come to call the righteous to repentance but sinners.",r:"Lk 5:32",p:"Jesus doesn’t wait for us to be perfect before coming close. He comes right to where our wounds are.",q:"What part of my life am I still hiding from Jesus?",o:"Jesus, physician of my soul, I show you my wounds."},
+"2027-02-14":{v:"Repent, and believe in the gospel.",r:"Mk 1:15",p:"To repent is to turn our face toward God. It isn’t a giant leap; it’s one step at a time, every day.",q:"What small step of conversion do I want to take this week?",o:"Lord, I want to believe in your gospel and turn my face toward you."},
+"2027-02-15":{v:"Amen, I say to you, whatever you did for one of these least brothers of mine, you did for me.",r:"Mt 25:40",p:"Every diaper changed, every plate served, every visit to someone sick: Jesus receives it all as done to him.",q:"In whom is Jesus waiting for me today?",o:"Jesus, help me recognize you and serve you in those who need me."},
+"2027-02-16":{v:"Your Father knows what you need before you ask him.",r:"Mt 6:8",p:"Praying isn’t informing God. He already knows. Praying is resting in the arms of the One who cares for us.",q:"What do I want to hand over to the Father today, with trust?",o:"Our Father, I rest in you. You know what my family needs."},
+"2027-02-17":{v:"When God saw by their actions how they turned from their evil way…",r:"Jon 3:10",p:"Nineveh changed its ways, and God turned from punishment to mercy. It is never too late to begin again.",q:"Which path do I want to turn back from?",o:"Lord, I begin again today. Look on me with mercy."},
+"2027-02-18":{v:"Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.",r:"Mt 7:7",p:"Jesus teaches us to keep praying. The Father always answers, even when the answer is different from what we asked.",q:"What grace have I given up asking for?",o:"Father, I knock at your door again with a daughter’s trust."},
+"2027-02-19":{v:"go first and be reconciled with your brother…",r:"Mt 5:24",p:"For Jesus, peace with a brother or sister comes even before an offering at the altar. Reconciliation makes room for God at home.",q:"With whom do I need to make peace?",o:"Lord, give me the humility to take the first step toward reconciliation."},
+"2027-02-20":{v:"love your enemies, and pray for those who persecute you…",r:"Mt 5:44",p:"Praying for those who hurt us is the first step to healing our hearts. We don’t need to feel it; we only need to decide.",q:"Who is hard for me to pray for today?",o:"Lord, I give you the person who hurt me. Bless them and heal my heart."},
+"2027-02-21":{v:"This is my beloved Son. Listen to him.",r:"Mk 9:7",p:"The Father asks only one thing: listen to Jesus. Among so many voices, his is the one that brings peace.",q:"Which voices have been louder than Jesus’ voice in my life?",o:"Jesus, beloved Son of the Father, I want to listen to you."},
+"2027-02-22":{v:"you are Peter, and upon this rock I will build my church…",r:"Mt 16:18",p:"Jesus chose a fragile man, who would one day deny him, to be the rock of the Church. God builds with what we are.",q:"How can I be a firm rock of faith for my family?",o:"Lord, bless the Pope and make our family firm in the faith of the Church."},
+"2027-02-23":{v:"The greatest among you must be your servant.",r:"Mt 23:11",p:"In God’s way of seeing, to serve is to reign. Whoever serves their family with love is very close to the heart of Jesus.",q:"How can I serve today with joy, not as a burden?",o:"Jesus, who made yourself the servant of all, give me a heart that serves with joy."},
+"2027-02-24":{v:"the Son of Man did not come to be served but to serve and to give his life",r:"Mt 20:28",p:"Jesus made himself small out of love. A mother’s greatness is also found in the thousand small gifts of herself that no one sees.",q:"What hidden gift can I offer God today?",o:"Lord, receive my hidden sacrifices as a prayer."},
+"2027-02-25":{v:"Blessed are those who trust in the LORD; the LORD will be their trust.",r:"Jer 17:7",p:"Whoever trusts in God is like a tree planted beside the waters: even in drought it keeps bearing fruit.",q:"What have I been trusting more than God?",o:"Lord, I plant my roots in you. You are my hope."},
+"2027-02-26":{v:"The stone that the builders rejected has become the cornerstone…",r:"Mt 21:42",p:"What the world rejects, God turns into a foundation. No pain handed over to him is ever wasted.",q:"What rejection am I still carrying that I can give to Jesus?",o:"Jesus, cornerstone, hold up my life and my home."},
+"2027-02-27":{v:"While he was still a long way off, his father caught sight of him, and was filled with compassion. He ran to his son, embraced him and kissed him.",r:"Lk 15:20",p:"The father doesn’t wait for his son to reach the door. He runs. That is how God is with you, every time you come back.",q:"What keeps me from returning to the Father’s embrace?",o:"Dear Father, I’m coming home. Thank you for running to meet me."},
+"2027-02-28":{v:"stop making my Father’s house a marketplace.",r:"Jn 2:16",p:"Jesus wants our hearts to be a house of prayer, not a place of noise and bargaining. Lent is a time for an inner spring cleaning.",q:"What do I need to clear out of my heart so God has room?",o:"Lord, purify my heart and make it your home."},
+"2027-03-01":{v:"no prophet is accepted in his own native place.",r:"Lk 4:24",p:"Sometimes it’s hardest to be a light right at home. Jesus knows that pain and walks with us.",q:"Where do I feel misunderstood in my faith?",o:"Jesus, give me patience and love to live my faith even when I’m not understood."},
+"2027-03-02":{v:"I say to you, not seven times but seventy-seven times.",r:"Mt 18:22",p:"God’s forgiveness has no limit, and he invites us to forgive the same way. Forgiveness frees the one who forgives first.",q:"What hurt do I keep counting and recounting?",o:"Lord, teach me to forgive as you forgive me, without keeping score."},
+"2027-03-03":{v:"I have come not to abolish but to fulfill.",r:"Mt 5:17",p:"God’s commandments are not a prison. They are the path to a full and free life.",q:"Which commandment have I been living only halfway?",o:"Lord, may your law be joy and a path for me and my family."},
+"2027-03-04":{v:"Whoever is not with me is against me, and whoever does not gather with me scatters.",r:"Lk 11:23",p:"We can’t follow Jesus halfway. Being with him means choosing, every day, which side our heart is on.",q:"In what area of my life am I divided?",o:"Jesus, I want to be with you for real, completely."},
+"2027-03-05":{v:"You shall love the Lord your God with all your heart, with all your soul, with all your mind, and with all your strength.",r:"Mk 12:30",p:"Loving God with all your heart means letting him into everything: the kitchen, the job, the bills, the tiredness.",q:"What part of my day still doesn’t belong to God?",o:"Lord, I love you. May my whole day be for you."},
+"2027-03-06":{v:"O God, be merciful to me a sinner.",r:"Lk 18:13",p:"The shortest prayer can be the truest. God loves a humble heart that admits it needs him.",q:"Do I come before God full of myself, or with empty hands?",o:"O God, be merciful to me."},
+"2027-03-07":{v:"For God so loved the world that he gave his only Son…",r:"Jn 3:16",p:"On this Sunday of joy, the Church recalls the reason for all our hope: we are loved so much that God gave his Son.",q:"Do I truly believe that I am loved like this?",o:"Father, thank you for loving me so much. May I live from this joy."},
+"2027-03-08":{v:"You may go; your son will live.",r:"Jn 4:50",p:"The father believed the word of Jesus and went home before seeing anything yet. Faith walks before it sees.",q:"For which child (or person) do I need to believe before I see?",o:"Jesus, I believe your word about my family, even before I see."},
+"2027-03-09":{v:"Do you want to be well?",r:"Jn 5:6",p:"Jesus asks a man who had been ill for 38 years if he wants to be well. Sometimes we get so used to pain that we forget to long for healing.",q:"What wound have I gotten used to carrying?",o:"Jesus, I want to be healed. Touch what I no longer even ask for."},
+"2027-03-10":{v:"Can a mother forget her infant, … Even should she forget, I will never forget you.",r:"Is 49:15",p:"God uses a mother’s love to speak about his own love. He never forgets you, not even on your hardest day.",q:"When have I felt forgotten by God?",o:"Lord, thank you for never forgetting me."},
+"2027-03-11":{v:"So the LORD changed his mind about the punishment he had threatened to inflict on his people.",r:"Ex 32:14",p:"Moses’ prayer changed his people’s story. A mother’s prayer changes her family’s story too.",q:"For whom do I need to intercede more insistently?",o:"Lord, hear my prayer for my family."},
+"2027-03-12":{v:"but no one laid a hand upon him, because his hour had not yet come.",r:"Jn 7:30",p:"Nothing happens outside God’s timing. He holds our lives in his hands, even when everything seems out of control.",q:"What do I need to leave in God’s timing?",o:"Father, I trust your timing. My life is in your hands."},
+"2027-03-13":{v:"Never before has anyone spoken like this one.",r:"Jn 7:46",p:"The guards went to arrest Jesus and came back moved by his words. His word has the power to change hearts.",q:"Which word of Jesus has touched me most this Lent?",o:"Jesus, may your words live in my heart and in my home."},
+"2027-03-14":{v:"unless a grain of wheat falls to the ground and dies, it remains just a grain of wheat; but if it dies, it produces much fruit.",r:"Jn 12:24",p:"Every sacrifice made out of love is a seed. What we give to God is not lost: it bears fruit.",q:"What sacrifice am I making that still weighs on me?",o:"Lord, may my sacrifices be seeds of life."},
+"2027-03-15":{v:"Neither do I condemn you. Go, [and] from now on do not sin any more.",r:"Jn 8:11",p:"Jesus doesn’t ignore sin, but he looks at the person with mercy and gives a new chance.",q:"What do I still condemn myself for, even after being forgiven?",o:"Jesus, thank you for the new chance. Help me begin again."},
+"2027-03-16":{v:"When you lift up the Son of Man, then you will realize that I AM…",r:"Jn 8:28",p:"On the cross we see who Jesus really is: love that goes all the way for us.",q:"What does the cross of Jesus tell me about his love for me?",o:"Jesus, lifted up on the cross, draw my heart to you."},
+"2027-03-17":{v:"If you remain in my word, you will truly be my disciples, and you will know the truth, and the truth will set you free.",r:"Jn 8:31-32",p:"The truth of Jesus doesn’t imprison; it sets free. Remaining in his word is finding inner freedom.",q:"What lie about myself do I need to be set free from?",o:"Jesus, Truth that sets us free, teach me to remain in your word."},
+"2027-03-18":{v:"whoever keeps my word will never see death.",r:"Jn 8:51",p:"Jesus’ promise goes beyond this life. Whoever keeps his word already begins to live eternal life here.",q:"How have I been keeping God’s word in my day?",o:"Lord, may I keep your word in my heart like a treasure."},
+"2027-03-19":{v:"Joseph, son of David, do not be afraid to take Mary your wife into your home.",r:"Mt 1:20",p:"Joseph didn’t understand everything, but he trusted and welcomed. His quiet faith protected Jesus and Mary.",q:"What is God asking me to welcome, even without understanding it all?",o:"St. Joseph, guard my family as you guarded the Holy Family."},
+"2027-03-20":{v:"I will make a covenant of peace with them",r:"Ez 37:26",p:"God wants to gather what is scattered and bring peace. Holy Week begins tomorrow, the week of the greatest love.",q:"What in my home needs peace?",o:"Lord, make a covenant of peace with my family."},
+"2027-03-21":{v:"Hosanna! Blessed is he who comes in the name of the Lord!",r:"Mk 11:9",p:"The same crowd that shouted “Hosanna” later shouted “Crucify him.” This week, we want to stay faithful to Jesus to the end.",q:"How do I want to live this Holy Week?",o:"Blessed are you, Jesus, who come. Stay with me this holy week."},
+"2027-03-22":{v:"the house was filled with the fragrance of the oil.",r:"Jn 12:3",p:"Mary of Bethany’s gesture filled the whole house with fragrance. A sincere act of love changes the atmosphere of a home.",q:"What “fragrance” can I leave in my home today?",o:"Jesus, receive my love without measure and fill my home with your fragrance."},
+"2027-03-23":{v:"Will you lay down your life for me?",r:"Jn 13:38",p:"Peter promised a lot and then fell. Jesus knew his weakness and loved him anyway.",q:"Where do I promise a lot and follow through little?",o:"Jesus, you know my weakness. Hold me up with your love."},
+"2027-03-24":{v:"The Lord GOD is my help, therefore I am not disgraced…",r:"Is 50:7",p:"Jesus faced his Passion trusting the Father. In our sufferings, he is our strength.",q:"What difficulty do I need to face leaning on God?",o:"Lord, you are my help. Don’t let me lose heart."},
+"2027-03-25":{v:"He loved his own in the world and he loved them to the end.",r:"Jn 13:1",p:"Jesus washes his disciples’ feet and gives himself in the Eucharist. His love has no end and becomes service.",q:"Whose feet is Jesus asking me to wash today?",o:"Jesus, who loved us to the end, teach me to love by serving."},
+"2027-03-26":{v:"It is finished.",r:"Jn 19:30",p:"On the cross, Jesus completes the work of love. Everything needed to save us, he has done.",q:"What do I want to leave at the foot of the cross today?",o:"Jesus, I adore you and I thank you. By your cross you saved the world, and me."},
+"2027-03-27":{v:"Do not be amazed! You seek Jesus of Nazareth, the crucified. He has been raised…",r:"Mk 16:6",p:"Saturday is a day of silence and waiting, beside Mary. But the night ends with the most beautiful announcement in history.",q:"What hope do I keep in my heart, even in the silence?",o:"Mary, Mother of hope, wait with me for the light of the Resurrection."},
+"2027-03-28":{v:"he saw and believed.",r:"Jn 20:8",p:"John saw the empty tomb and believed. That is Easter: believing that love has conquered death and that Jesus is alive.",q:"What changes in my life because Jesus is alive?",o:"Risen Jesus, alleluia! Fill my home with the joy of Easter."},
+"2027-03-29":{v:"And behold, Jesus met them on their way and greeted them.",r:"Mt 28:9",p:"The first word of the risen Jesus to the women was an invitation to joy. Easter is a joy no one can take from us.",q:"How can I spread the joy of Easter today?",o:"Jesus, may I live and share the joy of your Resurrection."},
+"2027-03-30":{v:"Mary!",r:"Jn 20:16",p:"Mary Magdalene recognized Jesus when he called her by name. He knows you and calls you by name too.",q:"How do I respond when Jesus calls me?",o:"Jesus, I hear your voice calling my name. Here I am."},
+"2027-03-31":{v:"Were not our hearts burning [within us] while he spoke to us on the way and opened the scriptures to us?",r:"Lk 24:32",p:"Jesus walked with the sad disciples without their noticing. He walks with you too, even on hard days.",q:"On which road do I need to notice that Jesus is with me?",o:"Stay with us, Lord, for it is nearly evening. Walk with my family."}
 };
 
 // For days that do not have their own content yet (they arrive with updates)
@@ -2122,6 +2242,466 @@ ora:"Lord, thank you that your mercy is new every morning. Give me the grace to 
 for(var i=0;i<PLANOS.length;i++){if(PLANOS[i].id==="paciencia14"){PLANOS[i].d=D;PLANOS[i].resumo="Two weeks of small steps to trade yelling for calm, with the help of God’s grace. Each day brings a reading explained, a meditation, a space to write and a practical challenge with your kids.";}}
 })();
 
+// Lent and Easter plans (Feb-Apr 2027): full version
+(function(){ var P={};
+P.quaresma40={ini:"2027-02-10",resumo:"From Ash Wednesday to the Easter Vigil, one step a day following the readings of the Church: the reading explained, a meditation, a question for your heart, a family challenge (prayer, fasting and charity) and a prayer. The forty days of Lent, with the Sundays and the Easter Triduum.",d:[
+{t:"Coming back with your whole heart",cel:"Ash Wednesday",
+aviso:"A day of fasting and abstinence from meat. Go to Mass and receive ashes.",
+tipo:"first reading",ref:"Jl 2:12-18",v:"Rend your hearts, not your garments, and return to the LORD, your God…",
+exp:"The prophet Joel calls the whole people, from the elders to nursing infants, to return to God with fasting, weeping and prayer. But he warns: it is no use tearing your clothes on the outside, as people did as a sign of mourning. It is the heart that needs to open. In the Gospel (Mt 6:1-6, 16-18), Jesus speaks of the three practices of Lent: almsgiving, prayer and fasting, done in secret, for the Father alone.",
+med:["Lent doesn’t begin with a list of rules. It begins with a loving invitation: come back. God knows we get distracted, rush around and leave faith for later. And he doesn’t scold: he calls us back.","The ashes on our foreheads tell two truths. We are small, made from dust. And we are deeply loved, because that dust received the breath of God. These forty days are for remembering both."],
+perg:"Where has my heart wandered, and what do I want to offer God this Lent?",
+des:"Make a family “Lent box”: a shoebox wrapped in purple paper. Each person writes on a slip of paper one sacrifice (sweets, phone time, complaining) and one act of charity. The box stays in your prayer corner until Easter.",
+ora:"Lord, I come back to you with my whole heart. Receive these forty days and make them a path of love all the way to Easter. Amen."},
+
+{t:"Choosing life every day",cel:"Thursday after Ash Wednesday",
+tipo:"first reading",ref:"Dt 30:15-20",v:"Choose life, then, that you and your descendants may live…",
+exp:"Before the people enter the Promised Land, Moses sets two roads before them: life and prosperity, or death and doom. Choosing life means loving the Lord, listening to his voice and holding fast to him. In the Gospel (Lk 9:22-25), Jesus says that whoever wishes to follow him must take up his cross daily.",
+med:["Notice that Moses speaks of “you and your descendants.” Our choices don’t stay with us: they pass on to our children. A mother who prays teaches prayer without saying a word.","The daily cross is nothing extraordinary. It is patience during a meltdown, tiredness offered up, a yes said with love. Small life-giving choices, repeated, become a path."],
+perg:"What small daily choice could fill my home with more life?",
+des:"At the table, let each person share one good choice they made today (sharing, helping, obeying, being patient). Put a pebble in a jar for each choice this week.",
+ora:"Lord, help me choose life in every small decision today, for myself and for my children. Amen."},
+
+{t:"The fast that pleases God",cel:"Friday after Ash Wednesday",
+aviso:"Friday of Lent: a day of abstinence from meat.",
+tipo:"first reading",ref:"Is 58:1-9a",v:"Is it not sharing your bread with the hungry, bringing the afflicted and the homeless into your house…",
+exp:"The people were fasting and complaining that God didn’t notice. The prophet Isaiah answers: what good is fasting while quarreling, exploiting others and closing your heart? The fast God wants is to loosen unjust chains, share bread with the hungry, clothe the naked and not turn your back on your own. Then your light will break forth like the dawn.",
+med:["Fasting isn’t dieting or proving we are strong. It is making room. When we set something aside, there is more space for God and for others.","A family’s fast can be very concrete: eating more simply on Fridays and giving away what you save, turning off the TV to talk, giving up a purchase to help someone."],
+perg:"What can I give up so that someone else receives more?",
+des:"Make a simple dinner tonight (soup, bread, rice and beans) and put the money you save in an envelope. At the end of Lent, decide together as a family where to give it.",
+ora:"Lord, may my fasting become bread for the hungry and light for my home. Amen."},
+
+{t:"Jesus sits at our table",cel:"Saturday after Ash Wednesday",
+tipo:"Gospel",ref:"Lk 5:27-32",v:"I have not come to call the righteous to repentance but sinners.",
+exp:"Jesus sees Levi sitting at the customs post, a job everyone looked down on, and calls him to follow. Levi leaves everything and follows him. Then he throws a great banquet at his house, with many tax collectors. The Pharisees complain, and Jesus answers that it is not the healthy who need a physician, but the sick.",
+med:["Jesus doesn’t wait for Levi to change his life before entering his house. He comes in first, and that is why Levi changes. Conversion begins when we let Jesus look at us.","The table is a sacred place in a family. It is where Jesus loves to be. A meal with prayer, conversation and forgiveness is a little feast of Levi."],
+perg:"Is there someone I have left out of my table or my heart?",
+des:"At today’s meal, set an extra plate at the table: “Jesus’ place.” Before eating, let each person give thanks for someone in the family.",
+ora:"Jesus, physician of our souls, sit at our table and heal what is wounded in our family. Amen."},
+
+{t:"In the desert with Jesus",cel:"First Sunday of Lent",
+aviso:"Sunday Mass is an obligation: go to Holy Mass.",
+tipo:"Gospel",ref:"Mk 1:12-15",v:"This is the time of fulfillment. The kingdom of God is at hand. Repent, and believe in the gospel.",
+exp:"Right after his Baptism, the Spirit drives Jesus into the desert. He stays there forty days, is tempted by Satan, lives among wild beasts, and the angels minister to him. Then he returns to Galilee proclaiming the good news. In the first reading (Gn 9:8-15), God makes a covenant with Noah and sets the rainbow in the sky as a sign.",
+med:["The forty days of Lent come from these forty days of Jesus. He didn’t go into the desert for his own sake: he went to be with us in our deserts.","The desert is where only the essentials remain. Maybe you are living a season like that, dry or weary. Jesus is there, and so are the angels."],
+perg:"What is my “desert” right now, and how can I find Jesus in it?",
+des:"Draw a rainbow together, the sign of God’s covenant, and write underneath: “God never gives up on us.” Put it up in your prayer corner.",
+ora:"Jesus, who overcame temptation in the desert, stay with me in my deserts and give me strength to choose what is good. Amen."},
+
+{t:"Jesus in the least of these",cel:"Monday of the First Week of Lent",
+tipo:"first reading",ref:"Lv 19:1-2, 11-18",v:"Be holy, for I, the LORD your God, am holy.",
+exp:"God asks his people to be holy as he is holy. And he explains what that means in practice: do not steal, do not lie, do not withhold a worker’s wages, do not curse the deaf or put a stumbling block before the blind, do not bear a grudge. And he concludes: you shall love your neighbor as yourself. In the Gospel (Mt 25:31-46), Jesus says we will be judged by our love for the least.",
+med:["Holiness isn’t only for priests and nuns. God asks it of each of us, and the way is very concrete: how we speak, how we treat those who work for us, how we deal with those who have hurt us.","Jesus hides in the little ones: in the child who wants to be held, in the elderly person who tells the same story again, in the neighbor who lives alone. Every gesture made to them is made to him."],
+perg:"Who is the “least” near me who needs attention?",
+des:"Sort clothes, toys or food in good condition to donate. Let the children choose something of their own to give, explaining that it is a gift for Jesus.",
+ora:"Lord, open my eyes to recognize you in those in need and give me a heart that is holy like yours. Amen."},
+
+{t:"A word that bears fruit",cel:"Tuesday of the First Week of Lent",
+tipo:"first reading",ref:"Is 55:10-11",v:"So shall my word be that goes forth from my mouth; It shall not return to me empty…",
+exp:"Isaiah compares God’s word to the rain and snow that come down from heaven, water the earth and make it fruitful, giving seed to the one who sows and bread to the one who eats. God’s word, too, always accomplishes its purpose. In the Gospel (Mt 6:7-15), Jesus teaches the Our Father and asks us not to babble, because the Father knows what we need.",
+med:["Sometimes we pray and nothing seems to happen. But God’s word is like rain: it soaks in slowly, quietly, until one day a sprout appears.","The Our Father is the prayer Jesus himself gave us. Praying it slowly, thinking about each line, is already a great Lenten prayer."],
+perg:"Which line of the Our Father is hardest for me to truly pray?",
+des:"Before bed, pray the Our Father very slowly, pausing after each line so someone can explain what it means (children love explaining).",
+ora:"Our Father, may your word fall like rain on my heart and bear fruit in my family. Amen."},
+
+{t:"It’s never too late to begin again",cel:"Wednesday of the First Week of Lent",
+tipo:"first reading",ref:"Jon 3:1-10",v:"When God saw by their actions how they turned from their evil way…",
+exp:"God sends Jonah to preach in Nineveh, a huge city full of wickedness. Jonah announces that in forty days Nineveh will be destroyed. To his surprise, the whole city believes, fasts and puts on sackcloth, from the king to the humblest. And God, seeing their conversion, relents from the punishment. In the Gospel (Lk 11:29-32), Jesus says that he is greater than Jonah.",
+med:["No one in Nineveh thought it was too late. One message was enough, and the whole city changed. God always looks more at the new beginning than at the past.","At home we can begin again too: the mom who yelled can apologize, the child who misbehaved can be hugged. Asking for and giving forgiveness is the most beautiful way to change the atmosphere of a home."],
+perg:"What do I need to begin again today, without beating myself up over the past?",
+des:"Play “fresh start”: each person apologizes for something from this week and gets a hug. Parents go first, to set the example.",
+ora:"Lord of mercy, I begin again today. Look at my conversion and not at my mistakes. Amen."},
+
+{t:"Asking as a daughter",cel:"Thursday of the First Week of Lent",
+tipo:"Gospel",ref:"Mt 7:7-12",v:"how much more will your heavenly Father give good things to those who ask him.",
+exp:"Jesus teaches us to ask, seek and knock with confidence. And he gives an everyday example: which father would hand his son a stone when he asks for bread, or a snake when he asks for a fish? If we, imperfect as we are, know how to give good gifts to our children, how much more the Father in heaven. In the first reading, Queen Esther prays alone and afraid, asking God for help to save her people.",
+med:["Esther was terrified, but she prayed. Prayer doesn’t need to be beautiful: it needs to be true. God hears the prayer of someone who has no one else to turn to.","You know how to give good things to your children, even when you are tired. Imagine how much God wants to care for you. Today, ask as a daughter."],
+perg:"What request have I stopped making because I thought God wouldn’t listen?",
+des:"Make a “prayer jar”: each person writes or draws a request to God and puts it in the jar. At Easter, open it together and see how God has cared for you.",
+ora:"Father in heaven, I knock at your door with confidence. Give my family the good things we need. Amen."},
+
+{t:"Make peace first",cel:"Friday of the First Week of Lent",
+aviso:"Friday of Lent: a day of abstinence from meat.",
+tipo:"Gospel",ref:"Mt 5:20-26",v:"go first and be reconciled with your brother, and then come and offer your gift.",
+exp:"Jesus goes deeper than the old Law. It isn’t enough not to kill: anger, insults and contempt also wound. And he gives very practical advice: if you are about to bring your gift and remember that someone has something against you, leave your gift and go make peace first. In the first reading (Ez 18:21-28), God says he takes no pleasure in the death of the wicked, but wants them to turn and live.",
+med:["For Jesus, peace between brothers and sisters is so important that it comes before prayer at the altar. A home where people make peace is a home where God lives.","Sometimes the first step is small: a message, an “I’m sorry,” a cup of coffee offered. Whoever takes the first step doesn’t lose; they gain peace."],
+perg:"With whom do I need to make peace before Easter?",
+des:"Teach the children the “hug rule”: no one goes to bed angry. Tonight, before bed, everyone makes up with whoever they argued with during the day.",
+ora:"Lord, give me courage to take the first step toward reconciliation. May my home be a home of peace. Amen."},
+
+{t:"Loving as the Father loves",cel:"Saturday of the First Week of Lent",
+tipo:"Gospel",ref:"Mt 5:43-48",v:"love your enemies, and pray for those who persecute you…",
+exp:"Jesus reminds us that the Father makes his sun rise on the bad and the good and sends rain on the just and the unjust. Loving only those who love us is easy; even those who don’t know God do that. God’s children are called to love as the Father loves: without choosing whom. In the first reading (Dt 26:16-19), God and the people commit to belonging to each other.",
+med:["Loving our enemies seems impossible. But Jesus gives a way: pray for them. When we pray for someone, the heart slowly lays down its weapons.","Sometimes the “enemies” are close: a difficult coworker, a relative, someone who spoke badly of us. Praying for them is the saints’ kind of revenge."],
+perg:"Whom can I pray for today, even if I don’t feel like it?",
+des:"Teach the children that when someone is mean to them at school, they can pray a Hail Mary for that child. Pray together today for someone who has hurt you.",
+ora:"Father, who makes the sun rise for everyone, teach me to love without choosing whom. Bless the one who hurt me. Amen."},
+
+{t:"Listening to the beloved Son",cel:"Second Sunday of Lent",
+aviso:"Sunday Mass is an obligation: go to Holy Mass.",
+tipo:"Gospel",ref:"Mk 9:2-10",v:"This is my beloved Son. Listen to him.",
+exp:"Jesus takes Peter, James and John up a high mountain. There he is transfigured before them: his clothes become dazzling white. Moses and Elijah appear, talking with him. Peter, frightened, wants to make three tents. Then a cloud overshadows them and the Father speaks from the cloud, asking them to listen to his beloved Son. In the first reading (Gn 22), Abraham takes Isaac up the mountain, and God provides the ram.",
+med:["Before the Passion, Jesus shows his friends a little of his glory. He knew hard days were coming and wanted to leave a light in their hearts. God also gives us “mountaintop moments” to carry us through the valleys.","The Father asks only one thing: listen to Jesus. Listening needs silence, and silence is rare in a home with children. That is why every little minute of silence with God is worth gold."],
+perg:"What “mountaintop moment” has God already given me, that I need to remember now?",
+des:"After Mass, have a “listening minute”: everyone silent for one minute (with a timer; children find it fun). Then each person says one word they felt in their heart.",
+ora:"Jesus, beloved Son of the Father, I want to listen to you. Light up the hard days of my family with your light. Amen."},
+
+{t:"Strengthening one another in faith",cel:"The Chair of St. Peter the Apostle (Feast)",
+tipo:"Gospel",ref:"Mt 16:13-19",v:"You are the Messiah, the Son of the living God.",
+exp:"Jesus asks the disciples who they say he is. Peter answers for all of them that he is the Christ, the Son of the living God. Jesus calls him blessed, changes his name to Peter, which means rock, and gives him the keys of the Kingdom. In the first reading (1 Pt 5:1-4), Peter himself asks the shepherds to care for the flock willingly, without lording it over them.",
+med:["Jesus still asks each of us who he is for us. Knowing what others say isn’t enough. Faith grows strong when it becomes a personal answer.","Peter was fragile, impulsive, and one day he would deny Jesus. Even so, he was chosen. God doesn’t choose the perfect: he perfects the chosen."],
+perg:"Who is Jesus to me, today, in my own words?",
+des:"Ask each child: “Who is Jesus to you?” Write the answers on a piece of paper and keep it in your family Bible. Pray together for the Pope.",
+ora:"Lord, bless the Pope and our shepherds. May my family stand firm as rock in the faith of the Church. Amen."},
+
+{t:"Great is the one who serves",cel:"Tuesday of the Second Week of Lent",
+tipo:"Gospel",ref:"Mt 23:1-12",v:"The greatest among you must be your servant.",
+exp:"Jesus criticizes the teachers of the Law who preach but do not practice, who tie heavy burdens on others and love to be seen and called teacher. And he teaches a different logic: whoever exalts himself will be humbled, and whoever humbles himself will be exalted. In the first reading (Is 1:10, 16-20), God says that though our sins be like scarlet, they may become white as snow.",
+med:["Children learn far more from what we do than from what we say. A mother who serves joyfully teaches more about Jesus than many sermons.","Serving doesn’t make us less. In Jesus’ logic, it is the path to true greatness. He himself, being God, became a servant."],
+perg:"Where have I been demanding of others what I don’t live myself?",
+des:"Play “secret service”: each person does a household chore that usually belongs to someone else, without telling. At night, try to guess who did what.",
+ora:"Jesus, meek and humble, teach me to serve without wanting to be noticed, and to live what I teach my children. Amen."},
+
+{t:"Drinking from the same cup",cel:"Wednesday of the Second Week of Lent",
+tipo:"Gospel",ref:"Mt 20:17-28",v:"the Son of Man did not come to be served but to serve and to give his life",
+exp:"On the way up to Jerusalem, Jesus foretells his Passion for the third time. Right after, the mother of James and John comes and asks for the best seats in the Kingdom for her sons. Jesus asks whether they can drink from his cup. The other disciples are indignant, and Jesus teaches that among them it must not be as it is among the powerful of this world. In the first reading (Jer 18:18-20), Jeremiah is persecuted and prays for those who persecute him.",
+med:["The mother of James and John wanted the best for her sons, as every mother does. Jesus doesn’t scold her, but shows that the “best seat” is close to him, and close to him are service and the cross.","Asking for the best for our children is beautiful. Asking that they be holy, generous and close to Jesus is even more beautiful."],
+perg:"What do I ask God for my children: success or holiness?",
+des:"Today, pray for each child, asking for a virtue (patience, generosity, courage…). Tell each one which virtue you asked for.",
+ora:"Lord, I don’t ask for the first places for my children, but for a place close to you. Make them people who serve. Amen."},
+
+{t:"Roots beside the waters",cel:"Thursday of the Second Week of Lent",
+tipo:"first reading",ref:"Jer 17:5-10",v:"Blessed are those who trust in the LORD; the LORD will be their trust.",
+exp:"Jeremiah compares two people. Whoever trusts only in human strength is like a barren bush in the desert that never sees the rain come. Whoever trusts in God is like a tree planted beside the waters: it stretches its roots to the stream, does not fear the heat and keeps bearing fruit even in drought. In the Gospel (Lk 16:19-31), the rich man doesn’t see poor Lazarus at his door.",
+med:["No one sees a tree’s roots, but they are what keep it standing in a storm. The hidden prayer of each day is the root of our family.","The rich man in the Gospel wasn’t bad for being rich, but for not seeing Lazarus. Lent is a time to open our eyes to those at our door."],
+perg:"Where are my roots planted: in the rush, or in God?",
+des:"Plant a little seed together in a cup (a bean on cotton works well). Explain to the children: the roots grow hidden, like our faith when we pray every day.",
+ora:"Lord, plant my roots close to you, so I won’t fear the drought and will keep bearing fruit. Amen."},
+
+{t:"God writes straight",cel:"Friday of the Second Week of Lent",
+aviso:"Friday of Lent: a day of abstinence from meat.",
+tipo:"first reading",ref:"Gn 37:3-4, 12-13a, 17b-28",v:"Here comes that dreamer! Come now, let us kill him",
+exp:"Joseph was Jacob’s favorite son and received a long, colorful tunic. His brothers grew so jealous that they could not even speak to him in peace. One day, far from home, they plotted to kill him. Reuben saved him from death, but Joseph ended up sold as a slave into Egypt. Years later, he would be the one to save the family from famine. In the Gospel (Mt 21:33-43, 45-46), Jesus tells the parable of the tenants who kill the son of the vineyard’s owner.",
+med:["Jealousy between siblings is as old as the Bible. It starts small, in a look, a comparison, and can grow until it destroys. At home, it is worth tending to it gently from early on.","Joseph’s story shows that God wastes no pain. What the brothers did out of malice, God turned into salvation. Jesus, rejected and sold, also became our salvation."],
+perg:"Is there a comparison or jealousy hurting the peace in my home?",
+des:"Gather the children and ask each one to name a good quality of each sibling (or cousin, or friend). Explain together that in a family no one has to compete for love.",
+ora:"Lord, free my family from jealousy and comparison. Turn our pain into blessing, as you did for Joseph. Amen."},
+
+{t:"The Father who runs to meet us",cel:"Saturday of the Second Week of Lent",
+tipo:"Gospel",ref:"Lk 15:1-3, 11-32",v:"this son of mine was dead, and has come to life again; he was lost, and has been found.",
+exp:"A son asks for his inheritance early, goes away and squanders it all. Starving, tending pigs, he comes to his senses and decides to go back, asking to be treated as a hired worker. But his father sees him from far off, runs, hugs him, kisses him and orders a feast. The older son is angry, and the father goes out to him too. In the first reading (Mi 7:14-15, 18-20), God casts our sins into the depths of the sea.",
+med:["The father in the parable doesn’t wait at the door with his arms crossed. He runs. That is how God waits for us in the sacrament of Confession: with a party, not a lecture.","Sometimes we are the younger son, who walked away. Sometimes the older one, who stayed home with a closed heart. The Father goes out to meet both."],
+perg:"How long has it been since my last confession, and what keeps me from going?",
+des:"Look up your parish confession times and plan your Lenten confession. Tell the children the parable of the prodigal son in your own words.",
+ora:"Father of mercy, I’m coming home. Thank you for running to meet me and holding me close. Amen."},
+
+{t:"A heart that is a house of prayer",cel:"Third Sunday of Lent",
+aviso:"Sunday Mass is an obligation: go to Holy Mass.",
+tipo:"Gospel",ref:"Jn 2:13-25",v:"Take these out of here, and stop making my Father’s house a marketplace.",
+exp:"Near Passover, Jesus finds the Temple in Jerusalem full of people selling oxen, sheep and doves, and of money changers. He makes a whip of cords, drives them all out and overturns the tables. When they ask him for a sign, he speaks of a temple destroyed and raised up in three days, meaning his own body. In the first reading (Ex 20:1-17), God gives the Ten Commandments.",
+med:["Jesus could not bear to see his Father’s house turned into a market. Our hearts are also God’s temple, and sometimes they are full of noise, anxiety and “business” that crowd him out.","The commandments are not random rules. They are the way to keep the house of our heart in order so God can live there."],
+perg:"What is taking God’s place in the temple of my heart?",
+des:"Clean up your home’s prayer corner together: dust it, add a flower or a candle, an open Bible and a crucifix. If you don’t have one yet, today is the day to set it up.",
+ora:"Jesus, enter the temple of my heart and remove everything that isn’t yours. May my home be a house of prayer. Amen."},
+
+{t:"God works in simple things",cel:"Monday of the Third Week of Lent",
+tipo:"first reading",ref:"2 Kgs 5:1-15ab",v:"Now I know that there is no God in all the earth, except in Israel.",
+exp:"Naaman, an important Aramean general, had leprosy. A young Israelite girl who served in his house said that a prophet in Israel could cure him. Elisha sends word that he should wash seven times in the Jordan River. Naaman is offended: he expected something grand. But his servants persuade him, he obeys and is healed, his skin like a little child’s. In the Gospel (Lk 4:24-30), Jesus recalls this story.",
+med:["Notice that it all began with a girl, a foreign servant, who had the courage to speak about God. Children can lead others to God too.","Naaman wanted a spectacular miracle. God asked for something simple. Often God’s answer lies in small things: praying every day, going to Mass, asking forgiveness."],
+perg:"What simple thing is God asking of me that I think is “too small”?",
+des:"Tell the children the story of the girl who helped Naaman. Ask: “How could you tell a friend about Jesus?” Choose a simple gesture for this week.",
+ora:"Lord, give me Naaman’s humility to obey in simple things and that girl’s courage to speak about you. Amen."},
+
+{t:"Forgiving without keeping score",cel:"Tuesday of the Third Week of Lent",
+tipo:"Gospel",ref:"Mt 18:21-35",v:"I say to you, not seven times but seventy-seven times.",
+exp:"Peter asks if he must forgive as many as seven times. Jesus answers that it is seventy-seven times, that is, always. And he tells the parable of a servant whose enormous debt was forgiven by the king, but who right away had a fellow servant thrown in prison for a small debt. In the first reading (Dn 3:25, 34-43), Azariah, in the fiery furnace, prays with a contrite heart.",
+med:["The debt God has forgiven us is enormous. When we remember that, it becomes easier to forgive others’ small debts.","Forgiving doesn’t mean saying it didn’t hurt or pretending nothing happened. It is deciding not to collect anymore, handing the debt to God and setting your heart free."],
+perg:"What old debt am I still collecting from someone in my heart?",
+des:"Each person writes (or draws) on a piece of paper something that upset them. Pray an Our Father together, pausing at “as we forgive those who trespass against us,” and tear up the papers.",
+ora:"Lord, you forgave me an enormous debt. Teach me to forgive others without keeping score. Amen."},
+
+{t:"The commandments taught at home",cel:"Wednesday of the Third Week of Lent",
+tipo:"first reading",ref:"Dt 4:1, 5-9",v:"make them known to your children and to your children’s children…",
+exp:"Moses asks the people to keep and observe the commandments, because they will be their wisdom in the sight of the nations. And he makes a special request: do not forget what your own eyes have seen, and teach it all to your children and grandchildren. In the Gospel (Mt 5:17-19), Jesus says he did not come to abolish the Law but to fulfill it.",
+med:["Since the time of Moses, faith has passed from parents to children. The family is God’s first school. Nothing replaces what a child learns by watching their parents pray.","Teaching the commandments doesn’t have to be a lesson. It is telling stories, explaining the why of things and, above all, living what we teach."],
+perg:"What part of my faith would I love my grandchildren to still be living?",
+des:"Teach the children the Ten Commandments in a simple way (use your fingers: one commandment per finger). Together, choose one commandment to live better this week.",
+ora:"Lord, help me teach my children your word with my life, so they may teach it to their own children. Amen."},
+
+{t:"Listening to God’s voice",cel:"Thursday of the Third Week of Lent",
+tipo:"first reading",ref:"Jer 7:23-28",v:"Listen to my voice; then I will be your God and you shall be my people.",
+exp:"God reminds the people of the one thing he asked of them since they left Egypt: listen to his voice and walk in his ways. But the people did not listen; they followed the hardness of their own hearts and turned their backs. In the Gospel (Lk 11:14-23), Jesus casts out a demon and some say he does it by Beelzebul. He answers that a kingdom divided against itself cannot stand.",
+med:["God doesn’t ask complicated things. He asks us to listen. The problem is that we live surrounded by noise: notifications, worries, tasks. God’s voice is gentle and needs space.","Jesus says a divided house falls. A home united around God stays standing even in storms."],
+perg:"How much of my day is silence for listening to God?",
+des:"Have “one hour without screens” as a family: phones put away in a box, TV off. Talk, play and finish with a prayer.",
+ora:"Lord, open my ears to your voice and keep my home united in you. Amen."},
+
+{t:"The first of all the commandments",cel:"Friday of the Third Week of Lent",
+aviso:"Friday of Lent: a day of abstinence from meat.",
+tipo:"Gospel",ref:"Mk 12:28b-34",v:"You shall love your neighbor as yourself. There is no other commandment greater than these.",
+exp:"A scribe asks Jesus which is the first of all the commandments. Jesus answers with two: love God with all your heart, soul, mind and strength; and love your neighbor as yourself. The scribe agrees, and Jesus tells him he is not far from the Kingdom of God. In the first reading (Hos 14:2-10), God promises to heal his people and love them freely.",
+med:["Notice: “as yourself.” Jesus assumes we care for ourselves too. A worn-out mother finds it hard to love patiently. Caring for yourself is also part of love.","All the commandments fit into one: love. Love God and love the person beside you, starting at home."],
+perg:"Have I been caring for myself the way God wants me to?",
+des:"Visit or call a grandparent or an elderly friend. Let the children tell them about their week. Loving our neighbor begins with those closest to us.",
+ora:"Lord, teach me to love you with all my heart and to love my neighbor as myself, including myself. Amen."},
+
+{t:"The humble prayer",cel:"Saturday of the Third Week of Lent",
+tipo:"Gospel",ref:"Lk 18:9-14",v:"O God, be merciful to me a sinner.",
+exp:"Two men go up to the Temple to pray. The Pharisee stands and thanks God that he is not like other people, listing his good works. The tax collector, standing far off, won’t even raise his eyes and beats his breast, asking God for mercy. Jesus says it was this one who went home justified. In the first reading (Hos 6:1-6), God says he desires love rather than sacrifice.",
+med:["The Pharisee didn’t pray: he gave a report. The tax collector had nothing to show, only his heart. And that heart is what God welcomed.","In the rush of the day, the tax collector’s prayer is perfect for repeating: in traffic, washing dishes, before bed. It is short and fits in any moment."],
+perg:"Do I pray to show myself off to God, or to give myself to him?",
+des:"Teach the children the tax collector’s prayer and agree to pray it together three times today: in the morning, at lunch and at night.",
+ora:"O God, be merciful to me, a sinner. I have nothing to show you, only my heart. Amen."},
+
+{t:"Loved so much that God gave his Son",cel:"Fourth Sunday of Lent (Laetare Sunday)",
+aviso:"Sunday Mass is an obligation: go to Holy Mass. Today the color is rose: Easter is near!",
+tipo:"Gospel",ref:"Jn 3:14-21",v:"For God so loved the world that he gave his only Son…",
+exp:"Jesus talks with Nicodemus, who came to him at night. He recalls the bronze serpent Moses lifted up in the desert: whoever looked at it was healed. So too the Son of Man will be lifted up on the cross, so that whoever believes may have life. God did not send his Son to condemn the world, but to save it. In the second reading (Eph 2:4-10), Paul says God is rich in mercy.",
+med:["This may be the best-known verse in the Bible. Read it slowly, putting your own name in place of “the world.” God loved you that much.","Laetare Sunday reminds us that Lent isn’t sadness. It is a path to joy. We can already see the light of Easter on the horizon."],
+perg:"Do I live like someone who is loved this much?",
+des:"Make Sunday lunch special, with a pink or rose flower on the table. Each person finishes the sentence: “I know God loves me because…”",
+ora:"Father, thank you for loving me so much that you gave your Son for me. Fill my home with this joy. Amen."},
+
+{t:"Believing before seeing",cel:"Monday of the Fourth Week of Lent",
+tipo:"Gospel",ref:"Jn 4:43-54",v:"You may go; your son will live.",
+exp:"A royal official in Capernaum had a son near death. He walked all the way to Cana and begged Jesus to come down and heal the boy. Jesus simply tells him to go, that his son will live. The man believes and heads home. On the way, his servants come to tell him the boy is alive, getting better at the very hour Jesus spoke. In the first reading (Is 65:17-21), God promises new heavens and a new earth.",
+med:["This father is the picture of every parent who has ever prayed for a sick child. He walked for miles, he begged, and then went home with only a word. And the word was enough.","Sometimes God asks us to go home without seeing the answer yet. Believing is trusting his word while we walk."],
+perg:"For whom do I need to keep praying, even without seeing results?",
+des:"Do the “hand on the head prayer” together: parents place a hand on each child’s head and pray aloud for them, asking for health and protection.",
+ora:"Jesus, I believe your word about my children, even before I see. Protect their life and health. Amen."},
+
+{t:"The water that heals",cel:"Tuesday of the Fourth Week of Lent",
+tipo:"first reading",ref:"Ez 47:1-9, 12",v:"Where these waters flow they refresh; everything lives where the river goes.",
+exp:"Ezekiel sees water flowing out of the Temple, growing until it becomes a river no one can cross. Wherever it goes, everything comes to life: even the salt sea becomes fresh, and on its banks grow trees that bear fruit every month and leaves that serve as medicine. In the Gospel (Jn 5:1-16), Jesus heals a man who had been ill for 38 years beside the pool of Bethesda.",
+med:["The water flowing from the Temple is an image of God’s grace, which reaches us through Baptism. Wherever it flows, life is reborn, even in what seemed dead.","The man by the pool had waited 38 years with no one to help him. Jesus went to him. Sometimes we are the person Jesus sends to someone waiting alone."],
+perg:"What dry area of my life needs to be watered by God’s grace?",
+des:"Show the children photos from their Baptism and tell them about that day. Then, with holy water (or plain water), each person makes the Sign of the Cross, renewing their baptismal promises.",
+ora:"Lord, may the river of your grace flow through my home and bring life to everything that is dry. Amen."},
+
+{t:"God never forgets",cel:"Wednesday of the Fourth Week of Lent",
+tipo:"first reading",ref:"Is 49:8-15",v:"Can a mother forget her infant, … Even should she forget, I will never forget you.",
+exp:"The people, suffering in exile, complain that the Lord has forsaken and forgotten them. God answers with the strongest image there is: a mother’s love. Even if a mother could forget the baby at her breast, God would never forget his people. In the Gospel (Jn 5:17-30), Jesus says the Father is always at work, and so is he.",
+med:["Every mother understands this verse in her body. It is impossible to forget your child. And God says his love is even greater.","On the days you feel forgotten, invisible or too tired, hold on to this verse. God doesn’t forget you, not even for a second."],
+perg:"When have I felt forgotten by God, and what does this word say to me today?",
+des:"Today the Novena to St. Joseph begins, ending on the eve of his feast (Pray tab). Pray the first day together and choose a family intention.",
+ora:"Lord, thank you for never forgetting me or my children. Keep us in the palm of your hand. Amen."},
+
+{t:"The power of intercession",cel:"Thursday of the Fourth Week of Lent",
+tipo:"first reading",ref:"Ex 32:7-14",v:"So the LORD changed his mind about the punishment he had threatened to inflict on his people.",
+exp:"While Moses was on the mountain with God, the people made a golden calf and began to worship it. God tells Moses he will destroy that people. But Moses intercedes: he recalls the promises made to Abraham, Isaac and Jacob and asks for mercy. And God relents. In the Gospel (Jn 5:31-47), Jesus says the Scriptures testify to him.",
+med:["Moses stood between God and the people. That is what a mother does when she prays for her children: she stands in the gap, asks for mercy, reminds God of his promises.","The people traded God for a golden calf. Today the “calves” look different: money, appearance, approval. It is worth looking honestly at what has been taking God’s place."],
+perg:"For whom in my family do I need to intercede more insistently?",
+des:"Write on a sheet of paper the name of each person in the family and of someone who really needs prayer. Leave it in your prayer corner and pray for these names until Easter.",
+ora:"Lord, like Moses, I stand before you for my family. Remember your promises and have mercy on us. Amen."},
+
+{t:"Walking on in peace",cel:"Friday of the Fourth Week of Lent",
+aviso:"Friday of Lent: a day of abstinence from meat.",
+tipo:"first reading",ref:"Wis 2:1a, 12-22",v:"Let us lie in wait for the righteous one, because he is annoying to us…",
+exp:"The Book of Wisdom shows the thinking of the wicked: the just one bothers them because his life is a silent rebuke to evil. They plot to humiliate him and to test whether God will really rescue him. The Church reads this text thinking of Jesus. In the Gospel (Jn 7:1-2, 10, 25-30), many want to arrest Jesus, but no one lays a hand on him, because his hour had not yet come.",
+med:["Living our faith sometimes bothers people. There might be an ironic comment at work, a relative who doesn’t understand, a sideways look. Jesus went through this before us.","Jesus walked in peace, because he knew he was in the Father’s hands. No one can take away the peace of someone who trusts God."],
+perg:"Where have I been ashamed or afraid to live my faith?",
+des:"Pray the Stations of the Cross together (at home or at your parish). With little ones, choose 3 or 4 stations and tell them in your own words.",
+ora:"Jesus, who walked in peace in the Father’s hands, give me courage to live my faith without fear. Amen."},
+
+{t:"A word that touches the heart",cel:"Saturday of the Fourth Week of Lent",
+tipo:"Gospel",ref:"Jn 7:40-53",v:"Never before has anyone spoken like this one.",
+exp:"The crowd is divided about Jesus: some say he is the Prophet, others the Messiah, others doubt because he comes from Galilee. The guards sent to arrest him return empty-handed and explain that no one has ever spoken like him. Nicodemus courageously argues that Jesus should be heard before being judged. In the first reading (Jer 11:18-20), Jeremiah compares himself to a trusting lamb led to slaughter.",
+med:["The guards went with orders to arrest and came back moved. Jesus’ word has the power to disarm even those who come against him.","Nicodemus, who once came secretly at night, now speaks in public. Faith grows little by little. What matters is to keep walking."],
+perg:"Which word of Jesus has touched me most so far this Lent?",
+des:"Read tomorrow’s Gospel together (Jn 12:20-33). Each person picks a sentence they liked and explains why.",
+ora:"Jesus, may your words touch my heart and the heart of everyone in my home. Amen."},
+
+{t:"The grain of wheat",cel:"Fifth Sunday of Lent",
+aviso:"Sunday is a day of obligation: take part in Holy Mass.",
+tipo:"Gospel",ref:"Jn 12:20-33",v:"unless a grain of wheat falls to the ground and dies, it remains just a grain of wheat; but if it dies, it produces much fruit.",
+exp:"Some Greeks want to see Jesus. He answers by speaking of his hour, which has come. He compares himself to a grain of wheat that must fall to the ground to bear fruit. He admits that his soul is troubled, yet he does not ask to escape: he asks the Father to glorify his name. And a voice from heaven answers. In the first reading (Jer 31:31-34), God promises a new covenant written on the heart.",
+med:["No one sees what happens to a seed under the ground. It looks like loss, but it is a beginning. So it is with every sacrifice made out of love in a family: the lost sleep, the postponed plan, the patience offered up.","Jesus also felt his soul troubled. He does not pretend the cross is easy. But he chooses to trust the Father. We can pray as he did: Father, glorify your name in my life."],
+perg:"Which of my sacrifices can become a seed of life for my family?",
+des:"Look at the little seed you planted a few weeks ago (or plant one today). Explain to the children: the seed “dies” so the little plant can be born, and Jesus gave his life to give us new life.",
+ora:"Jesus, grain of wheat who gave your life for us, teach me to turn my sacrifices into seeds of love. Amen."},
+
+{t:"Neither do I condemn you",cel:"Monday of the Fifth Week of Lent",
+tipo:"Gospel",ref:"Jn 8:1-11",v:"Let the one among you who is without sin be the first to throw a stone at her.",
+exp:"They bring to Jesus a woman caught in adultery and ask whether she should be stoned, as the Law commanded. Jesus bends down and writes on the ground. Then he invites the one without sin to throw the first stone. One by one, beginning with the elders, they all go away. Jesus tells the woman that he does not condemn her either: she may go, and from now on sin no more. In the first reading (Dn 13), God defends Susanna, who was falsely accused.",
+med:["Everyone there had stones in their hands. Jesus does not argue: he only invites each one to look within. And the stones drop.","Sometimes the stone is in our own hand (judging others), and sometimes it is aimed at us (the guilt that will not let go). Jesus disarms both: he does not condemn, and he gives a fresh start."],
+perg:"What stone am I holding against someone, or against myself?",
+des:"Each person picks up a small stone from the yard and holds it while thinking of a judgment or a guilt. Then everyone places the stones at the foot of the crucifix and prays an Our Father together.",
+ora:"Jesus, I let go of the stones in my hands. Thank you for not condemning me and for giving me a new beginning. Amen."},
+
+{t:"Looking up",cel:"Tuesday of the Fifth Week of Lent",
+tipo:"first reading",ref:"Nm 21:4-9",v:"Make a seraph and mount it on a pole, and everyone who has been bitten will look at it and recover.",
+exp:"In the desert, the people lose patience and complain against God and Moses: about the food, the water, the journey. Poisonous serpents appear, and many die. Sorry for what they did, they ask Moses to pray. God tells him to make a bronze serpent and set it on a pole: whoever looked at it was healed. In the Gospel (Jn 8:21-30), Jesus says that when the Son of Man is lifted up, they will know who he is.",
+med:["Complaining is a poison that spreads slowly through a home. It almost always starts small: tiredness, food, traffic. Healing begins when we stop and look up.","Jesus lifted up on the cross is the sign that heals. Looking at the crucifix with faith, even for one minute, is already prayer."],
+perg:"Have I been complaining more or giving thanks more these days?",
+des:"Have a “no-complaining day”: whoever complains swaps the complaint for a thank-you. At night, count how many times you managed it.",
+ora:"Jesus lifted up on the cross, I look to you. Heal the poison of complaining in my home and fill us with gratitude. Amen."},
+
+{t:"The truth that sets us free",cel:"Wednesday of the Fifth Week of Lent",
+tipo:"Gospel",ref:"Jn 8:31-42",v:"you will know the truth, and the truth will set you free.",
+exp:"Jesus tells those who believed in him that if they remain in his word, they will truly be his disciples and will know the truth that sets them free. They answer that they have never been slaves to anyone. Jesus explains that whoever commits sin is a slave of sin, and only the Son can truly set us free. In the first reading (Dn 3), three young men refuse to worship a golden statue and, thrown into the furnace, are protected by God.",
+med:["The three young men chose the furnace rather than betray their faith, and God walked with them in the middle of the fire. Faithfulness to God makes us free inside, even when everything presses in from outside.","Sometimes we believe lies about ourselves: that we are not good mothers, that we cannot cope, that God has grown tired of us. The truth of Jesus frees us from those chains."],
+perg:"What lie about myself have I been believing?",
+des:"Tell the children the story of the three young men in the furnace (Daniel 3). Ask them: “What does it mean to be brave for Jesus at school?”",
+ora:"Jesus, Truth that sets us free, break the chains that hold me and help me remain in your word. Amen."},
+
+{t:"God keeps his promises",cel:"Thursday of the Fifth Week of Lent",
+tipo:"first reading",ref:"Gn 17:3-9",v:"I will maintain my covenant between me and you and your descendants after you",
+exp:"Abraham bows down before God, who makes a covenant with him: he will be the father of a multitude of nations, and so his name changes from Abram to Abraham. God promises to be his God and the God of his descendants forever. In the Gospel (Jn 8:51-59), Jesus says that he existed before Abraham, and they want to stone him.",
+med:["Abraham received an enormous promise when he still had no children. He waited for years. God kept his word, in his own time.","God’s covenant with Abraham included his children and grandchildren. A family’s faith is like an inheritance: what we live today is passed on."],
+perg:"Which of God’s promises am I waiting to see fulfilled?",
+des:"Today is the last day of the Novena to Saint Joseph. Tomorrow is his feast: make a card or a little surprise for the children’s dad, grandpa or godfather.",
+ora:"Lord, who make covenants with families, I trust in your promises for me and for my children and grandchildren. Amen."},
+
+{t:"Joseph, the man who trusted",cel:"Saint Joseph, Spouse of the Blessed Virgin Mary (solemnity)",
+aviso:"Solemnity of Saint Joseph: a feast day in the middle of Lent.",
+tipo:"Gospel",ref:"Mt 1:16, 18-21, 24a",v:"Joseph, son of David, do not be afraid to take Mary your wife into your home.",
+exp:"Mary, betrothed to Joseph, is found with child through the Holy Spirit. Joseph, a righteous man, does not want to expose her and thinks of sending her away quietly. But an angel appears to him in a dream and tells him not to be afraid: the child is from the Holy Spirit, and Joseph is to name him Jesus. When he wakes up, Joseph does everything the angel commanded. In the first reading (2 Sm 7), God promises David a descendant whose kingdom will have no end.",
+med:["Joseph does not say a single word in the whole Gospel. But he does everything. He is the saint of silence, obedience and hidden work.","How many times did Joseph not understand God’s plans? And still he welcomed Mary and Jesus. His faith protected the Holy Family. He can protect yours too."],
+perg:"What is God asking me to welcome, even without understanding everything?",
+des:"Consecrate your home to Saint Joseph: gather the family in front of an image of him (or a drawing), pray the prayer below, and let each person say what they want to ask him. Pray for the fathers of the family.",
+ora:"Saint Joseph, guardian of the Holy Family, I consecrate my home to you. Protect my husband, my children and me, and keep us as you kept Jesus and Mary. Amen."},
+
+{t:"God gathers what is scattered",cel:"Saturday of the Fifth Week of Lent",
+tipo:"first reading",ref:"Ez 37:21-28",v:"I will make a covenant of peace with them",
+exp:"God promises to gather his people scattered among the nations and bring them back to their land. He promises that they will no longer be divided and that he will make with them an everlasting covenant of peace. His dwelling will be among them. In the Gospel (Jn 11:45-56), after Lazarus is raised, the leaders decide that Jesus must die, and Caiaphas says it is better for one man to die for the people.",
+med:["Caiaphas spoke out of political calculation, but without knowing it he told a deep truth: Jesus would die to gather the scattered children of God. The cross is the embrace that brings everyone together.","Tomorrow Holy Week begins. It is the most important week of the year. It is worth arranging your schedule to live the celebrations calmly."],
+perg:"How do I want to arrange my week to live Holy Week well?",
+des:"Plan Holy Week together: write down your parish times (Palm Sunday, Holy Thursday, Good Friday, the Easter Vigil) and get palms ready to bring to the procession tomorrow.",
+ora:"Lord, gather my family around your cross and make with us a covenant of peace this Holy Week. Amen."},
+
+{t:"Hosanna to the gentle King",cel:"Palm Sunday of the Passion of the Lord",
+aviso:"Sunday is a day of obligation: take part in Holy Mass with the Palm Sunday procession. Holy Week begins.",
+tipo:"Gospel at the procession",ref:"Mk 11:1-10",v:"Hosanna! Blessed is he who comes in the name of the Lord!",
+exp:"Jesus sends the disciples to bring a colt that no one has ever ridden. He enters Jerusalem on it, and the people spread their cloaks and branches along the road, crying out Hosanna and blessing the one who comes in the name of the Lord. At Mass, we hear the Passion according to Mark (Mk 14:1–15:47): the anointing at Bethany, the Supper, Gethsemane, the arrest, the trial and death on the cross.",
+med:["Jesus does not enter as a mighty king on a war horse. He comes on a colt, gentle and humble. He does not come to conquer by force: he comes to win us by love.","The same crowd that cried “Hosanna” would cry “Crucify him” a few days later. This week, ask for the grace of faithfulness: to stay with Jesus to the end."],
+perg:"Do I follow Jesus only on feast days, or also on the days of the cross?",
+des:"Bring palms to Mass. At home, place the blessed palms behind the crucifix or over the front door, as a sign that Jesus is the King of your home.",
+ora:"Hosanna, Jesus, gentle and humble King! Come into my home and stay with me this Holy Week until Easter. Amen."},
+
+{t:"A perfume without measure",cel:"Monday of Holy Week",
+tipo:"Gospel",ref:"Jn 12:1-11",v:"Mary took a liter of costly perfumed oil made from genuine aromatic nard and anointed the feet of Jesus",
+exp:"Six days before Passover, Jesus has dinner in Bethany, at the home of Lazarus, Martha and Mary. Martha serves. Mary pours a very costly perfume on Jesus’ feet and dries them with her hair, and the whole house is filled with the fragrance. Judas complains about the waste. Jesus defends Mary: she did this for the day of his burial. In the first reading (Is 42:1-7), God’s Servant does not break the bruised reed.",
+med:["Mary did not count the cost. She gave the best she had, holding nothing back. True love has something “extravagant” about it.","In the same house, Martha serves and Mary adores. Both fit in the life of a woman of faith: serving, and stopping at the feet of Jesus."],
+perg:"What can I give Jesus this week without counting the cost?",
+des:"Do an “extravagant” act of love for someone at home: a note, a foot rub, coffee in bed. Then talk about how the house became “fragrant”.",
+ora:"Jesus, receive my love without measure. May my home be filled with the fragrance of your presence. Amen."},
+
+{t:"Loved even in our weakness",cel:"Tuesday of Holy Week",
+tipo:"Gospel",ref:"Jn 13:21-33, 36-38",v:"Will you lay down your life for me? Amen, amen, I say to you, the cock will not crow before you deny me three times.",
+exp:"During the Supper, Jesus is deeply troubled and announces that one of the disciples will betray him. He gives a morsel of bread to Judas, who goes out, and it was night. Later, Peter promises to lay down his life for Jesus, and Jesus answers that he will deny him three times before the cock crows. In the first reading (Is 49:1-6), the Servant says that God called him from his mother’s womb.",
+med:["Jesus knew everything: Judas’ betrayal, Peter’s denial. And still he washed their feet and shared the bread. His love does not depend on our being perfect.","Peter promised much and fell. But then he wept and came back. Judas also fell, but did not come back. The difference lies in trusting in mercy."],
+perg:"After I fall, do I go back to Jesus or stay away out of shame?",
+des:"If you have not gone to confession yet, now is the time: go before Easter. With the children, talk about how Peter was forgiven.",
+ora:"Jesus, you know my weaknesses. When I fall, bring me back to you, as you did with Peter. Amen."},
+
+{t:"Faithful to the end",cel:"Wednesday of Holy Week",
+tipo:"first reading",ref:"Is 50:4-9a",v:"The Lord GOD has given me a well-trained tongue, That I might know how to answer the weary a word that will waken them.",
+exp:"God’s Servant says that every morning God opens his ear to listen like a disciple. He does not turn back from those who strike him, because he knows God is his help. In the Gospel (Mt 26:14-25), Judas agrees to hand Jesus over to the chief priests for thirty pieces of silver, and the disciples prepare the Passover.",
+med:["Before speaking, the Servant listens. Every morning, God opens his ear. That is why his words comfort the weary.","Judas traded Jesus for thirty coins. It is worth asking honestly: for what “coins” do I sometimes trade my time with God?"],
+perg:"Who near me is weary and needs a word of comfort?",
+des:"Get the house ready for the Easter Triduum: agree on the times of the celebrations and send a loving message to someone going through a hard time.",
+ora:"Lord, open my ear every morning to listen to you, and give me words that comfort the weary. Amen."},
+
+{t:"He loved them to the end",cel:"Holy Thursday · Mass of the Lord’s Supper",
+aviso:"The Easter Triduum begins. In the evening, take part in the Mass of the Lord’s Supper, with the washing of feet.",
+tipo:"Gospel",ref:"Jn 13:1-15",v:"I have given you a model to follow, so that as I have done for you, you should also do.",
+exp:"Before the feast of Passover, knowing that his hour had come, Jesus, who loved his own to the end, rises from the table, takes off his outer garment, takes a towel and washes the disciples’ feet. Peter does not want to let him, but Jesus insists. Then he explains that if he, the Master and Lord, has washed their feet, they too must wash one another’s feet. In the second reading (1 Cor 11:23-26), Paul tells of the institution of the Eucharist.",
+med:["On his last night, Jesus did not give a speech about love: he washed feet. He knelt like a servant. And he left us the Eucharist, his Body given up, so as to be with us always.","In a family, washing feet has many names: caring for someone who is sick, changing diapers, serving dinner, listening patiently. Each of these gestures is the Eucharist lived out."],
+perg:"Whose feet is Jesus asking me to wash today?",
+des:"Before dinner, have a family foot washing: the parents wash (or lovingly dry) the feet or hands of each child, and then whoever wants to does the same. Pray together in thanksgiving for the Eucharist.",
+ora:"Jesus, who loved us to the end and gave yourself in the Eucharist, teach me to love by serving, as you did. Amen."},
+
+{t:"The love that goes all the way to the cross",cel:"Friday of the Passion of the Lord (Good Friday)",
+aviso:"A day of fasting and abstinence from meat. Take part in the Celebration of the Lord’s Passion in the afternoon.",
+tipo:"Passion",ref:"Jn 18:1–19:42",v:"Woman, behold, your son. Then he said to the disciple, ‘Behold, your mother.’",
+exp:"The Church reads the Passion according to John: the arrest in the garden, Peter’s denials, the trial before Pilate, the crown of thorns and the crucifixion. Standing by the cross are Mary, other women and the beloved disciple. Jesus entrusts his Mother to the disciple and the disciple to his Mother. Then he says that it is finished, bows his head and hands over the spirit. In the first reading (Is 52:13–53:12), the Servant bears our sufferings.",
+med:["Today there is no Mass anywhere in the world. The Church keeps silence before the cross. It is the day to look at Jesus and let his love reach us.","From the cross, Jesus thought of us and gave us his Mother. Mary, standing by the cross, knows a mother’s pain. She stays with us in our sorrows."],
+perg:"What do I want to leave at the foot of Jesus’ cross today?",
+des:"At 3 p.m., the hour Jesus died, gather in front of the crucifix for a minute of silence. Each person can kiss the crucifix and thank Jesus for giving his life for us.",
+ora:"Jesus, I adore you and I thank you. By your cross, you saved the world and me. Mary, Mother of Sorrows, stay with me. Amen."},
+
+{t:"Waiting with Mary",cel:"Holy Saturday · Easter Vigil",
+aviso:"During the day, silence by the tomb. In the evening, take part in the Easter Vigil, the most beautiful celebration of the year.",
+tipo:"Gospel at the Vigil",ref:"Mk 16:1-7",v:"Do not be amazed! You seek Jesus of Nazareth, the crucified. He has been raised; he is not here.",
+exp:"When the sabbath was over, Mary Magdalene, Mary the mother of James, and Salome buy spices to anoint the body of Jesus. Very early on the first day of the week, they go to the tomb, worried: who will roll back the stone? But the stone has already been rolled away. Inside, a young man dressed in white tells them that Jesus has been raised: he is not there. At the Vigil, the Church walks through the whole history of salvation, from creation to the empty tomb.",
+med:["Holy Saturday is Mary’s day. While the disciples were hiding in fear, she kept hope in her heart. She knew that God does not abandon us.","The women went to the tomb worried about a stone that was too heavy. When they arrived, God had already taken care of it. How many of our worries is God already resolving before we get there?"],
+perg:"What heavy “stone” do I need to trust God to roll away?",
+des:"Get the house ready for the Easter feast: a white tablecloth, flowers, a large candle (the family’s “Easter candle”) and, if you like, colored eggs with the words “He is alive!”",
+ora:"Mary, Mother of hope, wait with me. Tonight, may the light of the risen Christ shine in my home. Amen."}
+]};
+P.pascoa8={ini:"2027-03-28",resumo:"Eight days to live the joy of the Resurrection, from Easter Sunday to Divine Mercy Sunday, with the Gospel of each day explained, a meditation, a family challenge and a prayer.",d:[
+{t:"He saw and believed",cel:"Easter Sunday of the Resurrection of the Lord",
+aviso:"Easter Sunday, a day of obligation: take part in Holy Mass. Christ is risen, alleluia!",
+tipo:"Gospel",ref:"Jn 20:1-9",v:"Then the other disciple also went in, the one who had arrived at the tomb first, and he saw and believed.",
+exp:"On the first day of the week, while it is still dark, Mary Magdalene goes to the tomb and sees the stone removed. She runs to tell Peter and the beloved disciple. The two run there. The beloved disciple arrives first but waits for Peter to go in. They see the burial cloths on the ground and the cloth that had covered his head rolled up in a separate place. The beloved disciple saw and believed. In the first reading (Acts 10:34a, 37-43), Peter proclaims that God raised Jesus on the third day.",
+med:["At Easter, everyone runs: Mary Magdalene runs, Peter runs, John runs. The news is too good to go slowly. The joy of the Resurrection makes us eager to share it.","John had not yet seen Jesus. He saw only the empty tomb and the folded cloths. And he believed. Faith sees signs of God’s love where others see only absence."],
+perg:"What sign of Jesus’ new life can I see in my home today?",
+des:"Light the family’s “Easter candle” at Easter lunch. Before eating, each person says out loud “Jesus is alive!” and shares one thing they want to give thanks for.",
+ora:"Risen Jesus, alleluia! You have conquered death. Fill my home with the joy and peace of your Easter. Amen."},
+
+{t:"Rejoice!",cel:"Monday within the Octave of Easter",
+tipo:"Gospel",ref:"Mt 28:8-15",v:"And behold, Jesus met them on their way and greeted them.",
+exp:"The women leave the tomb quickly, fearful yet overjoyed, running to tell the disciples. On the way, Jesus meets them and greets them. They kneel and embrace his feet. Jesus sends them to announce the news to his brothers. Meanwhile, the chief priests pay the soldiers to spread the story that the body was stolen. In the first reading (Acts 2:14, 22-33), Peter proclaims the Resurrection to the crowd.",
+med:["The first people to meet the risen Jesus were women. And they were the first ones sent to announce it. What an honor, and what a mission!","The Easter Octave is like one Sunday that lasts eight days. The Church wants us to stay in the joy, in no hurry to get back to normal."],
+perg:"To whom is Jesus sending me to bring the joy of Easter?",
+des:"Together, send Easter messages (a voice note, a drawing, a photo) to grandparents, godparents and friends, saying: “Jesus is alive! Happy Easter!”",
+ora:"Risen Jesus, like the women in the Gospel, I want to run and announce that you are alive. Amen."},
+
+{t:"Called by name",cel:"Tuesday within the Octave of Easter",
+tipo:"Gospel",ref:"Jn 20:11-18",v:"Jesus said to her, ‘Mary!’ She turned and said to him in Hebrew, ‘Rabbouni,’ which means Teacher.",
+exp:"Mary Magdalene stays by the tomb, weeping. Two angels ask her why she is crying. She turns and sees Jesus, but thinks he is the gardener. Only when he calls her by name does she recognize him. Jesus sends her to the disciples, and she goes to tell them that she has seen the Lord. In the first reading (Acts 2:36-41), three thousand people are baptized.",
+med:["Mary Magdalene did not recognize Jesus by his appearance, but by the voice that spoke her name. Jesus knows each of us by name.","Mary’s tears did not drive Jesus away. He came precisely to the one who was weeping. If you are crying over something, he is near."],
+perg:"Do I believe that Jesus knows me and calls me by name?",
+des:"Before bed, tell each child, looking them in the eyes and calling them by name: “(Name), Jesus loves you and knows you by name.” Tell them what their name means.",
+ora:"Jesus, I hear your voice calling my name. Dry my tears and make me a messenger of your Easter. Amen."},
+
+{t:"Jesus walks with us",cel:"Wednesday within the Octave of Easter",
+tipo:"Gospel",ref:"Lk 24:13-35",v:"Stay with us, for it is nearly evening and the day is almost over.",
+exp:"Two disciples are walking sadly back to Emmaus. Jesus draws near and walks with them, but they do not recognize him. Along the way, he explains the Scriptures to them. When they arrive, they urge him to stay with them. At table, Jesus takes bread, says the blessing, breaks it and gives it to them. Then their eyes are opened. In the first reading (Acts 3:1-10), Peter heals a man begging at the gate of the Temple.",
+med:["Jesus walked with them in their sadness without their noticing. He walks with us too on the days when faith feels weak.","They recognized Jesus in the breaking of the bread. It is at Mass, in the Eucharist, that our eyes are opened and our hearts burn again."],
+perg:"On what sad road do I need to notice that Jesus is by my side?",
+des:"Take a family walk (around the neighborhood, in the park) and end with a shared snack. Before eating, break a loaf of bread together and pray: “Stay with us, Lord.”",
+ora:"Stay with us, Lord, for it is getting late. Walk with my family and open our eyes to recognize you. Amen."},
+
+{t:"Peace be with you",cel:"Thursday within the Octave of Easter",
+tipo:"Gospel",ref:"Lk 24:35-48",v:"he stood in their midst and said to them, ‘Peace be with you.’",
+exp:"The disciples from Emmaus tell the others how they recognized Jesus. While they are speaking, Jesus himself stands in their midst and wishes them peace. They are terrified, thinking they are seeing a ghost. Jesus shows them his hands and feet, eats a piece of fish in front of them and opens their minds to understand the Scriptures. In the first reading (Acts 3:11-26), Peter explains the healing of the crippled man.",
+med:["The risen Jesus’ first word to his friends is peace. Not a scolding for having run away, but peace. That is what he brings to our home.","Jesus eats fish with them: the Resurrection is real, concrete, present in everyday life. He is at our meals, in our work, in our routine."],
+perg:"Where does my home most need the peace of Jesus?",
+des:"At dinner, teach the children the sign of peace: each person says to the other “Peace be with you” and gives a hug. Make it a family custom for Easter.",
+ora:"Risen Jesus, come into my home and say to each of us: peace be with you. Amen."},
+
+{t:"It is the Lord!",cel:"Friday within the Octave of Easter",
+tipo:"Gospel",ref:"Jn 21:1-14",v:"So the disciple whom Jesus loved said to Peter, ‘It is the Lord.’",
+exp:"Peter and other disciples spend the night fishing on the Sea of Tiberias and catch nothing. In the morning, a man on the shore tells them to cast the net over the right side. The net becomes so full they cannot pull it in. The beloved disciple recognizes him: it is the Lord! Peter jumps into the water. On land, Jesus has already prepared a charcoal fire, fish and bread, and invites them to eat. In the first reading (Acts 4:1-12), Peter says there is salvation in no other name.",
+med:["After a whole night of work with nothing to show for it, Jesus appears with simple advice and breakfast ready. He takes care of our weariness.","The beloved disciple was the first to recognize Jesus. Love sees further. Whoever loves Jesus recognizes him in the details of the day."],
+perg:"In what “night without fish” in my life do I need to hear Jesus’ voice?",
+des:"Make a special breakfast together for the family (or for someone who worked hard this week), remembering the breakfast Jesus prepared on the shore.",
+ora:"Lord, in my nights of weariness, show me where to cast the net. I recognize you: you are the Lord! Amen."},
+
+{t:"Go into the whole world",cel:"Saturday within the Octave of Easter",
+tipo:"Gospel",ref:"Mk 16:9-15",v:"Go into the whole world and proclaim the gospel to every creature.",
+exp:"Mark sums up the appearances of the risen Jesus: first to Mary Magdalene, then to two disciples on the road, and finally to the Eleven at table. Jesus rebukes them for not believing those who had seen him. And even so, he entrusts them with the mission: to proclaim the Gospel to every creature. In the first reading (Acts 4:13-21), Peter and John say they cannot stop speaking about what they have seen and heard.",
+med:["The disciples doubted and were slow to believe, and still Jesus sent them. He does not wait for us to be perfect before entrusting us with the mission.","A mother’s “whole world” starts at home: the children, her husband, the neighbors, the friends from the school group. That is where we proclaim the Gospel every day."],
+perg:"What is the “whole world” where Jesus is sending me today?",
+des:"Make a card together with the words “Jesus is alive!” and give it to a neighbor, a doorman or someone you see often.",
+ora:"Jesus, I do not always believe as I should, but here I am. Send me to proclaim your Easter in my home and wherever I go. Amen."},
+
+{t:"Jesus, I trust in you",cel:"Second Sunday of Easter (Divine Mercy Sunday)",
+aviso:"Sunday is a day of obligation: take part in Holy Mass. Today the Easter Octave ends.",
+tipo:"Gospel",ref:"Jn 20:19-31",v:"My Lord and my God!",
+exp:"On Easter evening, Jesus appears to the disciples, who were locked in out of fear. He shows them his hands and side, breathes the Holy Spirit on them and gives them the power to forgive sins. Thomas was not there and does not believe. Eight days later, Jesus comes back and invites Thomas to touch his wounds. Thomas then professes his faith in Jesus as his Lord and God. Jesus calls blessed those who believe without having seen. In the first reading (Acts 4:32-35), the first Christians are of one heart and mind.",
+med:["Jesus comes back for Thomas. He does not give up on those who doubt. If someone in your family has weak faith, Jesus goes after that person too.","Jesus’ wounds remain in his risen body. They did not disappear: they became a sign of love. Our wounds, given to him, can also become a source of mercy."],
+perg:"What doubt or wound do I want to show Jesus, like Thomas?",
+des:"Pray the Divine Mercy Chaplet together (or simply repeat “Jesus, I trust in you” several times). If you can, place an image of the Divine Mercy in your prayer corner.",
+ora:"My Lord and my God! Jesus, I trust in you. Pour out your mercy on me, my family and the whole world. Amen."}
+]};
+PLANOS.forEach(function(p){if(p.id==="advento24")p.destaque=false;});
+PLANOS.push(
+{id:"quaresma40",titulo:"Lent Challenge: 40 days back to the heart of God",cat:"Lent and Easter",cor:"lilas",ic:"vela",destaque:true,selo:"Lent",ini:P.quaresma40.ini,resumo:P.quaresma40.resumo,d:P.quaresma40.d},
+{id:"pascoa8",titulo:"Easter Octave: 8 days of joy",cat:"Lent and Easter",cor:"amarelo",ic:"sol",destaque:true,selo:"Easter",ini:P.pascoa8.ini,resumo:P.pascoa8.resumo,d:P.pascoa8.d}
+);})();
+
 // 30 days of faith while trying to conceive: full version
 (function(){
 var D=[
@@ -2453,8 +3033,8 @@ intro:"To ask for St. Joseph’s protection over your family, your work, your ho
 o:"St. Joseph, foster father of Jesus and spouse of Mary, protector of the Holy Family, I come to you with confidence.\nCare for my home as you cared for the home in Nazareth. Obtain for me the grace I ask in this novena (say your intention).\nSt. Joseph, pray for us. Amen."}
 ];
 
-// Teaching my children — stories, conversations and activities for December and January
-// mes: 12 = December, 1 = January; quando = suggested day
+// Teaching my children — stories, conversations and activities for December to March
+// mes: 12 = December, 1 = January, 2 = February, 3 = March; quando = suggested day
 window.FILHOS = [
 {id:"advento",mes:12,quando:"Week of Nov 29",t:"What is Advent?",ic:"vela",
 h:"Before a birthday party, we clean the house, bake the cake and count down the days, right? Advent is just like that: four weeks to get ready for Jesus’ birthday party, Christmas!\nThe Advent wreath has four candles. Each Sunday we light one more, and the light grows brighter, because Jesus, the Light of the world, is coming closer. The wreath is round like a circle, with no beginning and no end, to remind us that God’s love never ends.",
@@ -2505,7 +3085,52 @@ o:"St. Sebastian, help me to be brave and faithful to Jesus as you were. Amen."}
 h:"John Bosco was a priest in Italy who loved children and young people very much. Many boys lived on the streets, without a family and without school. Don Bosco opened a place where they could study, learn a trade, play and pray.\nHe knew how to do magic tricks, juggling and acrobatics to cheer the boys up, and afterward he taught them about Jesus. He used to say that being a saint means always being joyful and doing the things of each day well.",
 c:["Why did Don Bosco play with the children?","Do you think you can be a saint and be joyful at the same time?"],
 a:"Have an afternoon of games as a family and end it with a prayer of thanks for the joy of the day.",
-o:"St. John Bosco, teach me to be joyful and to do the things of each day well. Amen."}
+o:"St. John Bosco, teach me to be joyful and to do the things of each day well. Amen."},
+{id:"apresentacao",mes:2,quando:"February 2",t:"Jesus is presented in the Temple",ic:"vela",
+h:"When Jesus was a tiny baby, forty days old, Mary and Joseph took him to the Temple in Jerusalem, God’s house, to present him to God and to say thank you. They were poor, so they brought two little birds as their offering.\nIn the Temple lived a very old man named Simeon. God had promised him that before he died, he would see the Savior. When he saw the baby in Mary’s arms, Simeon took him in his own arms, full of joy, and thanked God: now he could go in peace, because his eyes had seen the One who would save us. He called Jesus a light for all peoples.\nAnna was there too, an eighty-four-year-old woman who prayed in the Temple day and night. She also recognized Jesus and began telling everyone about that little boy.",
+c:["Why was Simeon so happy when he saw Jesus?","Did you know that when you were baptized, you were also presented to God in church?"],
+a:"Light a candle at dinner and explain: Jesus is the light of the world. If you have photos of the children’s Baptism, show them and tell them about the day they were presented to God.",
+o:"Jesus, light of the world, shine in my home and in my heart. I want to be all yours. Amen."},
+{id:"bakhita",mes:2,quando:"February 8",t:"St. Josephine Bakhita, the girl who found freedom",ic:"estrela",
+h:"A long time ago, in Sudan, in Africa, there lived a cheerful girl who loved playing with her family. One day, when she was about nine years old, cruel men took her away and sold her as a slave. She suffered so much that she even forgot her own name. The men called her Bakhita, which means “lucky.”\nAfter many years, Bakhita was taken to Italy. There she met some religious sisters who told her about Jesus. Bakhita discovered that she had a Father in heaven who loved her very much and had never abandoned her. She was baptized and, with the sisters’ help, she won her freedom.\nBakhita decided to stay with the sisters and became a nun. She took care of the convent door and was so kind and smiling that the children called her “Madre Moretta,” their little brown mother. She forgave those who had hurt her and said that being a daughter of God was the greatest gift of her life.",
+c:["How was Bakhita able to stay so kind after suffering so much?","What does it mean to be a son or daughter of God?"],
+a:"Draw a picture of St. Bakhita smiling and write underneath: “I am a child of God.” Pray together for children who have no freedom and no family.",
+o:"St. Bakhita, teach me to forgive and to be happy because I am a child of God. Take care of children who are suffering. Amen."},
+{id:"quaresma",mes:2,quando:"February 10, Ash Wednesday",t:"What is Lent?",ic:"vela",
+h:"Did you know that the most important feast for Christians isn’t Christmas? It’s Easter, the day Jesus rose from the dead! And like every big celebration, it needs getting ready for. That time of getting ready is called Lent: forty days to tidy up our hearts.\nLent begins on Ash Wednesday. On that day, the priest puts ashes on our foreheads. The ashes remind us that we are small and that we need God for everything. During Lent, the church is decorated in purple, the color of getting ready.\nJesus taught three ways to prepare our hearts: praying more (talking with God), fasting (giving up something we like, such as a treat or screen time) and charity (helping people in need). When we do these three things with love, our hearts become ready for the joy of Easter.",
+c:["What could you give up this Lent, as a gift for Jesus?","Who could our family help during these forty days?"],
+a:"Make a “Lent box”: cover a shoebox with purple paper. Each person writes or draws one thing to give up and one good deed and puts it inside. Make a calendar with 40 little squares to color in each day until Easter.",
+o:"Jesus, I want to get my heart ready for your Easter. Help me to pray, to share and to be kind. Amen."},
+{id:"prodigo",mes:2,quando:"February 27",t:"The father who ran to hug his son",ic:"coracao",
+h:"Jesus told a story. A father had two sons. One day, the younger son asked for his share of the inheritance and went far, far away. There he spent all his money on parties until there was nothing left. He became so hungry that he went to work taking care of pigs, and he even wanted to eat their food.\nThen he thought: “At my father’s house, even the servants have food to eat. I’ll go back and say I’m sorry.” And he headed home, ashamed, practicing what he would say.\nBut his father had been waiting for him every single day. When he saw him far off, he ran, hugged him and kissed him. He didn’t even let his son finish saying sorry: he called for new clothes, sandals and a ring, and threw a big party! Jesus told this story to show us that God is like that: when we do wrong and come back, he runs to hug us.",
+c:["How do you think the son felt when his father ran to hug him?","When we do something wrong, what can we do to come back to God?"],
+a:"Play “the father’s hug”: whenever someone in the family says sorry today, the other person answers with a big, tight hug. Parents can tell the children about Confession, God’s hug.",
+o:"Father in heaven, thank you for always waiting for me and hugging me when I come back. Amen."},
+{id:"naama",mes:3,quando:"March 1",t:"The girl who helped a general",ic:"estrela",
+h:"In the Bible there is a brave girl whose name we don’t even know. She had been taken far from her land, Israel, and worked in the house of a very important general named Naaman.\nNaaman had a skin disease called leprosy, which had no cure in those days. Even though she was little and only a servant, the girl was brave enough to speak up: if her master went to God’s prophet who lived in Israel, he would be healed!\nNaaman went. The prophet Elisha sent word that he should wash seven times in the Jordan River. Naaman got angry: he was expecting something more important! But in the end he obeyed, dipped himself in the river seven times and came out with skin as smooth as a child’s. Then he said that now he knew the God of Israel is the only God. And it all began with a girl who was brave enough to talk about God.",
+c:["Why was the girl so important in this story?","Can you tell someone about Jesus, even though you are a child?"],
+a:"At bath time, tell the story of Naaman and dip a toy in the water seven times, counting together. Talk about a friend the children could tell about Jesus.",
+o:"Jesus, give me courage to talk about you, like that little girl. Amen."},
+{id:"saojose",mes:3,quando:"March 19",t:"St. Joseph, the dad who took care of Jesus",ic:"casa",
+h:"Joseph was a carpenter in Nazareth. He worked with wood, making tables, doors and chairs. He was about to marry Mary when he found out she was expecting a baby. He was confused and didn’t understand. But one night, an angel came to him in a dream and told him not to be afraid: this baby came from God, and Joseph would name him Jesus.\nJoseph woke up and did everything the angel said. He took care of Mary, looked for a place for Jesus to be born in Bethlehem, fled with the family to Egypt to protect the Child, and later came back to Nazareth.\nJoseph taught Jesus to work in the carpenter’s shop, to pray and to be a good man. In the Bible, Joseph doesn’t say a single word, but he does everything with love. That is why he is the patron saint of fathers and families.",
+c:["What did St. Joseph do to take care of Jesus and Mary?","How can you help your dad (or whoever takes care of you) today?"],
+a:"Make a card or a drawing for dad, grandpa or godfather, thanking him for taking care of the family. If you can, build something simple together with wood, craft sticks or building blocks, remembering St. Joseph’s work.",
+o:"St. Joseph, take care of my family as you took care of Jesus and Mary. Bless my dad and all dads. Amen."},
+{id:"ramos",mes:3,quando:"March 21, Palm Sunday",t:"Hosanna! Jesus enters Jerusalem",ic:"estrela",
+h:"There were only a few days left until the feast of Passover, and Jerusalem was full of people. Jesus asked his friends to bring him a young donkey. He didn’t choose a big, beautiful horse, like the kings of that time: he chose a simple, gentle animal.\nWhen Jesus rode into the city on the little donkey, the people were overjoyed! They spread their cloaks on the ground like a carpet and waved branches from the trees, shouting “Hosanna!” Hosanna means “save us!” The children shouted and sang too.\nThat is why, on Palm Sunday, we bring palms to church. Holy Week begins, the most important week of the year, when we remember Jesus’ great love for us.",
+c:["Why did Jesus choose a little donkey instead of a king’s horse?","How can we welcome Jesus with joy in our home?"],
+a:"Make palms out of green paper (or pick little branches from the yard) and bring them to Mass. At home, act out Jesus’ entry into Jerusalem, shouting “Hosanna!” together.",
+o:"Hosanna, Jesus! Blessed are you who come! I welcome you with joy into my heart. Amen."},
+{id:"semanasanta",mes:3,quando:"March 25 to 27",t:"Jesus loved us to the end",ic:"coracao",
+h:"On Thursday, Jesus had supper with his friends. Before the meal, he did something surprising: he took a bowl of water and a towel and washed each of their feet, like a servant. Then he took the bread and told them it was his Body. He took the cup and told them it was his Blood. It was the first Mass, and that is why Jesus is with us in the Eucharist to this day.\nOn Friday, Jesus was arrested by people who didn’t want to hear his message. He carried the cross and died on it. Why did he accept this? Because he loved us so very, very much and wanted to give his life for us, to save us and open the door of heaven for us. Mary, his mother, stayed by the cross the whole time.\nOn Saturday, everything was silent. Jesus’ friends were sad. But Mary kept hope in her heart. She knew God had a beautiful surprise ready...",
+c:["What did Jesus want to teach when he washed his friends’ feet?","How do you feel knowing that Jesus loves you so much?"],
+a:"On Thursday, have a family foot washing before dinner. On Friday at 3 p.m., keep a minute of silence in front of the crucifix, and each person can kiss it and say “Thank you, Jesus.”",
+o:"Jesus, thank you for loving me to the end. I want to love you and love others too. Amen."},
+{id:"pascoa",mes:3,quando:"March 28, Easter",t:"Jesus is alive!",ic:"sol",
+h:"Very early on Sunday morning, while it was still a little dark, some women who were Jesus’ friends went to the tomb carrying spices. On the way they were worried: “Who will roll away the huge stone from the entrance?”\nBut when they got there, the stone had already been moved! Inside, an angel dressed in white told them not to be afraid: they were looking for Jesus, but he was not there. He had risen! The women ran to tell everyone. Peter and John also ran to the tomb and saw that it was empty.\nLater, Jesus appeared to his friends, ate with them and wished them peace. This is the greatest news of all: Jesus conquered death and is alive forever! That is why Easter is the happiest feast of the year. Easter eggs remind us of the new life that comes out from inside, just as Jesus came out of the tomb.",
+c:["How did the women feel when the angel said Jesus was alive?","Who do you want to tell today that Jesus is alive?"],
+a:"Have an “egg hunt” with little notes inside some of the eggs: “Jesus is alive!”, “Peace be with you!”, “Alleluia!” Light a big candle on the table and sing an Easter song together.",
+o:"Jesus, you are alive! Alleluia! Thank you for the joy of Easter. Stay with me always. Amen."}
 ];
 
 // Short prayers to teach children
@@ -2595,7 +3220,7 @@ branco:{bg:"var(--lit-branco-c)",bd:"var(--lit-branco)",n:"white"},
 verde:{bg:"var(--lit-verde-c)",bd:"var(--lit-verde)",n:"green"},
 vermelho:{bg:"var(--lit-verm-c)",bd:"var(--lit-verm)",n:"red"}
 };
-var TEMPO_CL={advento:"c-lilas",natal:"c-amarelo",comum:"c-azul",quaresma:"c-lilas"};
+var TEMPO_CL={advento:"c-lilas",natal:"c-amarelo",comum:"c-azul",quaresma:"c-lilas",triduo:"c-lilas",pascoa:"c-amarelo"};
 function tempo(s){for(var i=0;i<TEMPOS.length;i++){var t=TEMPOS[i];if(s>=t.ini&&s<=t.fim)return t;}return {id:"comum",nome:"Ordinary Time",sub:"Following Jesus day by day",cor:"verde"};}
 function celebra(s){
   if(CAL[s])return CAL[s];
@@ -2699,7 +3324,8 @@ function vTutorial(){
 var DESTAQUES=[
 {id:"advento24",nome:"Advent Challenge",ini:"2026-11-29",fim:"2026-12-24",aviso:"2026-11-20",quando:"on Sunday, November 29, the first day of Advent",cor:"roxo",ic:"vela"},
 {id:"anonovo7",nome:"New Year Challenge",ini:"2027-01-01",fim:"2027-01-07",aviso:"2026-12-25",quando:"on January 1",cor:"ouro",ic:"sol"},
-{id:"quaresma40",nome:"Lent Challenge",ini:"2027-02-10",fim:"2027-03-27",aviso:"2027-01-27",quando:"on Ash Wednesday, February 10",cor:"roxo",ic:"vela"}
+{id:"quaresma40",nome:"Lent Challenge",ini:"2027-02-10",fim:"2027-03-27",aviso:"2027-01-27",quando:"on Ash Wednesday, February 10",cor:"roxo",ic:"vela"},
+{id:"pascoa8",nome:"Easter Octave",ini:"2027-03-28",fim:"2027-04-04",aviso:"2027-03-28",quando:"on Easter Sunday, March 28",cor:"ouro",ic:"sol"}
 ];
 function destaqueAtual(){var s=hoje();for(var i=0;i<DESTAQUES.length;i++){var d=DESTAQUES[i];if(s>=d.aviso&&s<=d.fim){var p=plano(d.id);if(s>=d.ini&&!p)continue;return d;}}return null;}
 function cardDestaque(d){
@@ -2736,7 +3362,9 @@ function cardDestaque(d){
 function linhaTempo(s,t){
   if(t.id==="advento"){var sem=Math.floor(diff("2026-11-29",s)/7)+1;var f=diff(s,"2026-12-25");return "<b>"+["First","Second","Third","Fourth"][Math.min(3,sem-1)]+" Week of Advent</b><span>"+(f===1?"Tomorrow is Christmas!":f+" days until Christmas")+"</span>";}
   if(t.id==="natal"){return "<b>"+(s<="2027-01-01"?"Octave of Christmas":"God came to dwell among us")+"</b><span>"+(s<="2027-01-01"?"Eight days of celebrating the birth of Jesus":"Living the joy of Christmas until the Baptism of the Lord")+"</span>";}
-  if(t.id==="quaresma"){return "<b>"+t.sub+"</b><span>Until Easter, March 28</span>";}
+  if(t.id==="quaresma"){var pf=diff(s,"2027-03-28"),qs=Math.floor(diff("2027-02-14",s)/7)+1;return "<b>"+(s<"2027-02-14"?"The start of Lent":s>="2027-03-21"?"Holy Week":["First","Second","Third","Fourth","Fifth"][qs-1]+" Week of Lent")+"</b><span>"+pf+" days until Easter"+"</span>";}
+  if(t.id==="triduo"){return "<b>"+(s==="2027-03-25"?"Holy Thursday":s==="2027-03-26"?"Good Friday":"Holy Saturday")+"</b><span>"+(s==="2027-03-27"?"Tonight, the Easter Vigil":"The three holiest days of the year")+"</span>";}
+  if(t.id==="pascoa"){return "<b>"+(s<="2027-04-04"?"Easter Octave":"Christ is risen, alleluia!")+"</b><span>"+(s<="2027-04-04"?"Eight days of celebrating Jesus’ Resurrection":"Fifty days of joy until Pentecost")+"</span>";}
   if(s<"2026-11-29"){var a=diff(s,"2026-11-29");return "<b>"+(a===1?"Advent starts tomorrow!":a+" days until Advent")+"</b><span>Advent begins on Sunday, November 29</span>";}
   if(s<"2027-02-10"&&diff(s,"2027-02-10")<=14){var q=diff(s,"2027-02-10");return "<b>"+(q===1?"Lent starts tomorrow!":q+" days until Lent")+"</b><span>Ash Wednesday, February 10</span>";}
   return "<b>"+t.sub+"</b><span>Growing in faith a little every day</span>";
@@ -2810,17 +3438,17 @@ function vMomento(){
 }
 
 /* ---------- PLANOS ---------- */
-var CATS=["All","Advent & Christmas","Marriage","Kids","Motherhood","Home","For me","Our Lady","New Year"];
+var CATS=["All","Lent & Easter","Advent & Christmas","Marriage","Kids","Motherhood","Home","For me","Our Lady","New Year"];
 function vPlanos(){
   var h=topo()+'<section class="stack"><h1>Plans & challenges</h1><p>Choose a path, take it one day at a time and track your progress.</p></section>';
   h+='<div class="chips" role="tablist">'+CATS.map(function(c){return '<button class="chip'+(UI.filtro===c?" on":"")+'" data-a="filtro" data-f="'+c+'">'+c+"</button>";}).join("")+"</div>";
   var at=planosAtivos();
-  if(UI.filtro==="All"){var dm=hoje()<"2026-12-25"?plano("advento24"):plano("anonovo7");var gm=prog(dm.id);
+  if(UI.filtro==="All"){var hj=hoje(),dm=plano(hj<"2026-12-25"?"advento24":hj<"2027-01-27"?"anonovo7":hj<"2027-03-28"?"quaresma40":"pascoa8");var gm=prog(dm.id);
     if(!gm||gm.feitos.length<dm.d.length)h+='<article class="escuro"><div class="row" style="gap:14px"><span class="pic" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none">'+I(dm.ic)+'</span><div style="min-width:0"><div class="eyebrow">Plan of the month</div><h2>'+esc(dm.titulo)+'</h2></div></div><p>'+esc(dm.resumo)+'</p><button class="btn" data-a="plano" data-id="'+dm.id+'">'+(gm?"Continue":"See the plan")+"</button></article>";}
   if(at.length&&UI.filtro==="All")h+='<section class="stack"><h3>In progress</h3>'+at.map(cardAndamento).join("")+"</section>";
   var lista=PLANOS.filter(function(p){return UI.filtro==="All"||p.cat===UI.filtro;}).sort(function(a,b){return (b.destaque?1:0)-(a.destaque?1:0);});
   h+='<section class="grade">'+lista.map(function(p){var g=prog(p.id);var n=g?g.feitos.length:0;
-    return '<button class="pcard c-'+p.cor+'" data-a="plano" data-id="'+p.id+'">'+(p.destaque&&!g?'<span class="novo">December</span>':"")+'<span class="pic">'+I(p.ic)+'</span><span class="pdias">'+p.d.length+" days · "+esc(p.cat)+'</span><span class="ptit">'+esc(p.titulo)+"</span>"+(g?barra(n/p.d.length):"")+"</button>";}).join("")+"</section>";
+    return '<button class="pcard c-'+p.cor+'" data-a="plano" data-id="'+p.id+'">'+(p.destaque&&!g?'<span class="new">'+esc(p.selo||"new")+'</span>':"")+'<span class="pic">'+I(p.ic)+'</span><span class="pdias">'+p.d.length+" days · "+esc(p.cat)+'</span><span class="ptit">'+esc(p.titulo)+"</span>"+(g?barra(n/p.d.length):"")+"</button>";}).join("")+"</section>";
   return h;
 }
 function vPlano(id){
@@ -2997,9 +3625,9 @@ function vFilhos(){
   h+='<div class="estrelas">'+est+'</div><p class="mini">Check them off with your kids. Every little star is a step of faith for your family.</p></article>';
   var hs=null;FILHOS.forEach(function(f){if(HDATA[f.id]<=s)hs=f;});if(!hs)hs=FILHOS[0];
   h=h.replace('<article class="card c-amarelo"><div class="eyebrow">Today’s faith routine','<article class="escuro"><div class="row" style="gap:14px"><span class="pic" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none">'+I(hs.ic)+'</span><div style="min-width:0"><div class="eyebrow">This week’s story</div><h2>'+esc(hs.t)+'</h2></div></div><button class="btn" data-a="historia" data-id="'+hs.id+'">Read it with the kids</button></article><article class="card c-amarelo"><div class="eyebrow">Today’s faith routine');
-  var mes=parse(s).getMonth()+1;var ordem=mes===1||mes===2?[1,12]:[12,1];
+  var mes=parse(s).getMonth()+1;var ordem=[3,2,1,12].filter(function(m){return m!==mes;});if([12,1,2,3].indexOf(mes)>=0)ordem.unshift(mes);var MCL={12:"c-lilas",1:"c-verde",2:"c-azul",3:"c-lilas"};
   ordem.forEach(function(m){var l=FILHOS.filter(function(f){return f.mes===m;});
-    h+='<section class="stack"><h3>'+(m===12?"December":"January")+" stories"+"</h3>"+l.map(function(f){return '<button class="andamento '+(m===12?"c-lilas":"c-verde")+'" data-a="historia" data-id="'+f.id+'"><span class="pic">'+I(f.ic)+'</span><span class="t"><b>'+esc(f.t)+"</b><small>"+esc(f.quando)+"</small></span>"+I("seta")+"</button>";}).join("")+"</section>";});
+    h+='<section class="stack"><h3>'+MESES[m-1]+" stories</h3>"+l.map(function(f){return '<button class="andamento '+MCL[m]+'" data-a="historia" data-id="'+f.id+'"><span class="pic">'+I(f.ic)+'</span><span class="t"><b>'+esc(f.t)+"</b><small>"+esc(f.quando)+"</small></span>"+I("seta")+"</button>";}).join("")+"</section>";});
   h+='<section class="stack"><h3>Prayers to teach</h3><div class="lista c-amarelo">'+ORACOES_KIDS.map(function(o){return '<details class="item"><summary><b>'+esc(o.t)+"</b>"+I("seta")+"</summary><p>"+esc(o.x)+"</p></details>";}).join("")+"</div></section>";
   return h;
 }
@@ -3015,8 +3643,8 @@ function vHistoria(id){
 
 /* ---------- CALENDÁRIO ---------- */
 var LEG=[["--lit-roxo","Violet","Advent and Lent: a time to prepare our hearts"],["--lit-rosa","Rose","the Sunday of joy, when Christmas (or Easter) is near"],["--lit-branco","White (gold)","feasts of Jesus, Our Lady and the saints, Christmas and Easter"],["--lit-verde","Green","Ordinary Time: growing in faith day by day"],["--lit-verm","Red","martyrs who gave their lives for Jesus, and the Holy Spirit"]];
-var HDATA={advento:"2026-11-22",nicolau:"2026-12-06",conceicao:"2026-12-08",guadalupe:"2026-12-12",presepio:"2026-12-13",natal:"2026-12-20",reis:"2027-01-03",batismo:"2027-01-10",sebastiao:"2027-01-20",bosco:"2027-01-31"};
-var CAL_MIN="2026-11",CAL_MAX="2027-02";
+var HDATA={advento:"2026-11-22",nicolau:"2026-12-06",conceicao:"2026-12-08",guadalupe:"2026-12-12",presepio:"2026-12-13",natal:"2026-12-20",reis:"2027-01-03",batismo:"2027-01-10",sebastiao:"2027-01-20",bosco:"2027-01-31",apresentacao:"2027-02-01",bakhita:"2027-02-07",quaresma:"2027-02-09",prodigo:"2027-02-21",naama:"2027-02-28",saojose:"2027-03-14",ramos:"2027-03-20",semanasanta:"2027-03-24",pascoa:"2027-03-28"};
+var CAL_MIN="2026-11",CAL_MAX="2027-04";
 function vCal(){
   var s=hoje();if(!UI.calMes){var m=s.slice(0,7);UI.calMes=m<CAL_MIN?CAL_MIN:m>CAL_MAX?CAL_MAX:m;}
   if(!UI.calSel)UI.calSel=s;
@@ -3039,7 +3667,7 @@ function vCal(){
   if(sel&&sel.slice(0,7)===UI.calMes){var c2=CAL[sel];
     if(c2){var cr=COR[c2.cor];h+='<article class="escuro"><div class="eyebrow">'+cap(dataLonga(sel))+"</div><h2>"+esc(c2.t)+'</h2><div class="row" style="flex-wrap:wrap;gap:8px 12px">'+(c2.g?'<span class="tag" style="--tg:'+cr.bg+'">'+esc(c2.g)+"</span>":"")+'<span class="corlit"><i style="background:'+cr.bd+'"></i>liturgical color: '+cr.n+"</span></div><p>"+esc(c2.b)+"</p>"+(c2.s?'<p class="santo"><b>We remember:</b> '+esc(c2.s)+"</p>":"")+"</article>";}
     else h+='<article class="card"><div class="eyebrow">'+cap(dataLonga(sel))+"</div>"+(CAL_FUTURO[sel]?"<h2>"+esc(CAL_FUTURO[sel])+"</h2>":"")+'<p class="mini">The details for this day arrive with the next app update.</p></article>';}
-  if(UI.calMes==="2027-02")h+='<article class="card cheio c-lilas"><span class="mao">Coming soon</span><p>February and Lent 2027 arrive with the next update, with new content for every day.</p></article>';
+  if(UI.calMes==="2027-04")h+='<article class="card cheio c-lilas"><span class="mao">Coming soon</span><p>April and the Easter Season arrive with the next update, with new content for every day.</p></article>';
   h+=leg;
   if(esp.length)h+='<section class="stack"><h3>Special days this month</h3><div class="datas">'+esp.map(function(k){var c=CAL[k];return '<button data-a="calDia" data-k="'+k+'"><span class="d">'+(+k.slice(8))+"</span><b>"+esc(c?c.t:CAL_FUTURO[k])+"</b></button>";}).join("")+"</div></section>";
   return h;
@@ -3068,8 +3696,8 @@ function vConfig(){
   h+='<article class="card c-verde"><div class="eyebrow">Backup</div><p>Your prayer requests, notes and progress are saved only on this phone. Every now and then, save a backup so you don’t lose anything if you switch phones.</p>'+(PREVIA?'':'<button class="btn" data-a="baixarCopia">Save backup to my phone</button>')+'<button class="btn sec" data-a="copiarCopia">Copy backup (to paste into an email or note)</button>';
   h+='<label class="lb" for="restTxt" style="padding-top:6px">Restore a backup</label><input type="file" id="restArq" accept=".json,.txt,application/json,text/plain" data-in="restArq"><textarea id="restTxt" rows="3" placeholder="...or paste the backup text here"></textarea><button class="btn sec" data-a="restaurar">Restore</button></article>';
   h+='<article class="card c-rosa"><div class="eyebrow">Add to your home screen</div><p>Clear step-by-step instructions for iPhone and Android.</p><button class="btn" data-a="tutorial">See the steps</button></article>';
-  if(PREVIA)h+='<article class="card cheio c-lilas"><div class="eyebrow">Preview only: see another day</div><p class="mini" style="color:var(--tinta)">To check December and January content ahead of time.</p><input type="date" id="dataTeste" min="2026-11-22" max="2027-02-28" value="'+esc(S.dataTeste||"")+'" data-in="dataTeste"><div class="row" style="flex-wrap:wrap"><button class="btn sec peq" data-a="pulaData" data-k="2026-12-08">12/8</button><button class="btn sec peq" data-a="pulaData" data-k="2026-12-13">12/13</button><button class="btn sec peq" data-a="pulaData" data-k="2026-12-25">Christmas</button><button class="btn sec peq" data-a="pulaData" data-k="2027-01-03">Epiphany</button><button class="btn sec peq" data-a="pulaData" data-k="">Real today</button></div></article>';
-  h+='<p class="mini rodape">My Year with God 2027 · content through January 2027<br>The next months arrive with updates, at the same address.<br>Scripture texts in this work are taken from the New American Bible, revised edition © 2010, 1991, 1986, 1970 Confraternity of Christian Doctrine, Washington, D.C. and are used by permission of the copyright owner. All Rights Reserved. No part of the New American Bible may be reproduced in any form without permission in writing from the copyright owner.</p>';
+  if(PREVIA)h+='<article class="card cheio c-lilas"><div class="eyebrow">Preview only: see another day</div><p class="mini" style="color:var(--tinta)">To check February and March content ahead of time.</p><input type="date" id="dataTeste" min="2026-11-22" max="2027-04-30" value="'+esc(S.dataTeste||"")+'" data-in="dataTeste"><div class="row" style="flex-wrap:wrap"><button class="btn sec peq" data-a="pulaData" data-k="2027-02-01">2/1</button><button class="btn sec peq" data-a="pulaData" data-k="2027-02-10">Ash Wed.</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-19">St. Joseph</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-21">Palm Sunday</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-28">Easter</button><button class="btn sec peq" data-a="pulaData" data-k="">Real today</button></div></article>';
+  h+='<p class="mini rodape">My Year with God 2027 · content through March 2027<br>The next months arrive with updates, at the same address.<br>Scripture texts in this work are taken from the New American Bible, revised edition © 2010, 1991, 1986, 1970 Confraternity of Christian Doctrine, Washington, D.C. and are used by permission of the copyright owner. All Rights Reserved. No part of the New American Bible may be reproduced in any form without permission in writing from the copyright owner.</p>';
   return h;
 }
 

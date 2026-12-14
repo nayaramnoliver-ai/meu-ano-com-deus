@@ -381,7 +381,7 @@ select{width:100%;font:inherit;font-size:17px;font-weight:600;color:var(--titulo
 <body>
 <div id="app"></div><nav id="nav" aria-label="Seções do app"></nav><div id="toast" role="status" aria-live="polite"></div>
 <script>window.MLC_PREVIA=false;
-// Calendário da Igreja (Brasil) — 22/11/2026 a 31/01/2027
+// Calendário da Igreja (Brasil) — 22/11/2026 a 31/03/2027
 // cor: roxo | rosa | branco | verde | vermelho
 // t = celebração do dia, g = grau, s = santo lembrado, b = texto curto, x = para viver hoje
 window.TEMPOS = [
@@ -389,7 +389,9 @@ window.TEMPOS = [
   {ini:"2026-11-29", fim:"2026-12-24", id:"advento", nome:"Advento", sub:"Tempo de esperar Jesus com o coração preparado", cor:"roxo"},
   {ini:"2026-12-25", fim:"2027-01-10", id:"natal", nome:"Tempo do Natal", sub:"Deus veio morar entre nós", cor:"branco"},
   {ini:"2027-01-11", fim:"2027-02-09", id:"comum", nome:"Tempo Comum", sub:"Seguir Jesus no dia a dia", cor:"verde"},
-  {ini:"2027-02-10", fim:"2027-03-27", id:"quaresma", nome:"Quaresma", sub:"Quarenta dias de volta ao coração de Deus", cor:"roxo"}
+  {ini:"2027-02-10", fim:"2027-03-24", id:"quaresma", nome:"Quaresma", sub:"Quarenta dias de volta ao coração de Deus", cor:"roxo"},
+  {ini:"2027-03-25", fim:"2027-03-27", id:"triduo", nome:"Tríduo Pascal", sub:"Os três dias mais santos do ano", cor:"roxo"},
+  {ini:"2027-03-28", fim:"2027-05-16", id:"pascoa", nome:"Tempo Pascal", sub:"Cristo ressuscitou, aleluia!", cor:"branco"}
 ];
 
 window.CAL = {
@@ -463,14 +465,73 @@ window.CAL = {
 "2027-01-28":{t:"São Tomás de Aquino",g:"Memória",cor:"branco",s:"São Tomás de Aquino",b:"Um dos maiores sábios da Igreja, mas muito humilde. Rezava antes de estudar.",x:"Reze com os filhos antes das tarefas da escola ou das férias."},
 "2027-01-29":{t:"Sexta-feira da 3ª semana do Tempo Comum",cor:"verde",b:"O Reino de Deus cresce como semente pequena, mesmo quando a gente não vê.",x:"Não desanime com os frutos que ainda não apareceram: continue semeando."},
 "2027-01-30":{t:"Sábado da 3ª semana do Tempo Comum",cor:"verde",b:"Jesus acalma a tempestade. Ele está no barco da sua família.",x:"Entregue a Jesus a “tempestade” desta semana."},
-"2027-01-31":{t:"4º Domingo do Tempo Comum",g:"Domingo",cor:"verde",s:"São João Bosco",b:"Domingo do Senhor. São João Bosco educava as crianças com alegria, razão e muito amor.",x:"Brinque com seus filhos hoje: a alegria também educa."}
+"2027-01-31":{t:"4º Domingo do Tempo Comum",g:"Domingo",cor:"verde",s:"São João Bosco",b:"Domingo do Senhor. São João Bosco educava as crianças com alegria, razão e muito amor.",x:"Brinque com seus filhos hoje: a alegria também educa."},
+"2027-02-01":{t:"Segunda-feira da 4ª semana do Tempo Comum",cor:"verde",b:"Jesus liberta um homem atormentado e o manda de volta para casa: “Vai para casa, para junto dos teus e anuncia-lhes tudo o que o Senhor, em sua misericórdia, fez por ti”.",x:"Conte a alguém da sua casa uma coisa boa que Deus fez por você nesta semana."},
+"2027-02-02":{t:"Apresentação do Senhor",g:"Festa",cor:"branco",s:"Nossa Senhora das Candeias",b:"Maria e José levam o Menino Jesus ao Templo. O velho Simeão o toma nos braços e o chama de luz para todas as nações. É o dia da bênção das velas.",x:"Acenda uma vela no jantar e entregue a Deus cada filho, como Maria e José entregaram Jesus."},
+"2027-02-03":{t:"Quarta-feira da 4ª semana do Tempo Comum",cor:"verde",s:"São Brás",b:"São Brás foi bispo e médico. A Igreja o lembra com a bênção da garganta, pedindo saúde para o corpo e para as palavras.",x:"Peça a São Brás que proteja a saúde da família e que as palavras da casa sejam de bênção."},
+"2027-02-04":{t:"Quinta-feira da 4ª semana do Tempo Comum",cor:"verde",b:"Jesus envia os discípulos dois a dois, levando só o necessário. Quem confia em Deus caminha leve.",x:"Escolha uma coisa que está sobrando na casa e doe para quem precisa."},
+"2027-02-05":{t:"Santa Águeda",g:"Memória",cor:"vermelho",s:"Santa Águeda",b:"Jovem da Sicília que preferiu ser fiel a Jesus a ceder às ameaças. É lembrada como protetora das mulheres.",x:"Reze hoje por uma mulher que está sofrendo e precisa de coragem."},
+"2027-02-06":{t:"São Paulo Miki e companheiros",g:"Memória",cor:"vermelho",s:"São Paulo Miki e companheiros",b:"Vinte e seis cristãos do Japão, entre eles meninos, que deram a vida por Jesus perdoando quem os condenava.",x:"Ensine às crianças que perdoar é coisa de gente forte."},
+"2027-02-07":{t:"5º Domingo do Tempo Comum",g:"Domingo",cor:"verde",b:"Domingo do Senhor. Jesus cura a sogra de Pedro, e ela se levanta para servir. De madrugada, Ele se retira para rezar.",x:"Participe da Missa com a família e reserve um tempinho de oração antes de todos acordarem."},
+"2027-02-08":{t:"Segunda-feira da 5ª semana do Tempo Comum",cor:"verde",s:"Santa Josefina Bakhita",b:"Bakhita foi escravizada ainda menina no Sudão. Conheceu Jesus, ganhou a liberdade e virou irmã religiosa, cheia de bondade. É padroeira das vítimas do tráfico humano.",x:"Reze pelas crianças e mulheres que ainda vivem sem liberdade."},
+"2027-02-09":{t:"Terça-feira da 5ª semana do Tempo Comum",cor:"verde",b:"Deus criou o homem e a mulher à sua imagem e viu que tudo era muito bom. Amanhã começa a Quaresma.",x:"Combine em família o que vocês vão oferecer a Deus nesta Quaresma."},
+"2027-02-10":{t:"Quarta-feira de Cinzas",cor:"roxo",b:"Começa a Quaresma: quarenta dias para voltar ao coração de Deus com oração, jejum e caridade. As cinzas lembram que somos pequenos e muito amados. No Brasil, começa também a Campanha da Fraternidade.",x:"Dia de jejum e abstinência de carne (o jejum vale dos 18 aos 59 anos; a abstinência, a partir dos 14). Participe da Missa e receba as cinzas."},
+"2027-02-11":{t:"Quinta-feira depois das Cinzas",cor:"roxo",s:"Nossa Senhora de Lourdes",b:"Hoje é o Dia Mundial do Enfermo. Em Lourdes, Nossa Senhora apareceu à menina Bernadete e se apresentou como a Imaculada Conceição.",x:"Ligue ou mande uma mensagem para alguém doente e diga que está rezando por ele."},
+"2027-02-12":{t:"Sexta-feira depois das Cinzas",cor:"roxo",b:"O jejum que agrada a Deus é repartir o pão com quem tem fome e não fechar o coração ao irmão.",x:"Nas sextas da Quaresma, a Igreja pede abstinência de carne. Que tal separar o valor economizado para uma doação?"},
+"2027-02-13":{t:"Sábado depois das Cinzas",cor:"roxo",b:"Jesus chama Levi, um cobrador de impostos, e senta à mesa com pecadores. Ele veio chamar quem precisa de cura.",x:"Convide para a sua mesa alguém que anda sozinho ou afastado."},
+"2027-02-14":{t:"1º Domingo da Quaresma",g:"Domingo",cor:"roxo",b:"Jesus vai ao deserto, é tentado e vence. Depois anuncia: “Convertei-vos e crede no Evangelho!”.",x:"Participe da Missa em família e escolha, junto com as crianças, uma pequena renúncia para a semana."},
+"2027-02-15":{t:"Segunda-feira da 1ª semana da Quaresma",cor:"roxo",b:"“Todas as vezes que fizestes isso a um dos menores de meus irmãos, foi a mim que o fizestes!” Jesus está em quem precisa.",x:"Separe roupas ou alimentos para doar nesta semana."},
+"2027-02-16":{t:"Terça-feira da 1ª semana da Quaresma",cor:"roxo",b:"Jesus ensina o Pai-Nosso: rezar não é falar muito, é falar com o coração ao Pai que já sabe do que precisamos.",x:"Reze o Pai-Nosso bem devagar, com as crianças, antes de dormir."},
+"2027-02-17":{t:"Quarta-feira da 1ª semana da Quaresma",cor:"roxo",s:"Sete Santos Fundadores dos Servitas",b:"A cidade de Nínive se converteu com a pregação de Jonas. Nunca é tarde para recomeçar com Deus.",x:"Peça perdão a alguém da casa por algo desta semana."},
+"2027-02-18":{t:"Quinta-feira da 1ª semana da Quaresma",cor:"roxo",b:"“Pedi e vos será dado! Procurai e achareis! Batei e a porta vos será aberta!” Deus é Pai e gosta de dar coisas boas.",x:"Escreva um pedido importante e coloque aos pés de uma imagem de Nossa Senhora."},
+"2027-02-19":{t:"Sexta-feira da 1ª semana da Quaresma",cor:"roxo",b:"Antes de levar a oferta ao altar, Jesus pede: vai primeiro fazer as pazes com o teu irmão.",x:"Dia de abstinência de carne. Faça as pazes com alguém, nem que seja com uma mensagem."},
+"2027-02-20":{t:"Sábado da 1ª semana da Quaresma",cor:"roxo",b:"“Amai os vossos inimigos e rezai por aqueles que vos perseguem!” É o amor mais parecido com o de Deus.",x:"Reze pelo nome de uma pessoa com quem você tem dificuldade."},
+"2027-02-21":{t:"2º Domingo da Quaresma",g:"Domingo",cor:"roxo",b:"No alto do monte, Jesus se transfigura diante de Pedro, Tiago e João, e o Pai diz: “Este é o meu Filho amado. Escutai o que ele diz!”.",x:"Depois da Missa, pergunte a cada um da família o que Jesus disse no Evangelho de hoje."},
+"2027-02-22":{t:"Cátedra de São Pedro",g:"Festa",cor:"branco",s:"São Pedro, apóstolo",b:"Celebramos a missão que Jesus confiou a Pedro: confirmar os irmãos na fé. É um dia de rezar pelo Papa.",x:"Reze um Pai-Nosso, uma Ave-Maria e um Glória pelo Papa e pela Igreja."},
+"2027-02-23":{t:"Terça-feira da 2ª semana da Quaresma",cor:"roxo",s:"São Policarpo",b:"Jesus ensina que o maior é aquele que serve. Na casa, quem serve com amor se parece com Ele.",x:"Faça hoje uma tarefa da casa que normalmente é de outra pessoa."},
+"2027-02-24":{t:"Quarta-feira da 2ª semana da Quaresma",cor:"roxo",b:"Jesus anuncia a sua Paixão e diz que veio para servir e dar a vida.",x:"Sirva alguém da família com alegria, sem esperar agradecimento."},
+"2027-02-25":{t:"Quinta-feira da 2ª semana da Quaresma",cor:"roxo",b:"“Bendito o homem que confia no Senhor”: é como árvore plantada junto às águas, que não teme o calor.",x:"Entregue a Deus uma preocupação que está tirando a sua paz."},
+"2027-02-26":{t:"Sexta-feira da 2ª semana da Quaresma",cor:"roxo",b:"José, vendido pelos irmãos, mais tarde salvaria a família toda. Deus escreve certo mesmo nas linhas tortas.",x:"Dia de abstinência de carne. Reze a Via-Sacra em casa ou na paróquia."},
+"2027-02-27":{t:"Sábado da 2ª semana da Quaresma",cor:"roxo",b:"A parábola do filho pródigo: o Pai corre, abraça e faz festa. Ele espera cada um de nós de volta.",x:"Procure um padre e marque a sua confissão de Quaresma."},
+"2027-02-28":{t:"3º Domingo da Quaresma",g:"Domingo",cor:"roxo",b:"Jesus purifica o Templo. Ele quer o nosso coração livre, como casa de oração.",x:"Arrume com as crianças o cantinho de oração da casa."},
+"2027-03-01":{t:"Segunda-feira da 3ª semana da Quaresma",cor:"roxo",b:"Naamã fica curado quando obedece com humildade e se banha no rio Jordão. Deus age nas coisas simples.",x:"Faça algo simples que Deus tem pedido e você anda adiando."},
+"2027-03-02":{t:"Terça-feira da 3ª semana da Quaresma",cor:"roxo",b:"Pedro pergunta quantas vezes perdoar. Jesus responde: setenta vezes sete, isto é, sempre.",x:"Perdoe, no coração, uma ofensa antiga. Se quiser, escreva o nome e queime o papel."},
+"2027-03-03":{t:"Quarta-feira da 3ª semana da Quaresma",cor:"roxo",b:"Jesus não veio abolir a Lei, mas levá-la à plenitude. Os pequenos mandamentos vividos com amor fazem grandes santos.",x:"Ensine às crianças os Dez Mandamentos de um jeito simples."},
+"2027-03-04":{t:"Quinta-feira da 3ª semana da Quaresma",cor:"roxo",s:"São Casimiro",b:"“Ouvi a minha voz, assim serei o vosso Deus.” A Quaresma é tempo de escutar mais.",x:"Desligue a TV e o celular por uma hora e converse com a família."},
+"2027-03-05":{t:"Sexta-feira da 3ª semana da Quaresma",cor:"roxo",b:"O primeiro mandamento: amar a Deus de todo o coração e o próximo como a si mesmo.",x:"Dia de abstinência de carne. Faça uma visita ou uma ligação para um idoso."},
+"2027-03-06":{t:"Sábado da 3ª semana da Quaresma",cor:"roxo",b:"O fariseu se gaba; o publicano só diz: “Meu Deus, tem piedade de mim”. Deus ouve o coração humilde.",x:"Reze a oração do publicano várias vezes ao longo do dia."},
+"2027-03-07":{t:"4º Domingo da Quaresma (Domingo da Alegria)",g:"Domingo",cor:"rosa",b:"A Páscoa já está perto! “Deus amou tanto o mundo, que deu o seu Filho unigênito.” O roxo fica rosa de alegria.",x:"Faça um almoço especial de domingo e agradeçam juntos pelo amor de Deus."},
+"2027-03-08":{t:"Segunda-feira da 4ª semana da Quaresma",cor:"roxo",s:"São João de Deus",b:"Hoje é o Dia Internacional da Mulher. Um funcionário do rei confia na palavra de Jesus, e o filho dele é curado.",x:"Agradeça a Deus pelas mulheres da sua vida e reze pelas mães que estão cansadas."},
+"2027-03-09":{t:"Terça-feira da 4ª semana da Quaresma",cor:"roxo",s:"Santa Francisca Romana",b:"Santa Francisca Romana foi esposa e mãe e cuidou dos pobres de Roma. Mostrou que dá para ser santa cuidando da casa.",x:"Ofereça a Deus as tarefas de casa de hoje, uma por uma."},
+"2027-03-10":{t:"Quarta-feira da 4ª semana da Quaresma",cor:"roxo",b:"“Acaso pode a mulher esquecer-se do filho pequeno? Se ela se esquecer, eu, porém, não me esquecerei de ti.” Hoje começa a novena de São José.",x:"Comece hoje a Novena a São José (aba Orar) para terminar na véspera da festa dele."},
+"2027-03-11":{t:"Quinta-feira da 4ª semana da Quaresma",cor:"roxo",b:"Moisés intercede pelo povo, e Deus tem misericórdia. A oração de uma mãe pelos filhos tem muita força.",x:"Reze por cada filho pelo nome, pedindo uma graça específica para cada um."},
+"2027-03-12":{t:"Sexta-feira da 4ª semana da Quaresma",cor:"roxo",b:"Muitos querem prender Jesus, mas a hora dele ainda não chegou. Ele caminha com serenidade, nas mãos do Pai.",x:"Dia de abstinência de carne. Reze a Via-Sacra e entregue a Jesus um medo seu."},
+"2027-03-13":{t:"Sábado da 4ª semana da Quaresma",cor:"roxo",b:"“Ninguém jamais falou como este homem.” A palavra de Jesus toca o coração de quem escuta sem preconceito.",x:"Leia com a família o Evangelho de amanhã e conversem sobre ele."},
+"2027-03-14":{t:"5º Domingo da Quaresma",g:"Domingo",cor:"roxo",b:"“Se o grão de trigo que cai na terra não morre, ele continua só um grão de trigo; mas se morre, então produz muito fruto.” Amar é se doar.",x:"Plantem juntos um grão de feijão no algodão e acompanhem até a Páscoa."},
+"2027-03-15":{t:"Segunda-feira da 5ª semana da Quaresma",cor:"roxo",b:"Jesus não condena a mulher que todos queriam apedrejar: “Eu também não te condeno. Podes ir, e de agora em diante não peques mais”.",x:"Troque uma crítica por uma palavra de misericórdia hoje."},
+"2027-03-16":{t:"Terça-feira da 5ª semana da Quaresma",cor:"roxo",b:"No deserto, quem olhava para a serpente de bronze ficava curado. Olhar para Jesus na cruz cura o coração.",x:"Coloque um crucifixo em lugar visível e explique às crianças o que ele significa."},
+"2027-03-17":{t:"Quarta-feira da 5ª semana da Quaresma",cor:"roxo",s:"São Patrício",b:"“A verdade vos libertará”. Três jovens na fornalha ficam firmes na fé, e Deus os protege.",x:"Reze pelos jovens da família, para que sejam firmes na fé."},
+"2027-03-18":{t:"Quinta-feira da 5ª semana da Quaresma",cor:"roxo",s:"São Cirilo de Jerusalém",b:"Deus faz aliança com Abraão e promete que ele será pai de muitos povos. Deus cumpre o que promete. Amanhã é a festa de São José!",x:"Termine hoje a novena de São José e prepare uma surpresa para o pai da casa."},
+"2027-03-19":{t:"São José, esposo da Virgem Maria",g:"Solenidade",cor:"branco",s:"São José",b:"O homem justo e silencioso que cuidou de Jesus e de Maria. É padroeiro da Igreja, das famílias e dos pais.",x:"Consagre a sua casa a São José e reze pelos pais e avôs da família."},
+"2027-03-20":{t:"Sábado da 5ª semana da Quaresma",cor:"roxo",b:"Deus promete reunir o seu povo e fazer com ele uma aliança de paz. Amanhã começa a Semana Santa.",x:"Prepare os ramos para a procissão de amanhã com as crianças."},
+"2027-03-21":{t:"Domingo de Ramos e da Paixão do Senhor",g:"Domingo",cor:"vermelho",b:"Jesus entra em Jerusalém montado num jumentinho, e o povo grita “Hosana!”. Começa a Semana Santa, a mais importante do ano.",x:"Levem ramos à Missa e, em casa, coloquem os ramos bentos atrás do crucifixo."},
+"2027-03-22":{t:"Segunda-feira Santa",cor:"roxo",b:"Em Betânia, Maria unge os pés de Jesus com um perfume caríssimo. O amor verdadeiro não faz contas.",x:"Faça um gesto de carinho “exagerado” por alguém da família."},
+"2027-03-23":{t:"Terça-feira Santa",cor:"roxo",b:"Na Ceia, Jesus anuncia a traição de Judas e a negação de Pedro. Mesmo assim, continua amando até o fim.",x:"Reze por quem está longe de Jesus, sem julgar."},
+"2027-03-24":{t:"Quarta-feira Santa",cor:"roxo",b:"Judas vende Jesus por trinta moedas. Os discípulos preparam a Páscoa. Amanhã começa o Tríduo Pascal.",x:"Faça a sua confissão antes da Páscoa, se ainda não fez, e organize a semana para participar das celebrações."},
+"2027-03-25":{t:"Quinta-feira Santa",g:"Tríduo Pascal",cor:"branco",b:"À noite, a Missa da Ceia do Senhor: Jesus lava os pés dos discípulos e nos deixa a Eucaristia e o sacerdócio. Neste ano, a Anunciação do Senhor passa para 5 de abril.",x:"Antes do jantar, lave (ou seque) as mãos ou os pés de cada filho, como Jesus fez, e rezem juntos."},
+"2027-03-26":{t:"Sexta-feira da Paixão do Senhor",g:"Tríduo Pascal",cor:"vermelho",b:"Jesus morre na cruz por amor a nós. É o único dia do ano sem Missa: a Igreja celebra a Paixão e adora a Cruz.",x:"Dia de jejum e abstinência de carne. Às 15h, faça um minuto de silêncio em família diante do crucifixo."},
+"2027-03-27":{t:"Sábado Santo",g:"Tríduo Pascal",cor:"roxo",b:"Dia de silêncio junto ao sepulcro, com Maria, esperando. À noite, a Vigília Pascal, a mãe de todas as vigílias, anuncia: Ele ressuscitou!",x:"Participe da Vigília Pascal e prepare a casa para a festa: flores, toalha branca e uma vela acesa."},
+"2027-03-28":{t:"Domingo da Páscoa na Ressurreição do Senhor",g:"Solenidade",cor:"branco",b:"Cristo ressuscitou, aleluia! A morte não tem a última palavra. É a maior festa do ano.",x:"Participe da Missa e faça uma refeição de festa. Diga a cada um: “Jesus está vivo!”."},
+"2027-03-29":{t:"Segunda-feira da Oitava da Páscoa",g:"Solenidade",cor:"branco",b:"Durante oito dias, a Igreja celebra a Páscoa como se fosse um único grande domingo. As mulheres correm para anunciar que Jesus está vivo.",x:"Mande uma mensagem de Páscoa para quem você ama: “Ele está vivo!”."},
+"2027-03-30":{t:"Terça-feira da Oitava da Páscoa",g:"Solenidade",cor:"branco",b:"Maria Madalena chora junto ao sepulcro até ouvir Jesus chamá-la pelo nome. Ele conhece o seu nome também.",x:"Diga a cada filho, pelo nome, que Jesus o ama."},
+"2027-03-31":{t:"Quarta-feira da Oitava da Páscoa",g:"Solenidade",cor:"branco",b:"No caminho de Emaús, Jesus caminha com dois discípulos tristes e se revela ao partir o pão.",x:"Faça uma caminhada em família e terminem com um lanche partilhado e uma oração."}
 };
 
 // Datas que aparecem no calendário como “em breve” (conteúdo chega com a atualização)
 window.CAL_FUTURO = {
-"2027-02-02":"Apresentação do Senhor",
-"2027-02-10":"Quarta-feira de Cinzas: começa a Quaresma",
-"2027-02-11":"Nossa Senhora de Lourdes"
+"2027-04-04":"2º Domingo da Páscoa (Divina Misericórdia)",
+"2027-04-05":"Anunciação do Senhor (transferida)",
+"2027-04-25":"São Marcos, evangelista"
 };
 
 // Meu momento com Deus — 5 minutos por dia
@@ -546,7 +607,66 @@ window.MOMENTO = {
 "2027-01-28":{v:"Ninguém acende uma lâmpada para colocá-la debaixo de um cesto.",r:"Mc 4,21",p:"A sua fé não é para ficar escondida. Ela ilumina a casa toda.",q:"Como posso deixar a luz de Deus brilhar hoje em casa?",o:"Senhor, que a minha vida seja uma luz acesa no meu lar."},
 "2027-01-29":{v:"A semente germina e cresce, sem que ele saiba como.",r:"Mc 4,27",p:"Deus trabalha em silêncio no coração dos nossos filhos, mesmo quando não vemos resultado.",q:"Por qual filho (ou pessoa) eu preciso continuar confiando?",o:"Senhor, eu confio no teu trabalho silencioso no coração de quem eu amo."},
 "2027-01-30":{v:"Por que sois tão medrosos? Ainda não tendes fé?",r:"Mc 4,40",p:"Jesus estava no barco o tempo todo. Ele está no barco da sua família também.",q:"Qual tempestade eu estou enfrentando agora?",o:"Jesus, acalma as tempestades da minha casa. Eu sei que estás comigo."},
-"2027-01-31":{v:"Felizes os mansos, porque possuirão a terra.",r:"Mt 5,5",p:"Mansidão não é fraqueza. É força com doçura, aquela que transforma o clima da casa.",q:"Em que momento do dia eu mais preciso de mansidão?",o:"Jesus, manso e humilde de coração, faz o meu coração semelhante ao teu."}
+"2027-01-31":{v:"Felizes os mansos, porque possuirão a terra.",r:"Mt 5,5",p:"Mansidão não é fraqueza. É força com doçura, aquela que transforma o clima da casa.",q:"Em que momento do dia eu mais preciso de mansidão?",o:"Jesus, manso e humilde de coração, faz o meu coração semelhante ao teu."},
+"2027-02-01":{v:"Vai para casa, para junto dos teus e anuncia-lhes tudo o que o Senhor, em sua misericórdia, fez por ti.",r:"Mc 5,19",p:"Jesus não mandou aquele homem para longe. Mandou de volta para casa. O primeiro lugar de anunciar o amor de Deus é dentro do nosso lar.",q:"O que Deus já fez por mim que a minha família ainda não sabe?",o:"Senhor, que a minha casa conheça a tua misericórdia através da minha vida."},
+"2027-02-02":{v:"Meus olhos viram a tua salvação…",r:"Lc 2,30",p:"Simeão esperou a vida inteira e reconheceu Jesus num bebê nos braços de uma mãe. Deus se revela nas coisas simples do dia a dia.",q:"Onde os meus olhos têm deixado de ver Deus nesta semana?",o:"Jesus, luz das nações, ilumina a minha casa e abre os meus olhos para te ver."},
+"2027-02-03":{v:"Este homem não é o carpinteiro, filho de Maria.",r:"Mc 6,3",p:"Em Nazaré, conheciam Jesus tão bem que não conseguiam ver quem Ele era. Às vezes a familiaridade nos impede de enxergar a graça que está perto.",q:"Quem da minha casa eu deixei de olhar com admiração?",o:"Senhor, renova o meu olhar para as pessoas que convivem comigo."},
+"2027-02-04":{v:"Jesus chamou os doze, e começou a enviá-los dois a dois…",r:"Mc 6,7",p:"Ninguém foi enviado sozinho. Na missão de educar os filhos e cuidar da casa, Deus também coloca pessoas ao nosso lado.",q:"Com quem eu posso dividir o peso que estou carregando sozinha?",o:"Senhor, obrigada pelas pessoas que caminham comigo. Ensina-me a pedir ajuda."},
+"2027-02-05":{v:"Perseverai no amor fraterno.",r:"Hb 13,1",p:"O amor da família não se mantém sozinho. Ele permanece quando a gente cuida dele um pouquinho todos os dias.",q:"Qual gesto simples pode fortalecer o amor na minha casa hoje?",o:"Senhor, guarda o amor da minha família e faz com que ele permaneça."},
+"2027-02-06":{v:"Vinde sozinhos para um lugar deserto, e descansai um pouco.",r:"Mc 6,31",p:"Jesus cuida do cansaço dos seus amigos. Descansar também é uma forma de confiar em Deus.",q:"Do que eu preciso descansar nesta semana?",o:"Jesus, eu chego cansada. Dá-me o teu descanso."},
+"2027-02-07":{v:"De madrugada, quando ainda estava escuro, Jesus se levantou e foi rezar num lugar deserto.",r:"Mc 1,35",p:"Mesmo com tantas pessoas precisando dele, Jesus guardava um tempo só com o Pai. A oração era a força do seu dia.",q:"Qual é o meu momento de silêncio com Deus no dia?",o:"Pai, ensina-me a começar o dia contigo, mesmo que seja por poucos minutos."},
+"2027-02-08":{v:"Deus disse: ‘Faça-se a luz!’ E a luz se fez.",r:"Gn 1,3",p:"A primeira coisa que Deus criou foi a luz. Onde há escuridão na sua vida, Ele continua dizendo: faça-se a luz.",q:"Onde eu preciso da luz de Deus nesta semana?",o:"Senhor, diz sobre a minha vida e a minha casa: faça-se a luz!"},
+"2027-02-09":{v:"Deus criou o homem à sua imagem, à imagem de Deus ele o criou: homem e mulher os criou.",r:"Gn 1,27",p:"Cada pessoa da sua casa carrega a imagem de Deus. Isso muda o jeito de falar, de corrigir e de amar.",q:"Como seria tratar cada um da família como imagem de Deus?",o:"Senhor, que eu veja o teu rosto em cada pessoa da minha casa."},
+"2027-02-10":{v:"Voltai para mim com todo o vosso coração…",r:"Jl 2,12",p:"A Quaresma começa com um convite, não com uma cobrança. Deus não pede perfeição: pede o coração inteiro de volta.",q:"O que tem roubado o lugar de Deus no meu coração?",o:"Senhor, eu volto para Ti. Recebe o meu coração nesta Quaresma."},
+"2027-02-11":{v:"Escolhe, pois, a vida…",r:"Dt 30,19",p:"Todos os dias temos pequenas escolhas: a palavra que dizemos, o tempo que damos, o perdão que oferecemos. Escolher a vida é escolher o amor.",q:"Que escolha de vida eu posso fazer hoje dentro de casa?",o:"Senhor, ajuda-me a escolher a vida e o amor em cada pequena decisão."},
+"2027-02-12":{v:"Repartir o pão com o faminto…",r:"Is 58,7",p:"O jejum que agrada a Deus não é só deixar de comer. É abrir as mãos e o coração para quem precisa.",q:"Com quem eu posso repartir algo nesta Quaresma?",o:"Senhor, que o meu jejum se transforme em pão para quem tem fome."},
+"2027-02-13":{v:"Eu não vim chamar os justos, mas sim os pecadores para a conversão.",r:"Lc 5,32",p:"Jesus não espera que a gente fique perfeita para se aproximar. Ele vem justamente onde estão as nossas feridas.",q:"Qual parte da minha vida eu ainda escondo de Jesus?",o:"Jesus, médico da minha alma, eu te mostro as minhas feridas."},
+"2027-02-14":{v:"Convertei-vos e crede no Evangelho!",r:"Mc 1,15",p:"Converter é virar o rosto na direção de Deus. Não é um salto enorme, é um passo de cada vez, todos os dias.",q:"Qual pequeno passo de conversão eu quero dar nesta semana?",o:"Senhor, eu quero crer no teu Evangelho e virar o meu rosto para Ti."},
+"2027-02-15":{v:"Todas as vezes que fizestes isso a um dos menores de meus irmãos, foi a mim que o fizestes!",r:"Mt 25,40",p:"Cada fralda trocada, cada prato servido, cada visita a um doente: Jesus recebe tudo como feito a Ele.",q:"Em quem Jesus está me esperando hoje?",o:"Jesus, que eu te reconheça e te sirva em quem precisa de mim."},
+"2027-02-16":{v:"Vosso Pai sabe do que precisais, muito antes que vós o peçais.",r:"Mt 6,8",p:"Rezar não é informar Deus. Ele já sabe. Rezar é descansar no colo de quem cuida de nós.",q:"O que eu quero entregar ao Pai hoje, com confiança?",o:"Pai nosso, eu descanso em Ti. Tu sabes do que a minha família precisa."},
+"2027-02-17":{v:"Vendo Deus as suas obras de conversão e que os ninivitas se afastavam do mau caminho, compadeceu-se e suspendeu o mal, que tinha ameaçado fazer-lhes, e não o fez.",r:"Jn 3,10",p:"Nínive mudou de vida e Deus mudou o seu caminho de castigo para misericórdia. Nunca é tarde para recomeçar.",q:"De qual caminho eu quero voltar?",o:"Senhor, eu recomeço hoje. Olha para mim com misericórdia."},
+"2027-02-18":{v:"Pedi e vos será dado! Procurai e achareis! Batei e a porta vos será aberta!",r:"Mt 7,7",p:"Jesus nos ensina a insistir na oração. O Pai sempre responde, mesmo quando a resposta é diferente do que pedimos.",q:"Por qual graça eu desisti de pedir?",o:"Pai, eu volto a bater à tua porta com confiança de filha."},
+"2027-02-19":{v:"Vai primeiro reconciliar-te com o teu irmão.",r:"Mt 5,24",p:"Para Jesus, a paz com o irmão vem antes até da oferta no altar. A reconciliação abre espaço para Deus na casa.",q:"Com quem eu preciso fazer as pazes?",o:"Senhor, dá-me humildade para dar o primeiro passo da reconciliação."},
+"2027-02-20":{v:"Amai os vossos inimigos e rezai por aqueles que vos perseguem!",r:"Mt 5,44",p:"Rezar por quem nos feriu é o primeiro passo para curar o coração. Não precisa sentir, basta decidir.",q:"Por quem é difícil eu rezar hoje?",o:"Senhor, eu te entrego quem me feriu. Abençoa essa pessoa e cura o meu coração."},
+"2027-02-21":{v:"Este é o meu Filho amado. Escutai o que ele diz!",r:"Mc 9,7",p:"O Pai só pede uma coisa: escutar Jesus. No meio de tantas vozes, a dele é a que traz paz.",q:"Quais vozes têm falado mais alto do que a de Jesus na minha vida?",o:"Jesus, Filho amado do Pai, eu quero te escutar."},
+"2027-02-22":{v:"Tu és Pedro, e sobre esta pedra construirei a minha Igreja…",r:"Mt 16,18",p:"Jesus escolheu um homem frágil, que um dia o negaria, para ser a pedra da Igreja. Deus constrói com o que somos.",q:"Como eu posso ser pedra firme na fé da minha família?",o:"Senhor, abençoa o Papa e firma a nossa família na fé da Igreja."},
+"2027-02-23":{v:"O maior dentre vós deve ser aquele que vos serve.",r:"Mt 23,11",p:"Na lógica de Deus, servir é reinar. Quem serve a família com amor está muito perto do coração de Jesus.",q:"Como eu posso servir hoje com alegria, e não com peso?",o:"Jesus, que me fizeste servo de todos, dá-me um coração que serve com alegria."},
+"2027-02-24":{v:"O Filho do Homem não veio para ser servido, mas para servir e dar a sua vida.",r:"Mt 20,28",p:"Jesus se fez pequeno por amor. A grandeza de uma mãe também está nas mil pequenas entregas que ninguém vê.",q:"Qual entrega escondida eu posso oferecer a Deus hoje?",o:"Senhor, recebe as minhas entregas escondidas como uma oração."},
+"2027-02-25":{v:"Bendito o homem que confia no Senhor, cuja esperança é o Senhor…",r:"Jr 17,7",p:"Quem confia em Deus é como árvore plantada junto às águas: em tempo de seca, continua dando fruto.",q:"Em que eu tenho confiado mais do que em Deus?",o:"Senhor, eu planto as minhas raízes em Ti. És a minha esperança."},
+"2027-02-26":{v:"A pedra que os construtores rejeitaram tornou-se a pedra angular…",r:"Mt 21,42",p:"Aquilo que o mundo despreza, Deus transforma em alicerce. Nenhuma dor entregue a Ele é desperdiçada.",q:"Qual rejeição eu ainda carrego e posso entregar a Jesus?",o:"Jesus, pedra angular, sustenta a minha vida e a minha casa."},
+"2027-02-27":{v:"Quando ainda estava longe, seu pai o avistou e sentiu compaixão. Correu-lhe ao encontro, abraçou-o, e cobriu-o de beijos.",r:"Lc 15,20",p:"O Pai não espera o filho chegar à porta. Ele corre. Assim é Deus com você, a cada volta.",q:"O que me impede de voltar para o abraço do Pai?",o:"Pai querido, eu volto para casa. Obrigada por correres ao meu encontro."},
+"2027-02-28":{v:"Não façais da casa de meu Pai uma casa de comércio!",r:"Jo 2,16",p:"Jesus quer o nosso coração como casa de oração, não como um lugar de barulho e trocas. A Quaresma é tempo de faxina interior.",q:"O que eu preciso tirar do meu coração para Deus caber nele?",o:"Senhor, purifica o meu coração e faz dele a tua casa."},
+"2027-03-01":{v:"Nenhum profeta é bem recebido em sua pátria.",r:"Lc 4,24",p:"Às vezes é difícil ser luz justamente em casa. Jesus conhece essa dor e caminha conosco.",q:"Onde eu me sinto pouco compreendida na minha fé?",o:"Jesus, dá-me paciência e amor para viver a fé mesmo quando não me entendem."},
+"2027-03-02":{v:"Não te digo até sete vezes, mas até setenta vezes sete.",r:"Mt 18,22",p:"O perdão de Deus não tem limite, e Ele nos convida a perdoar do mesmo jeito. Perdoar liberta primeiro quem perdoa.",q:"Que mágoa eu continuo contando e recontando?",o:"Senhor, ensina-me a perdoar como Tu me perdoas, sem fazer contas."},
+"2027-03-03":{v:"Não vim para abolir, mas para dar-lhes pleno cumprimento.",r:"Mt 5,17",p:"Os mandamentos de Deus não são uma prisão. São o caminho de uma vida plena e livre.",q:"Qual mandamento eu tenho vivido pela metade?",o:"Senhor, que a tua Lei seja alegria e caminho para mim e para a minha família."},
+"2027-03-04":{v:"Quem não está comigo, está contra mim. E quem não recolhe comigo, dispersa.",r:"Lc 11,23",p:"Não dá para seguir Jesus pela metade. Estar com Ele é escolher todos os dias de que lado está o nosso coração.",q:"Em que área da minha vida eu estou dividida?",o:"Jesus, eu quero estar contigo de verdade, por inteiro."},
+"2027-03-05":{v:"Amarás o Senhor teu Deus de todo o teu coração, de toda a tua alma, de todo o teu entendimento e com toda a tua força!",r:"Mc 12,30",p:"Amar a Deus de todo o coração é deixar que Ele esteja em tudo: na cozinha, no trabalho, nas contas, no cansaço.",q:"Qual parte do meu dia ainda não é de Deus?",o:"Senhor, eu te amo. Que todo o meu dia seja para Ti."},
+"2027-03-06":{v:"Meu Deus, tem piedade de mim que sou pecador!",r:"Lc 18,13",p:"A oração mais curta pode ser a mais verdadeira. Deus ama o coração humilde que reconhece que precisa dele.",q:"Diante de Deus, eu chego cheia de mim ou de mãos vazias?",o:"Meu Deus, tem piedade de mim."},
+"2027-03-07":{v:"Deus amou tanto o mundo, que deu o seu Filho unigênito…",r:"Jo 3,16",p:"No domingo da alegria, a Igreja lembra o motivo de toda a nossa esperança: somos amadas a ponto de Deus dar o seu Filho.",q:"Eu acredito, de verdade, que sou amada assim?",o:"Pai, obrigada por me amares tanto. Que eu viva dessa alegria."},
+"2027-03-08":{v:"Podes ir, teu filho está vivo.",r:"Jo 4,50",p:"O pai acreditou na palavra de Jesus e foi para casa sem ver nada ainda. A fé caminha antes de enxergar.",q:"Por qual filho (ou pessoa) eu preciso acreditar antes de ver?",o:"Jesus, eu creio na tua palavra sobre a minha família, mesmo antes de ver."},
+"2027-03-09":{v:"Queres ficar curado?",r:"Jo 5,6",p:"Jesus pergunta ao homem doente há 38 anos se ele quer ser curado. Às vezes nos acostumamos tanto com a dor que esquecemos de desejar a cura.",q:"Que ferida eu me acostumei a carregar?",o:"Jesus, eu quero ser curada. Toca naquilo que eu já nem peço mais."},
+"2027-03-10":{v:"Acaso pode a mulher esquecer-se do filho pequeno, a ponto de não ter pena do fruto de seu ventre? Se ela se esquecer, eu, porém, não me esquecerei de ti.",r:"Is 49,15",p:"Deus usa o amor de mãe para falar do amor dele. Ele nunca se esquece de você, nem no dia mais difícil.",q:"Em que momento eu me senti esquecida por Deus?",o:"Senhor, obrigada porque nunca te esqueces de mim."},
+"2027-03-11":{v:"E o Senhor desistiu do mal que havia ameaçado fazer ao seu povo.",r:"Ex 32,14",p:"A oração de Moisés mudou a história do povo. A oração de uma mãe também muda a história da família.",q:"Por quem eu preciso interceder com mais insistência?",o:"Senhor, ouve a minha súplica pela minha família."},
+"2027-03-12":{v:"Ninguém pôs a mão nele, porque ainda não tinha chegado a sua hora.",r:"Jo 7,30",p:"Nada acontece fora do tempo de Deus. Ele tem a nossa vida nas mãos, mesmo quando tudo parece fora de controle.",q:"O que eu preciso deixar no tempo de Deus?",o:"Pai, eu confio no teu tempo. Minha vida está nas tuas mãos."},
+"2027-03-13":{v:"Ninguém jamais falou como este homem.",r:"Jo 7,46",p:"Os guardas foram prender Jesus e voltaram tocados pelas suas palavras. A Palavra dele tem força para mudar corações.",q:"Qual palavra de Jesus mais me tocou nesta Quaresma?",o:"Jesus, que as tuas palavras morem no meu coração e na minha casa."},
+"2027-03-14":{v:"Se o grão de trigo que cai na terra não morre, ele continua só um grão de trigo; mas se morre, então produz muito fruto.",r:"Jo 12,24",p:"Cada renúncia feita por amor é uma semente. O que entregamos a Deus não se perde: dá fruto.",q:"Que renúncia eu estou fazendo que ainda me pesa?",o:"Senhor, que as minhas renúncias sejam sementes de vida."},
+"2027-03-15":{v:"Eu também não te condeno. Podes ir, e de agora em diante não peques mais.",r:"Jo 8,11",p:"Jesus não ignora o pecado, mas olha para a pessoa com misericórdia e dá uma nova chance.",q:"De que eu ainda me condeno, mesmo depois de perdoada?",o:"Jesus, obrigada pela nova chance. Ajuda-me a recomeçar."},
+"2027-03-16":{v:"Quando tiverdes elevado o Filho do Homem, então sabereis que eu sou…",r:"Jo 8,28",p:"Na cruz vemos quem Jesus é de verdade: o amor que vai até o fim por nós.",q:"O que a cruz de Jesus me diz sobre o amor dele por mim?",o:"Jesus elevado na cruz, atrai o meu coração para Ti."},
+"2027-03-17":{v:"Se permanecerdes na minha palavra, sereis verdadeiramente meus discípulos, e conhecereis a verdade, e a verdade vos libertará.",r:"Jo 8,31-32",p:"A verdade de Jesus não aprisiona, liberta. Permanecer na palavra dele é encontrar liberdade interior.",q:"De qual mentira sobre mim mesma eu preciso me libertar?",o:"Jesus, Verdade que liberta, ensina-me a permanecer na tua palavra."},
+"2027-03-18":{v:"Se alguém guardar a minha palavra, jamais verá a morte.",r:"Jo 8,51",p:"A promessa de Jesus vai além desta vida. Quem guarda a palavra dele já começa a viver a vida eterna aqui.",q:"Como eu tenho guardado a palavra de Deus no meu dia?",o:"Senhor, que eu guarde a tua palavra no coração como um tesouro."},
+"2027-03-19":{v:"José, Filho de Davi, não tenhas medo de receber Maria como tua esposa…",r:"Mt 1,20",p:"José não entendia tudo, mas confiou e acolheu. A sua fé silenciosa protegeu Jesus e Maria.",q:"O que Deus me pede para acolher, mesmo sem entender tudo?",o:"São José, guarda a minha família como guardaste a Sagrada Família."},
+"2027-03-20":{v:"Farei com eles uma aliança de paz…",r:"Ez 37,26",p:"Deus quer reunir o que está disperso e trazer paz. Amanhã começa a Semana Santa, a semana do amor maior.",q:"O que precisa de paz na minha casa?",o:"Senhor, faz com a minha família uma aliança de paz."},
+"2027-03-21":{v:"Hosana! Bendito o que vem em nome do Senhor!",r:"Mc 11,9",p:"O mesmo povo que gritou “Hosana” depois gritou “Crucifica-o”. Nesta semana, queremos acompanhar Jesus com fidelidade até o fim.",q:"Como eu quero viver esta Semana Santa?",o:"Bendito és Tu, Jesus, que vens. Fica comigo nesta semana santa."},
+"2027-03-22":{v:"A casa inteira ficou cheia do perfume do bálsamo.",r:"Jo 12,3",p:"O gesto de Maria de Betânia perfumou a casa toda. Um ato de amor sincero muda o ambiente do lar.",q:"Qual “perfume” eu posso deixar hoje na minha casa?",o:"Jesus, recebe o meu amor sem medida e perfuma a minha casa."},
+"2027-03-23":{v:"Darás a tua vida por mim?",r:"Jo 13,38",p:"Pedro prometeu muito e depois caiu. Jesus conhecia a sua fraqueza e o amou mesmo assim.",q:"Em que eu prometo muito e cumpro pouco?",o:"Jesus, conheces a minha fraqueza. Sustenta-me com o teu amor."},
+"2027-03-24":{v:"O Senhor Deus é meu Auxiliador, por isso não me deixei abater.",r:"Is 50,7",p:"Jesus enfrentou a Paixão confiando no Pai. Nos nossos sofrimentos, Ele é a nossa força.",q:"Que dificuldade eu preciso enfrentar apoiada em Deus?",o:"Senhor, Tu és o meu auxílio. Não me deixes desanimar."},
+"2027-03-25":{v:"Tendo amado os seus que estavam no mundo, amou-os até o fim.",r:"Jo 13,1",p:"Jesus lava os pés dos discípulos e se entrega na Eucaristia. O amor dele não tem fim e se faz serviço.",q:"Os pés de quem Jesus me pede para lavar hoje?",o:"Jesus, que me amaste até o fim, ensina-me a amar servindo."},
+"2027-03-26":{v:"Tudo está consumado.",r:"Jo 19,30",p:"Na cruz, Jesus completa a obra do amor. Tudo o que era preciso para nos salvar, Ele fez.",q:"O que eu quero deixar aos pés da cruz hoje?",o:"Jesus, eu te adoro e te agradeço. Pela tua cruz, Tu salvaste o mundo e a mim."},
+"2027-03-27":{v:"Não vos assusteis! Vós procurais Jesus de Nazaré, que foi crucificado? Ele ressuscitou.",r:"Mc 16,6",p:"O sábado é dia de silêncio e espera, ao lado de Maria. Mas a noite termina com o anúncio mais bonito da história.",q:"Que esperança eu guardo no coração, mesmo no silêncio?",o:"Maria, Mãe da esperança, espera comigo a luz da Ressurreição."},
+"2027-03-28":{v:"Ele viu, e acreditou.",r:"Jo 20,8",p:"João viu o túmulo vazio e acreditou. A Páscoa é isso: crer que o amor venceu a morte e que Jesus está vivo.",q:"O que muda na minha vida porque Jesus está vivo?",o:"Jesus ressuscitado, aleluia! Enche a minha casa da alegria da Páscoa."},
+"2027-03-29":{v:"Alegrai-vos!",r:"Mt 28,9",p:"A primeira palavra de Jesus ressuscitado às mulheres foi um convite à alegria. A Páscoa é alegria que ninguém nos tira.",q:"Como eu posso espalhar a alegria da Páscoa hoje?",o:"Jesus, que eu viva e transmita a alegria da tua Ressurreição."},
+"2027-03-30":{v:"Maria!",r:"Jo 20,16",p:"Maria Madalena reconheceu Jesus quando Ele a chamou pelo nome. Ele também conhece e chama você pelo nome.",q:"Como eu respondo quando Jesus me chama?",o:"Jesus, eu ouço a tua voz chamando o meu nome. Aqui estou."},
+"2027-03-31":{v:"Não estava ardendo o nosso coração quando ele nos falava pelo caminho…",r:"Lc 24,32",p:"Jesus caminhou com os discípulos tristes sem que eles percebessem. Ele caminha com você também, mesmo nos dias difíceis.",q:"Em que caminho eu preciso perceber que Jesus está comigo?",o:"Fica conosco, Senhor, porque já é tarde. Caminha com a minha família."}
 };
 
 // Para dias ainda sem conteúdo próprio (chegam com as atualizações)
@@ -2393,6 +2513,471 @@ ora:"Senhor, obrigada porque a tua misericórdia se renova a cada manhã. Dá-me
 for(var i=0;i<PLANOS.length;i++){if(PLANOS[i].id==="paciencia14"){PLANOS[i].d=D;PLANOS[i].resumo="Duas semanas de pequenos passos para trocar o grito pela calma, com a ajuda da graça de Deus. Cada dia traz uma leitura explicada, uma meditação, um espaço para escrever e um desafio prático com os filhos.";}}
 })();
 
+// Desafio da Quaresma 2027 (10/02 a 27/03) e Oitava da Páscoa (28/03 a 04/04): um dia completo por data, seguindo a liturgia da Igreja (domingos Ano B, dias de semana Ano I).
+// Campos: t título · cel celebração do dia · aviso (preceito ou destaque) · tipo/ref leitura escolhida · v frase da leitura
+// exp o que a leitura diz · med meditação (parágrafos) · perg pergunta para o coração · des desafio em família · ora oração
+(function(){
+var P={};
+
+P.quaresma40={ini:"2027-02-10",resumo:"Da Quarta-feira de Cinzas até a Vigília Pascal, um passo por dia seguindo as leituras da Igreja: a leitura explicada, uma meditação, uma pergunta para o coração, um desafio em família (oração, jejum e caridade) e uma oração. Os quarenta dias da Quaresma, com os domingos e o Tríduo Pascal.",d:[
+{t:"Voltar com o coração inteiro",cel:"Quarta-feira de Cinzas",
+aviso:"Dia de jejum e abstinência de carne. Participe da Missa e receba as cinzas. Começa também a Campanha da Fraternidade.",
+tipo:"1ª leitura",ref:"Jl 2,12-18",v:"Rasgai o coração, e não as vestes; e voltai para o Senhor, vosso Deus…",
+exp:"O profeta Joel convoca o povo inteiro, dos idosos às crianças de peito, para voltar a Deus com jejum, choro e oração. Mas avisa: não adianta rasgar a roupa por fora, como se fazia em sinal de luto. É o coração que precisa se abrir. No Evangelho (Mt 6,1-6.16-18), Jesus fala das três práticas da Quaresma: esmola, oração e jejum, feitas em segredo, só para o Pai.",
+med:["A Quaresma não começa com uma lista de proibições. Começa com um convite carinhoso: volta. Deus sabe que nos distraímos, que corremos demais, que deixamos a fé para depois. E Ele não briga: chama de volta.","As cinzas na testa dizem duas verdades. Somos pequenos, feitos do pó. E somos muito amados, porque esse pó recebeu o sopro de Deus. Esses quarenta dias são para lembrar as duas coisas."],
+perg:"Para onde o meu coração andou distraído, e o que eu quero oferecer a Deus nesta Quaresma?",
+des:"Façam em família a “caixinha da Quaresma”: uma caixa de sapato encapada de roxo. Cada um escreve num papel uma renúncia (doce, celular, reclamar) e um gesto de caridade. A caixinha fica no cantinho de oração até a Páscoa.",
+ora:"Senhor, eu volto para Ti com o coração inteiro. Recebe estes quarenta dias e faz deles um caminho de amor até a Páscoa. Amém."},
+
+{t:"Escolher a vida todos os dias",cel:"Quinta-feira depois das Cinzas",
+tipo:"1ª leitura",ref:"Dt 30,15-20",v:"Escolhe, pois, a vida, para que vivas, tu e teus descendentes…",
+exp:"Antes de o povo entrar na Terra Prometida, Moisés coloca duas estradas diante dele: a vida e a felicidade, ou a morte e a infelicidade. Escolher a vida é amar o Senhor, escutar a sua voz e ficar unido a Ele. No Evangelho (Lc 9,22-25), Jesus diz que quem quiser segui-lo deve tomar a sua cruz cada dia.",
+med:["Repare que Moisés fala “tu e teus descendentes”. As nossas escolhas não ficam só em nós: elas passam para os filhos. Uma mãe que reza ensina a rezar sem dizer uma palavra.","A cruz de cada dia não é algo extraordinário. É a paciência na hora da birra, o cansaço oferecido, o sim dito com amor. Pequenas escolhas de vida, repetidas, viram um caminho."],
+perg:"Que pequena escolha diária pode encher a minha casa de mais vida?",
+des:"À mesa, cada um conta uma escolha boa que fez hoje (dividir, ajudar, obedecer, ter paciência). Coloquem uma pedrinha num pote para cada escolha da semana.",
+ora:"Senhor, ajuda-me a escolher a vida em cada pequena decisão de hoje, por mim e pelos meus filhos. Amém."},
+
+{t:"O jejum que agrada a Deus",cel:"Sexta-feira depois das Cinzas",
+aviso:"Sexta-feira da Quaresma: dia de abstinência de carne.",
+tipo:"1ª leitura",ref:"Is 58,1-9a",v:"Repartir o pão com o faminto, acolher em casa os pobres e peregrinos?",
+exp:"O povo jejuava e reclamava que Deus não via. O profeta Isaías responde: de que adianta jejuar e brigar, explorar os outros e fechar o coração? O jejum que Deus quer é soltar as correntes injustas, repartir o pão, vestir quem está nu e não se esconder do próprio irmão. Então a luz brilhará como a aurora.",
+med:["Jejuar não é fazer dieta nem provar que somos fortes. É abrir espaço. Quando deixamos algo de lado, sobra lugar para Deus e para o outro.","O jejum de uma família pode ser muito concreto: comer mais simples nas sextas e doar o que sobrou, desligar a TV para conversar, abrir mão de uma compra para ajudar alguém."],
+perg:"Do que eu posso abrir mão para que outra pessoa receba mais?",
+des:"Façam um jantar simples hoje (sopa, pão, arroz e feijão) e guardem o valor economizado num envelope. No fim da Quaresma, a família decide junta a quem doar.",
+ora:"Senhor, que o meu jejum se transforme em pão para quem tem fome e em luz para a minha casa. Amém."},
+
+{t:"Jesus senta à nossa mesa",cel:"Sábado depois das Cinzas",
+tipo:"Evangelho",ref:"Lc 5,27-32",v:"Eu não vim chamar os justos, mas sim os pecadores para a conversão.",
+exp:"Jesus vê Levi sentado no posto de cobrança de impostos, um trabalho malvisto por todos, e o chama para segui-lo. Levi deixa tudo e o segue. Depois, oferece um grande banquete em casa, com muitos cobradores de impostos. Os fariseus reclamam, e Jesus responde que não são os sadios que precisam de médico, mas os doentes.",
+med:["Jesus não espera que Levi mude de vida para entrar na casa dele. Ele entra primeiro, e é por isso que Levi muda. A conversão começa quando nos deixamos olhar por Jesus.","A mesa é um lugar sagrado na família. É ali que Jesus gosta de estar. Uma refeição com oração, conversa e perdão é uma pequena festa de Levi."],
+perg:"Há alguém que eu deixei de fora da minha mesa ou do meu coração?",
+des:"Na refeição de hoje, coloquem um prato a mais na mesa, “o lugar de Jesus”. Antes de comer, cada um agradece por uma pessoa da família.",
+ora:"Jesus, médico das nossas almas, senta à nossa mesa e cura o que está ferido na nossa família. Amém."},
+
+{t:"No deserto com Jesus",cel:"1º Domingo da Quaresma",
+aviso:"Domingo é dia de preceito: participe da Santa Missa.",
+tipo:"Evangelho",ref:"Mc 1,12-15",v:"O tempo já se completou e o Reino de Deus está próximo. Convertei-vos e crede no Evangelho!",
+exp:"Logo depois do Batismo, o Espírito leva Jesus ao deserto. Lá Ele fica quarenta dias, é tentado por Satanás, vive entre os animais selvagens, e os anjos o servem. Depois volta à Galileia anunciando a Boa Notícia. Na primeira leitura (Gn 9,8-15), Deus faz aliança com Noé e coloca o arco-íris no céu como sinal.",
+med:["Os quarenta dias da Quaresma nascem destes quarenta dias de Jesus. Ele não foi ao deserto por causa dele: foi para estar conosco nos nossos desertos.","O deserto é o lugar onde ficam só as coisas essenciais. Talvez você esteja vivendo um tempo assim, de aridez ou de cansaço. Jesus está aí, e os anjos também."],
+perg:"Qual é o meu “deserto” agora, e como eu posso encontrar Jesus nele?",
+des:"Desenhem juntos um arco-íris, sinal da aliança de Deus, e escrevam embaixo: “Deus nunca desiste de nós”. Colem no cantinho de oração.",
+ora:"Jesus, que venceste as tentações no deserto, fica comigo nos meus desertos e me dá força para escolher o bem. Amém."},
+
+{t:"Jesus no menor dos irmãos",cel:"Segunda-feira da 1ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Lv 19,1-2.11-18",v:"Sede santos, porque eu, o Senhor vosso Deus, sou santo.",
+exp:"Deus pede ao povo que seja santo como Ele é santo. E explica o que isso quer dizer na prática: não roubar, não mentir, não explorar o trabalhador, não zombar do surdo nem colocar tropeço diante do cego, não guardar rancor. E termina: amarás o teu próximo como a ti mesmo. No Evangelho (Mt 25,31-46), Jesus diz que seremos julgados pelo amor aos pequenos.",
+med:["A santidade não é coisa só de padre e freira. Deus a pede a cada um, e o caminho é muito concreto: o jeito de falar, de tratar quem trabalha conosco, de lidar com quem nos ofendeu.","Jesus se esconde nos pequenos: na criança que pede colo, no idoso que repete a mesma história, no vizinho sozinho. Cada gesto feito a eles é feito a Ele."],
+perg:"Quem é o “pequeno” perto de mim que está precisando de atenção?",
+des:"Separem juntos roupas, brinquedos ou alimentos em bom estado para doar. Deixem as crianças escolherem algo delas para dar, explicando que é um presente para Jesus.",
+ora:"Senhor, abre os meus olhos para te reconhecer em quem precisa e dá-me um coração santo como o teu. Amém."},
+
+{t:"Uma palavra que dá fruto",cel:"Terça-feira da 1ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Is 55,10-11",v:"Assim a palavra que sair de minha boca não voltará para mim vazia…",
+exp:"Isaías compara a Palavra de Deus à chuva e à neve que descem do céu, molham a terra e a fazem germinar, dando semente a quem planta e pão a quem come. A Palavra de Deus também sempre produz efeito. No Evangelho (Mt 6,7-15), Jesus ensina o Pai-Nosso e pede que não usemos muitas palavras, porque o Pai sabe do que precisamos.",
+med:["Às vezes rezamos e parece que nada acontece. Mas a Palavra de Deus é como chuva: vai penetrando devagar, sem barulho, até que um dia aparece o broto.","O Pai-Nosso é a oração que o próprio Jesus nos deu. Rezar devagar, pensando em cada frase, já é uma grande oração de Quaresma."],
+perg:"Qual frase do Pai-Nosso eu tenho mais dificuldade de rezar de verdade?",
+des:"Antes de dormir, rezem o Pai-Nosso bem devagar, parando depois de cada frase para alguém explicar o que ela quer dizer (as crianças adoram explicar).",
+ora:"Pai nosso, que a tua Palavra caia como chuva no meu coração e dê fruto na minha família. Amém."},
+
+{t:"Nunca é tarde para recomeçar",cel:"Quarta-feira da 1ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Jn 3,1-10",v:"Vendo Deus as suas obras de conversão e que os ninivitas se afastavam do mau caminho, compadeceu-se e suspendeu o mal, que tinha ameaçado fazer-lhes, e não o fez.",
+exp:"Deus manda Jonas pregar em Nínive, uma cidade enorme e cheia de maldade. Jonas anuncia que, em quarenta dias, Nínive será destruída. Para surpresa dele, o povo inteiro acredita, jejua e se veste de saco, do rei ao mais simples. E Deus, vendo a conversão deles, desiste do castigo. No Evangelho (Lc 11,29-32), Jesus diz que Ele é maior do que Jonas.",
+med:["Ninguém em Nínive achou que era tarde demais. Bastou um anúncio, e a cidade inteira mudou. Deus sempre olha mais para o recomeço do que para o passado.","Em casa também dá para recomeçar: a mãe que gritou pode pedir desculpas, o filho que errou pode ser abraçado. Pedir e dar perdão é o jeito mais bonito de mudar o clima da casa."],
+perg:"O que eu preciso recomeçar hoje, sem me cobrar pelo passado?",
+des:"Brinquem do “recomeço”: cada um pede desculpas por algo da semana e recebe um abraço. Os pais começam, para dar o exemplo.",
+ora:"Senhor de misericórdia, eu recomeço hoje. Olha para a minha conversão e não para os meus erros. Amém."},
+
+{t:"Pedir como filha",cel:"Quinta-feira da 1ª semana da Quaresma",
+tipo:"Evangelho",ref:"Mt 7,7-12",v:"Quanto mais vosso Pai que está nos céus dará coisas boas aos que lhe pedirem!",
+exp:"Jesus ensina a pedir, procurar e bater à porta com confiança. E dá um exemplo de casa: que pai daria uma pedra ao filho que pede pão, ou uma cobra ao que pede peixe? Se nós, que somos imperfeitos, sabemos dar coisas boas aos filhos, quanto mais o Pai do céu. Na primeira leitura, a rainha Ester reza sozinha e com medo, pedindo ajuda a Deus para salvar o seu povo.",
+med:["Ester estava apavorada, mas rezou. A oração não precisa ser bonita: precisa ser verdadeira. Deus escuta a oração de quem não tem mais ninguém a quem recorrer.","Você sabe dar coisas boas aos seus filhos, mesmo cansada. Imagine o quanto Deus quer cuidar de você. Hoje, peça como filha."],
+perg:"Qual pedido eu deixei de fazer por achar que Deus não ia ouvir?",
+des:"Façam o “pote de pedidos”: cada um escreve ou desenha um pedido para Deus e coloca no pote. Na Páscoa, vocês abrem e veem como Deus cuidou.",
+ora:"Pai do céu, eu bato à tua porta com confiança. Dá-me as coisas boas de que a minha família precisa. Amém."},
+
+{t:"Primeiro as pazes",cel:"Sexta-feira da 1ª semana da Quaresma",
+aviso:"Sexta-feira da Quaresma: dia de abstinência de carne.",
+tipo:"Evangelho",ref:"Mt 5,20-26",v:"Vai primeiro reconciliar-te com o teu irmão. Só então vai apresentar a tua oferta.",
+exp:"Jesus vai mais fundo do que a Lei antiga. Não basta não matar: a raiva, os insultos e o desprezo também ferem. E Ele dá um conselho muito prático: se você está para fazer a sua oferta e lembra que alguém tem algo contra você, deixe a oferta e vá fazer as pazes primeiro. Na primeira leitura (Ez 18,21-28), Deus diz que não quer a morte do pecador, mas que ele se converta e viva.",
+med:["Para Jesus, a paz entre irmãos é tão importante que vem antes da própria oração no altar. A casa onde se faz as pazes é uma casa onde Deus mora.","Às vezes o primeiro passo é pequeno: uma mensagem, um “me desculpa”, um café oferecido. Quem dá o primeiro passo não perde, ganha a paz."],
+perg:"Com quem eu preciso fazer as pazes antes da Páscoa?",
+des:"Ensinem às crianças a “regra do abraço”: ninguém vai dormir brigado. Hoje, antes de deitar, cada um faz as pazes com quem brigou durante o dia.",
+ora:"Senhor, dá-me coragem para dar o primeiro passo da reconciliação. Que a minha casa seja uma casa de paz. Amém."},
+
+{t:"Amar como o Pai ama",cel:"Sábado da 1ª semana da Quaresma",
+tipo:"Evangelho",ref:"Mt 5,43-48",v:"Amai os vossos inimigos e rezai por aqueles que vos perseguem!",
+exp:"Jesus lembra que o Pai faz o sol nascer sobre bons e maus e manda chuva para justos e injustos. Amar só quem nos ama é fácil, até quem não conhece Deus faz isso. Os filhos de Deus são chamados a amar como o Pai: sem escolher a quem. Na primeira leitura (Dt 26,16-19), Deus e o povo fazem um compromisso de pertencerem um ao outro.",
+med:["Amar os inimigos parece impossível. Mas Jesus dá um caminho: rezar por eles. Quando rezamos por alguém, o coração vai se desarmando devagar.","Os “inimigos” às vezes estão perto: a pessoa difícil do trabalho, um parente, alguém que falou mal de nós. Rezar por eles é a vingança dos santos."],
+perg:"Por quem eu posso rezar hoje, mesmo sem vontade?",
+des:"Ensine às crianças que, quando alguém é chato com elas na escola, podem rezar uma Ave-Maria por essa criança. Rezem hoje juntos por alguém que magoou vocês.",
+ora:"Pai, que fazes o sol nascer para todos, ensina-me a amar sem escolher a quem. Abençoa quem me feriu. Amém."},
+
+{t:"Escutar o Filho amado",cel:"2º Domingo da Quaresma",
+aviso:"Domingo é dia de preceito: participe da Santa Missa.",
+tipo:"Evangelho",ref:"Mc 9,2-10",v:"Este é o meu Filho amado. Escutai o que ele diz!",
+exp:"Jesus leva Pedro, Tiago e João a um monte alto. Lá, transfigura-se diante deles: as suas roupas ficam brancas e brilhantes. Aparecem Moisés e Elias conversando com Ele. Pedro, assustado, quer fazer três tendas. Então uma nuvem os cobre e o Pai fala: “Este é o meu Filho amado. Escutai o que ele diz!”. Na primeira leitura (Gn 22), Abraão leva Isaac ao monte, e Deus provê o cordeiro.",
+med:["Antes da Paixão, Jesus mostra aos amigos um pouco da sua glória. Ele sabia que viriam dias difíceis e quis deixar uma luz no coração deles. Deus também nos dá “momentos de monte” para sustentar nos vales.","O Pai pede uma única coisa: escutar Jesus. Escutar pede silêncio, e silêncio é algo raro numa casa com crianças. Por isso, cada minutinho de silêncio com Deus vale ouro."],
+perg:"Qual “momento de monte” Deus já me deu, e de que eu preciso lembrar agora?",
+des:"Depois da Missa, façam um “minuto de escuta”: todos em silêncio por um minuto (com cronômetro, as crianças acham divertido). Depois, cada um diz uma palavra que sentiu no coração.",
+ora:"Jesus, Filho amado do Pai, eu quero te escutar. Ilumina com a tua luz os dias difíceis da minha família. Amém."},
+
+{t:"Confirmar os irmãos na fé",cel:"Cátedra de São Pedro, apóstolo (festa)",
+tipo:"Evangelho",ref:"Mt 16,13-19",v:"Tu és o Messias, o Filho do Deus vivo.",
+exp:"Jesus pergunta aos discípulos: “E vós, quem dizeis que eu sou?”. Pedro responde em nome de todos: “Tu és o Messias, o Filho do Deus vivo”. Jesus o chama de feliz, muda o seu nome para Pedro, que quer dizer pedra, e lhe dá as chaves do Reino. Na primeira leitura (1Pd 5,1-4), o próprio Pedro pede aos pastores que cuidem do rebanho com amor e sem autoritarismo.",
+med:["A pergunta de Jesus continua para cada um: “E você, quem diz que eu sou?”. Não basta saber o que os outros dizem. A fé fica forte quando se torna resposta pessoal.","Pedro era frágil, impulsivo e um dia negaria Jesus. Mesmo assim, foi escolhido. Deus não escolhe os perfeitos: Ele aperfeiçoa os escolhidos."],
+perg:"Quem é Jesus para mim, hoje, com as minhas palavras?",
+des:"Pergunte a cada filho: “Quem é Jesus para você?”. Escreva as respostas num papel e guarde na Bíblia da família. Rezem juntos pelo Papa.",
+ora:"Senhor, abençoa o Papa e os nossos pastores. Que a minha família seja firme como pedra na fé da Igreja. Amém."},
+
+{t:"Grande é quem serve",cel:"Terça-feira da 2ª semana da Quaresma",
+tipo:"Evangelho",ref:"Mt 23,1-12",v:"O maior dentre vós deve ser aquele que vos serve.",
+exp:"Jesus critica os mestres da Lei que falam bonito mas não fazem o que ensinam, que colocam fardos pesados nos outros e gostam de ser vistos e chamados de mestres. E ensina outra lógica: quem se exalta será humilhado, e quem se humilha será exaltado. Na primeira leitura (Is 1,10.16-20), Deus diz: ainda que os vossos pecados sejam vermelhos como escarlate, ficarão brancos como a neve.",
+med:["Os filhos aprendem muito mais com o que fazemos do que com o que falamos. Uma mãe que serve com alegria ensina mais sobre Jesus do que muitos sermões.","Servir não é ser menos. Na lógica de Jesus, é o caminho da verdadeira grandeza. Ele mesmo, sendo Deus, se fez servo."],
+perg:"Em que eu tenho exigido dos outros o que eu mesma não vivo?",
+des:"Brinquem do “serviço secreto”: cada um faz uma tarefa da casa que normalmente é de outra pessoa, sem contar. À noite, tentem descobrir quem fez o quê.",
+ora:"Jesus, manso e humilde, ensina-me a servir sem querer aparecer e a viver o que eu ensino aos meus filhos. Amém."},
+
+{t:"Beber do mesmo cálice",cel:"Quarta-feira da 2ª semana da Quaresma",
+tipo:"Evangelho",ref:"Mt 20,17-28",v:"O Filho do Homem não veio para ser servido, mas para servir e dar a sua vida.",
+exp:"Subindo para Jerusalém, Jesus anuncia pela terceira vez a sua Paixão. Logo depois, a mãe de Tiago e João se aproxima e pede os melhores lugares para os filhos no Reino. Jesus pergunta se eles podem beber do seu cálice. Os outros discípulos ficam indignados, e Jesus ensina que entre eles não deve ser como entre os poderosos do mundo. Na primeira leitura (Jr 18,18-20), Jeremias sofre perseguição e reza por quem o persegue.",
+med:["A mãe de Tiago e João queria o melhor para os filhos, como toda mãe. Jesus não a repreende, mas mostra que o “melhor lugar” é perto dele, e perto dele está o serviço e a cruz.","Pedir o melhor para os filhos é bonito. Pedir que eles sejam santos, generosos e próximos de Jesus é ainda mais bonito."],
+perg:"O que eu peço a Deus para os meus filhos: sucesso ou santidade?",
+des:"Hoje, reze por cada filho pedindo uma virtude (paciência, generosidade, coragem...). Conte a ele qual virtude você pediu.",
+ora:"Senhor, eu não peço para os meus filhos os primeiros lugares, mas um lugar perto de Ti. Faz deles pessoas que servem. Amém."},
+
+{t:"Raízes junto às águas",cel:"Quinta-feira da 2ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Jr 17,5-10",v:"Bendito o homem que confia no Senhor, cuja esperança é o Senhor…",
+exp:"Jeremias compara duas pessoas. Quem confia só nas forças humanas é como um arbusto no deserto, que não vê chegar a chuva. Quem confia em Deus é como uma árvore plantada junto às águas: estende as raízes para a correnteza, não teme o calor e continua dando fruto mesmo na seca. No Evangelho (Lc 16,19-31), o rico não enxerga o pobre Lázaro à sua porta.",
+med:["Ninguém enxerga as raízes de uma árvore, mas são elas que a mantêm de pé na tempestade. A oração escondida de cada dia é a raiz da nossa família.","O rico do Evangelho não era mau por ser rico, mas por não ver Lázaro. A Quaresma é tempo de abrir os olhos para quem está à nossa porta."],
+perg:"Onde estão plantadas as minhas raízes: na correria ou em Deus?",
+des:"Plantem juntos uma sementinha num copinho (feijão no algodão funciona bem). Expliquem às crianças: as raízes crescem escondidas, como a nossa fé quando rezamos todo dia.",
+ora:"Senhor, planta as minhas raízes perto de Ti, para que eu não tenha medo da seca e continue dando fruto. Amém."},
+{t:"Deus escreve certo",cel:"Sexta-feira da 2ª semana da Quaresma",
+aviso:"Sexta-feira da Quaresma: dia de abstinência de carne.",
+tipo:"1ª leitura",ref:"Gn 37,3-4.12-13a.17b-28",v:"Aí vem o sonhador! Vamos matá-lo.",
+exp:"José era o filho preferido de Jacó e ganhou uma túnica colorida. Os irmãos ficaram com tanta inveja que não conseguiam falar com ele em paz. Um dia, longe de casa, planejaram matá-lo. Rúben o salvou da morte, mas José acabou vendido como escravo para o Egito. Anos depois, seria ele quem salvaria a família da fome. No Evangelho (Mt 21,33-43.45-46), Jesus conta a parábola dos vinhateiros que matam o filho do dono da vinha.",
+med:["A inveja entre irmãos é tão antiga quanto a Bíblia. Ela começa pequena, num olhar, numa comparação, e pode crescer até destruir. Em casa, vale cuidar disso com carinho desde cedo.","A história de José mostra que Deus não desperdiça nenhuma dor. O que os irmãos fizeram por maldade, Deus transformou em salvação. Jesus, rejeitado e vendido, também se tornou a nossa salvação."],
+perg:"Existe alguma comparação ou ciúme que está ferindo a paz da minha casa?",
+des:"Reúna os filhos e peça que cada um diga uma qualidade de cada irmão (ou primo, ou amigo). Expliquem juntos que em família ninguém precisa competir pelo amor.",
+ora:"Senhor, livra a minha família da inveja e da comparação. Transforma as nossas dores em bênção, como fizeste com José. Amém."},
+
+{t:"O Pai que corre ao nosso encontro",cel:"Sábado da 2ª semana da Quaresma",
+tipo:"Evangelho",ref:"Lc 15,1-3.11-32",v:"Este meu filho estava morto e tornou a viver; estava perdido e foi encontrado.",
+exp:"Um filho pede a herança antes da hora, vai embora e gasta tudo. Passando fome, cuidando de porcos, ele cai em si e decide voltar, pedindo para ser tratado como empregado. Mas o pai o vê de longe, corre, abraça, beija e manda fazer festa. O filho mais velho fica com raiva, e o pai também sai para buscá-lo. Na primeira leitura (Mq 7,14-15.18-20), Deus lança os nossos pecados no fundo do mar.",
+med:["O pai da parábola não fica esperando na porta de braços cruzados. Ele corre. É assim que Deus nos espera no sacramento da Confissão: com festa, não com bronca.","Às vezes somos o filho mais novo, que se afastou. Às vezes o mais velho, que ficou em casa mas com o coração fechado. O Pai sai ao encontro dos dois."],
+perg:"Quanto tempo faz que eu não me confesso, e o que me impede de ir?",
+des:"Procure o horário de confissões da sua paróquia e marque a sua confissão de Quaresma. Conte às crianças a parábola do filho pródigo com as suas palavras.",
+ora:"Pai de misericórdia, eu volto para casa. Obrigada por correres ao meu encontro e me abraçares. Amém."},
+
+{t:"Um coração que é casa de oração",cel:"3º Domingo da Quaresma",
+aviso:"Domingo é dia de preceito: participe da Santa Missa.",
+tipo:"Evangelho",ref:"Jo 2,13-25",v:"Tirai isso daqui! Não façais da casa de meu Pai uma casa de comércio!",
+exp:"Perto da Páscoa, Jesus encontra o Templo de Jerusalém cheio de vendedores de bois, ovelhas e pombas, e de cambistas. Ele faz um chicote de cordas, expulsa todos e derruba as mesas. Quando lhe pedem um sinal, diz que, se o templo for destruído, em três dias Ele o levantará, falando do seu próprio corpo. Na primeira leitura (Ex 20,1-17), Deus entrega os Dez Mandamentos.",
+med:["Jesus não suportava ver a casa do Pai transformada em mercado. O nosso coração também é templo de Deus, e às vezes está cheio de barulho, ansiedade e “negócios” que tiram o lugar dele.","Os mandamentos não são regras soltas. São o jeito de manter a casa do coração arrumada para Deus morar."],
+perg:"O que está ocupando o lugar de Deus no templo do meu coração?",
+des:"Façam juntos uma faxina no cantinho de oração da casa: limpem, coloquem uma flor ou uma vela, a Bíblia aberta e o crucifixo. Se ainda não existe, este é o dia de montar.",
+ora:"Jesus, entra no templo do meu coração e tira tudo o que não é teu. Que a minha casa seja casa de oração. Amém."},
+
+{t:"Deus age nas coisas simples",cel:"Segunda-feira da 3ª semana da Quaresma",
+tipo:"1ª leitura",ref:"2Rs 5,1-15a",v:"Agora estou convencido de que não há outro Deus em toda a terra, senão o que há em Israel!",
+exp:"Naamã, um general importante da Síria, tinha lepra. Uma menina israelita que trabalhava na casa dele contou que um profeta em Israel poderia curá-lo. Eliseu manda dizer que ele se banhe sete vezes no rio Jordão. Naamã fica ofendido: esperava algo grandioso. Mas os servos o convencem, ele obedece e fica curado, com a pele como a de uma criança. No Evangelho (Lc 4,24-30), Jesus lembra essa história.",
+med:["Repare que tudo começou com uma menina, uma empregada estrangeira, que teve a coragem de falar de Deus. As crianças também podem levar outros até Deus.","Naamã queria um milagre espetacular. Deus pediu algo simples. Muitas vezes a resposta de Deus está em coisas pequenas: rezar todo dia, ir à Missa, pedir perdão."],
+perg:"Que coisa simples Deus está me pedindo e eu acho “pequena demais”?",
+des:"Contem às crianças a história da menina que ajudou Naamã. Perguntem: “Como você pode falar de Jesus para um amigo?”. Combinem um gesto simples para esta semana.",
+ora:"Senhor, dá-me a humildade de Naamã para obedecer nas coisas simples e a coragem daquela menina para falar de Ti. Amém."},
+
+{t:"Perdoar sem fazer contas",cel:"Terça-feira da 3ª semana da Quaresma",
+tipo:"Evangelho",ref:"Mt 18,21-35",v:"Não te digo até sete vezes, mas até setenta vezes sete.",
+exp:"Pedro pergunta se precisa perdoar até sete vezes. Jesus responde que é até setenta vezes sete, ou seja, sempre. E conta a parábola de um empregado que teve uma dívida enorme perdoada pelo rei, mas logo depois mandou prender um colega que lhe devia pouco. Na primeira leitura (Dn 3,25.34-43), Azarias, dentro da fornalha, reza com o coração contrito.",
+med:["A dívida que Deus nos perdoou é enorme. Quando lembramos disso, fica mais fácil perdoar as pequenas dívidas dos outros.","Perdoar não é dizer que não doeu nem fingir que nada aconteceu. É decidir não cobrar mais, entregar a dívida a Deus e deixar o coração livre."],
+perg:"Que dívida antiga eu ainda cobro de alguém no meu coração?",
+des:"Cada um da família escreve (ou desenha) num papel algo que o deixou chateado. Rezem juntos um Pai-Nosso, parando em “assim como nós perdoamos”, e rasguem os papéis.",
+ora:"Senhor, Tu me perdoaste uma dívida enorme. Ensina-me a perdoar os outros sem fazer contas. Amém."},
+
+{t:"Os mandamentos ensinados em casa",cel:"Quarta-feira da 3ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Dt 4,1.5-9",v:"Ensina-o a teus filhos e netos.",
+exp:"Moisés pede ao povo que guarde e pratique os mandamentos, porque eles são a sua sabedoria diante dos outros povos. E faz um pedido especial: não esquecer o que viram com os próprios olhos e ensinar tudo aos filhos e aos netos. No Evangelho (Mt 5,17-19), Jesus diz que não veio abolir a Lei, mas levá-la à plenitude.",
+med:["Desde o tempo de Moisés, a fé passa de pais para filhos. A família é a primeira escola de Deus. Ninguém substitui o que uma criança aprende vendo os pais rezarem.","Ensinar os mandamentos não precisa ser uma aula. É contar histórias, explicar o porquê das coisas e, principalmente, viver o que se ensina."],
+perg:"O que da minha fé eu gostaria que os meus netos ainda vivessem?",
+des:"Ensinem os Dez Mandamentos às crianças de um jeito simples (use os dedos das mãos: um mandamento para cada dedo). Escolham juntos um mandamento para viver melhor nesta semana.",
+ora:"Senhor, ajuda-me a ensinar aos meus filhos a tua Palavra com a minha vida, para que eles a ensinem aos filhos deles. Amém."},
+
+{t:"Escutar a voz de Deus",cel:"Quinta-feira da 3ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Jr 7,23-28",v:"Ouvi a minha voz, assim serei o vosso Deus, e vós sereis o meu povo…",
+exp:"Deus lembra ao povo o único pedido que fez desde a saída do Egito: escutar a sua voz e andar no seu caminho. Mas o povo não escutou, seguiu a dureza do próprio coração e virou as costas. No Evangelho (Lc 11,14-23), Jesus expulsa um demônio e alguns dizem que é pelo poder de Belzebu. Ele responde que um reino dividido não se sustenta.",
+med:["Deus não pede coisas complicadas. Pede que a gente escute. O problema é que vivemos cheios de barulho: notificações, preocupações, tarefas. A voz de Deus é suave e precisa de espaço.","Jesus diz que uma casa dividida cai. A casa unida em torno de Deus fica de pé mesmo nas tempestades."],
+perg:"Quanto tempo do meu dia é de silêncio para escutar Deus?",
+des:"Façam “uma hora sem telas” em família: celulares guardados numa caixa, TV desligada. Conversem, brinquem e terminem com uma oração.",
+ora:"Senhor, abre os meus ouvidos para a tua voz e mantém a minha casa unida em Ti. Amém."},
+
+{t:"O primeiro de todos os mandamentos",cel:"Sexta-feira da 3ª semana da Quaresma",
+aviso:"Sexta-feira da Quaresma: dia de abstinência de carne.",
+tipo:"Evangelho",ref:"Mc 12,28b-34",v:"Amarás o teu próximo como a ti mesmo! Não existe outro mandamento maior do que estes.",
+exp:"Um mestre da Lei pergunta a Jesus qual é o primeiro de todos os mandamentos. Jesus responde com dois: amar a Deus com todo o coração, toda a alma, todo o entendimento e toda a força; e amar o próximo como a si mesmo. O mestre concorda, e Jesus lhe diz que ele não está longe do Reino de Deus. Na primeira leitura (Os 14,2-10), Deus promete curar o seu povo e amá-lo de coração.",
+med:["Repare: “como a ti mesmo”. Jesus supõe que a gente também se cuide. Uma mãe esgotada tem dificuldade de amar com paciência. Cuidar de si também faz parte do amor.","Todos os mandamentos cabem em um só: amar. Amar a Deus e amar quem está do nosso lado, começando pela própria casa."],
+perg:"Eu tenho me cuidado como Deus quer que eu cuide de mim?",
+des:"Visitem ou liguem para um avô, avó ou idoso conhecido. Deixem as crianças contarem como foi a semana delas. Amar o próximo começa pelos mais próximos.",
+ora:"Senhor, ensina-me a te amar com todo o coração e a amar o próximo como a mim mesma, inclusive a mim mesma. Amém."},
+
+{t:"A oração humilde",cel:"Sábado da 3ª semana da Quaresma",
+tipo:"Evangelho",ref:"Lc 18,9-14",v:"Meu Deus, tem piedade de mim que sou pecador!",
+exp:"Dois homens sobem ao Templo para rezar. O fariseu, de pé, agradece por não ser como os outros e lista as suas boas obras. O publicano, cobrador de impostos, fica lá atrás, nem levanta os olhos e bate no peito: “Meu Deus, tem piedade de mim que sou pecador!”. Jesus diz que foi este que voltou para casa justificado. Na primeira leitura (Os 6,1-6), Deus diz que quer amor, mais do que sacrifícios.",
+med:["O fariseu não rezou: fez um relatório. O publicano não tinha nada a apresentar, só o coração. E foi esse coração que Deus acolheu.","Na correria, a oração do publicano é perfeita para repetir ao longo do dia: no trânsito, lavando louça, antes de dormir. É curta e cabe em qualquer momento."],
+perg:"Eu rezo para me mostrar a Deus ou para me entregar a Ele?",
+des:"Ensinem às crianças a oração do publicano e combinem de repeti-la juntos três vezes ao longo do dia: de manhã, no almoço e à noite.",
+ora:"Meu Deus, tem piedade de mim, que sou pecadora. Eu não tenho nada a apresentar, só o meu coração. Amém."},
+
+{t:"Amados a ponto de Deus dar o Filho",cel:"4º Domingo da Quaresma (Domingo da Alegria)",
+aviso:"Domingo é dia de preceito: participe da Santa Missa. Hoje a cor é rosa: a Páscoa está perto!",
+tipo:"Evangelho",ref:"Jo 3,14-21",v:"Deus amou tanto o mundo, que deu o seu Filho unigênito, para que não morra todo o que nele crer, mas tenha a vida eterna.",
+exp:"Jesus conversa com Nicodemos, que veio vê-lo de noite. Lembra a serpente de bronze que Moisés levantou no deserto: quem olhava para ela ficava curado. Assim também o Filho do Homem será levantado na cruz, para que quem crer tenha a vida. Deus não enviou o Filho para condenar, mas para salvar. Na segunda leitura (Ef 2,4-10), Paulo diz que Deus é rico em misericórdia.",
+med:["Este é talvez o versículo mais conhecido da Bíblia. Leia devagar, colocando o seu nome no lugar de “o mundo”. Deus amou tanto você.","O domingo da alegria lembra que a Quaresma não é tristeza. É caminho para a alegria. Já dá para ver a luz da Páscoa no horizonte."],
+perg:"Eu vivo como alguém que é amada desse jeito?",
+des:"Preparem um almoço de domingo especial, com uma flor rosa na mesa. Cada um completa a frase: “Eu sei que Deus me ama porque...”.",
+ora:"Pai, obrigada por me amares tanto que deste o teu Filho por mim. Enche a minha casa dessa alegria. Amém."},
+
+{t:"Crer antes de ver",cel:"Segunda-feira da 4ª semana da Quaresma",
+tipo:"Evangelho",ref:"Jo 4,43-54",v:"Podes ir, teu filho está vivo.",
+exp:"Um funcionário do rei, em Cafarnaum, tinha um filho à beira da morte. Ele caminha até Caná e implora a Jesus que desça para curar o menino. Jesus só diz: “Podes ir, teu filho está vivo”. O homem acredita e volta. No caminho, os empregados vêm dizer que o menino está vivo, melhorou exatamente na hora em que Jesus falou. Na primeira leitura (Is 65,17-21), Deus promete criar novos céus e nova terra.",
+med:["Esse pai é o retrato de todos os pais que já rezaram por um filho doente. Ele caminhou quilômetros, implorou e depois voltou para casa só com uma palavra. E a palavra bastou.","Às vezes Deus nos pede para voltar para casa sem ver ainda a resposta. Crer é confiar na palavra dele enquanto caminhamos."],
+perg:"Por quem eu preciso continuar rezando, mesmo sem ver resultado?",
+des:"Façam juntos a “oração da mão sobre a cabeça”: os pais colocam a mão na cabeça de cada filho e rezam por ele em voz alta, pedindo saúde e proteção.",
+ora:"Jesus, eu creio na tua palavra sobre os meus filhos, mesmo antes de ver. Guarda a vida e a saúde deles. Amém."},
+
+{t:"A água que cura",cel:"Terça-feira da 4ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Ez 47,1-9.12",v:"Onde o rio chegar, todos os animais que ali se movem poderão viver.",
+exp:"Ezequiel vê uma água que sai do Templo e vai aumentando até virar um rio que não dá para atravessar. Por onde ela passa, tudo ganha vida: até o mar salgado fica doce, e nas margens crescem árvores que dão fruto todo mês e folhas que servem de remédio. No Evangelho (Jo 5,1-16), Jesus cura um homem que estava doente havia 38 anos à beira da piscina de Betesda.",
+med:["A água que sai do Templo é imagem da graça de Deus, que nos alcança pelo Batismo. Por onde ela passa, a vida renasce, até no que parecia morto.","O homem da piscina esperava havia 38 anos e não tinha ninguém para ajudá-lo. Jesus foi até ele. Às vezes a gente é a pessoa que Jesus manda para alguém que está esperando sozinho."],
+perg:"Que área seca da minha vida precisa ser regada pela graça de Deus?",
+des:"Mostrem às crianças fotos do Batismo delas e contem como foi. Depois, com água benta (ou água comum), cada um faz o sinal da cruz renovando as promessas do Batismo.",
+ora:"Senhor, que o rio da tua graça passe pela minha casa e leve vida a tudo o que está seco. Amém."},
+
+{t:"Deus nunca se esquece",cel:"Quarta-feira da 4ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Is 49,8-15",v:"Acaso pode a mulher esquecer-se do filho pequeno, a ponto de não ter pena do fruto de seu ventre? Se ela se esquecer, eu, porém, não me esquecerei de ti.",
+exp:"O povo, sofrendo no exílio, reclama: “O Senhor me abandonou, o Senhor se esqueceu de mim”. Deus responde com a imagem mais forte que existe: o amor de mãe. Mesmo que uma mãe pudesse esquecer o bebê que amamenta, Deus jamais se esqueceria do seu povo. No Evangelho (Jo 5,17-30), Jesus diz que o Pai trabalha sempre, e Ele também.",
+med:["Quem é mãe entende esse versículo no corpo. É impossível esquecer o filho. E Deus diz que o amor dele é ainda maior.","Nos dias em que você se sentir esquecida, invisível ou cansada demais, guarde esta frase. Deus não esquece você nem por um segundo."],
+perg:"Em que momento eu me senti esquecida por Deus, e o que essa palavra me diz hoje?",
+des:"Hoje começa a Novena a São José, que vai até a véspera da festa dele (aba Orar). Rezem juntos o primeiro dia e escolham uma intenção da família.",
+ora:"Senhor, obrigada porque nunca te esqueces de mim nem dos meus filhos. Guarda-nos na palma da tua mão. Amém."},
+
+{t:"A força da intercessão",cel:"Quinta-feira da 4ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Ex 32,7-14",v:"E o Senhor desistiu do mal que havia ameaçado fazer ao seu povo.",
+exp:"Enquanto Moisés estava no monte com Deus, o povo fez um bezerro de ouro e passou a adorá-lo. Deus diz a Moisés que vai destruir aquele povo. Mas Moisés intercede: lembra as promessas feitas a Abraão, Isaac e Jacó e pede misericórdia. E Deus desiste do castigo. No Evangelho (Jo 5,31-47), Jesus diz que as Escrituras dão testemunho dele.",
+med:["Moisés se colocou entre Deus e o povo. É isso que uma mãe faz quando reza pelos filhos: fica na brecha, pede misericórdia, lembra Deus das suas promessas.","O povo trocou Deus por um bezerro de ouro. Hoje os “bezerros” são outros: dinheiro, aparência, aprovação. Vale olhar com sinceridade o que anda ocupando o lugar de Deus."],
+perg:"Por quem da minha família eu preciso interceder com mais insistência?",
+des:"Escrevam numa folha o nome de cada pessoa da família e de alguém que precisa muito de oração. Deixem a folha no cantinho de oração e rezem por esses nomes até a Páscoa.",
+ora:"Senhor, como Moisés, eu me coloco diante de Ti pela minha família. Lembra-te das tuas promessas e tem misericórdia de nós. Amém."},
+
+{t:"Seguir em paz",cel:"Sexta-feira da 4ª semana da Quaresma",
+aviso:"Sexta-feira da Quaresma: dia de abstinência de carne.",
+tipo:"1ª leitura",ref:"Sb 2,1a.12-22",v:"Armemos ciladas ao justo, porque sua presença nos incomoda…",
+exp:"O livro da Sabedoria mostra o pensamento dos ímpios: o justo os incomoda porque a vida dele é uma acusação silenciosa contra o mal. Eles planejam humilhá-lo e testar se Deus vai mesmo socorrê-lo. A Igreja lê esse texto pensando em Jesus. No Evangelho (Jo 7,1-2.10.25-30), muitos querem prender Jesus, mas ninguém põe as mãos nele, porque ainda não tinha chegado a sua hora.",
+med:["Viver a fé às vezes incomoda. Pode vir um comentário irônico no trabalho, um parente que não entende, um olhar torto. Jesus passou por isso antes de nós.","Jesus caminhava com serenidade, porque sabia que estava nas mãos do Pai. Ninguém tira de nós a paz de quem confia em Deus."],
+perg:"Onde eu tenho tido vergonha ou medo de viver a minha fé?",
+des:"Rezem juntos a Via-Sacra (em casa ou na paróquia). Com as crianças pequenas, escolham 3 ou 4 estações e contem com as suas palavras.",
+ora:"Jesus, que caminhaste em paz nas mãos do Pai, dá-me coragem para viver a fé sem medo. Amém."},
+
+{t:"Uma palavra que toca o coração",cel:"Sábado da 4ª semana da Quaresma",
+tipo:"Evangelho",ref:"Jo 7,40-53",v:"Ninguém jamais falou como este homem.",
+exp:"O povo está dividido sobre Jesus: uns dizem que é o profeta, outros que é o Messias, outros duvidam porque Ele vem da Galileia. Os guardas enviados para prendê-lo voltam de mãos vazias e explicam: “Ninguém jamais falou como este homem”. Nicodemos, com coragem, defende que Jesus seja ouvido antes de ser julgado. Na primeira leitura (Jr 11,18-20), Jeremias se compara a um cordeiro manso levado ao matadouro.",
+med:["Os guardas foram com ordens de prender e voltaram tocados. A Palavra de Jesus tem força para desarmar até quem vem contra Ele.","Nicodemos, que antes vinha escondido à noite, agora fala em público. A fé cresce aos poucos. O importante é continuar caminhando."],
+perg:"Que palavra de Jesus mais me tocou até aqui nesta Quaresma?",
+des:"Leiam juntos o Evangelho de amanhã (Jo 12,20-33). Cada um escolhe uma frase de que gostou e explica por quê.",
+ora:"Jesus, que as tuas palavras toquem o meu coração e o coração de cada pessoa da minha casa. Amém."},
+{t:"O grão de trigo",cel:"5º Domingo da Quaresma",
+aviso:"Domingo é dia de preceito: participe da Santa Missa.",
+tipo:"Evangelho",ref:"Jo 12,20-33",v:"Se o grão de trigo que cai na terra não morre, ele continua só um grão de trigo; mas se morre, então produz muito fruto.",
+exp:"Alguns gregos querem ver Jesus. Ele responde falando da sua hora, que chegou. Compara-se ao grão de trigo, que precisa ser enterrado para dar fruto. Confessa que a sua alma está perturbada, mas não pede para fugir: pede ao Pai que glorifique o seu nome. E uma voz do céu responde. Na primeira leitura (Jr 31,31-34), Deus promete uma nova aliança escrita no coração.",
+med:["Ninguém vê o que acontece com a semente debaixo da terra. Parece perda, mas é começo. Assim é cada renúncia feita por amor na família: o sono perdido, o plano adiado, a paciência oferecida.","Jesus também sentiu a alma perturbada. Ele não finge que a cruz é fácil. Mas escolhe confiar no Pai. Podemos rezar como Ele: “Pai, glorifica o teu nome na minha vida”."],
+perg:"Qual renúncia minha pode ser semente de vida para a minha família?",
+des:"Olhem a sementinha plantada há algumas semanas (ou plantem uma hoje). Expliquem às crianças: a semente “morre” para nascer a plantinha, e Jesus deu a vida para nos dar a vida nova.",
+ora:"Jesus, grão de trigo que deu a vida por nós, ensina-me a transformar as minhas renúncias em sementes de amor. Amém."},
+
+{t:"Nem eu te condeno",cel:"Segunda-feira da 5ª semana da Quaresma",
+tipo:"Evangelho",ref:"Jo 8,1-11",v:"Quem dentre vós não tiver pecado, seja o primeiro a atirar-lhe uma pedra.",
+exp:"Trazem a Jesus uma mulher surpreendida em adultério e perguntam se ela deve ser apedrejada, como mandava a Lei. Jesus se inclina e escreve no chão. Depois diz: “Quem dentre vós não tiver pecado, seja o primeiro a atirar-lhe uma pedra”. Um por um, começando pelos mais velhos, todos vão embora. Jesus diz à mulher: “Eu também não te condeno. Podes ir, e de agora em diante não peques mais”. Na primeira leitura (Dn 13), Deus defende Susana, acusada injustamente.",
+med:["Todos ali tinham pedras nas mãos. Jesus não discute: só convida cada um a olhar para dentro. E as pedras caem.","Às vezes a pedra está na nossa mão (o julgamento dos outros), e às vezes está apontada para nós (a culpa que não larga). Jesus desarma as duas: não condena e dá um recomeço."],
+perg:"Que pedra eu carrego na mão contra alguém, ou contra mim mesma?",
+des:"Cada um pega uma pedrinha do jardim e segura enquanto pensa num julgamento ou numa culpa. Depois, todos colocam as pedras aos pés do crucifixo e rezam juntos um Pai-Nosso.",
+ora:"Jesus, eu solto as pedras das minhas mãos. Obrigada por não me condenares e me dares um novo começo. Amém."},
+
+{t:"Olhar para o alto",cel:"Terça-feira da 5ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Nm 21,4-9",v:"Faze uma serpente abrasadora e coloca-a como sinal sobre uma haste; aquele que for mordido e olhar para ela viverá.",
+exp:"No deserto, o povo perde a paciência e reclama de Deus e de Moisés: da comida, da água, da viagem. Aparecem serpentes venenosas, e muitos morrem. Arrependidos, pedem a Moisés que reze. Deus manda fazer uma serpente de bronze e colocá-la numa haste: quem olhasse para ela ficava curado. No Evangelho (Jo 8,21-30), Jesus diz: “Quando tiverdes elevado o Filho do Homem, então sabereis que eu sou”.",
+med:["A reclamação é um veneno que se espalha devagar numa casa. Quase sempre começa pequena: o cansaço, a comida, o trânsito. A cura começa quando paramos e olhamos para o alto.","Jesus elevado na cruz é o sinal que cura. Olhar para o crucifixo com fé, nem que seja por um minuto, já é oração."],
+perg:"Eu tenho reclamado mais ou agradecido mais nestes dias?",
+des:"Façam um “dia sem reclamar”: quem reclamar troca a reclamação por um agradecimento. À noite, contem quantas vezes conseguiram.",
+ora:"Jesus elevado na cruz, eu olho para Ti. Cura o veneno da reclamação na minha casa e enche-nos de gratidão. Amém."},
+
+{t:"A verdade que liberta",cel:"Quarta-feira da 5ª semana da Quaresma",
+tipo:"Evangelho",ref:"Jo 8,31-42",v:"Conhecereis a verdade, e a verdade vos libertará.",
+exp:"Jesus diz aos judeus que acreditaram nele: se permanecerem na sua palavra, serão seus discípulos de verdade e conhecerão a verdade que liberta. Eles respondem que nunca foram escravos de ninguém. Jesus explica que quem comete pecado é escravo do pecado, e só o Filho pode libertar de verdade. Na primeira leitura (Dn 3), três jovens se recusam a adorar uma estátua de ouro e, lançados na fornalha, são protegidos por Deus.",
+med:["Os três jovens preferiram a fornalha a trair a fé, e Deus andou com eles no meio do fogo. A fidelidade a Deus nos faz livres por dentro, mesmo quando tudo aperta por fora.","Às vezes acreditamos em mentiras sobre nós mesmas: que não somos boas mães, que não damos conta, que Deus se cansou de nós. A verdade de Jesus nos liberta dessas correntes."],
+perg:"Em que mentira sobre mim mesma eu ando acreditando?",
+des:"Contem às crianças a história dos três jovens na fornalha (Daniel 3). Perguntem: “O que é ser corajoso por Jesus na escola?”.",
+ora:"Jesus, Verdade que liberta, quebra as correntes que me prendem e me faz permanecer na tua palavra. Amém."},
+
+{t:"Deus cumpre o que promete",cel:"Quinta-feira da 5ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Gn 17,3-9",v:"Estabelecerei minha aliança entre mim e ti e teus descendentes para sempre…",
+exp:"Abraão se prostra diante de Deus, que faz com ele uma aliança: ele será pai de uma multidão de povos, e por isso seu nome muda de Abrão para Abraão. Deus promete ser o Deus dele e da sua descendência para sempre. No Evangelho (Jo 8,51-59), Jesus diz que existe antes de Abraão, e querem apedrejá-lo.",
+med:["Abraão recebeu uma promessa enorme quando ainda não tinha filhos. Ele esperou anos. Deus cumpriu, no tempo dele.","A aliança de Deus com Abraão incluía os filhos e os netos. A fé de uma família é como uma herança: o que vivemos hoje passa adiante."],
+perg:"Qual promessa de Deus eu estou esperando ver cumprida?",
+des:"Hoje é o último dia da Novena a São José. Amanhã é a festa dele: preparem um cartão ou uma surpresa para o pai, o avô ou o padrinho das crianças.",
+ora:"Senhor, que fazes aliança com as famílias, eu confio nas tuas promessas para mim e para a minha descendência. Amém."},
+
+{t:"José, o homem que confiou",cel:"São José, esposo da Virgem Maria (solenidade)",
+aviso:"Solenidade de São José: dia de festa no meio da Quaresma.",
+tipo:"Evangelho",ref:"Mt 1,16.18-21.24a",v:"José, Filho de Davi, não tenhas medo de receber Maria como tua esposa…",
+exp:"Maria, prometida em casamento a José, fica grávida pelo Espírito Santo. José, homem justo, não quer expô-la e pensa em deixá-la em segredo. Mas um anjo aparece em sonho e diz que não tenha medo: o filho vem do Espírito Santo, e José deve dar a ele o nome de Jesus. Quando acorda, José faz tudo como o anjo mandou. Na primeira leitura (2Sm 7), Deus promete a Davi um descendente cujo reino não terá fim.",
+med:["José não diz nenhuma palavra em todo o Evangelho. Mas faz tudo. Ele é o santo do silêncio, da obediência e do trabalho escondido.","Quantas vezes José não entendeu os planos de Deus? E mesmo assim acolheu Maria e Jesus. A fé dele protegeu a Sagrada Família. Ele pode proteger a sua também."],
+perg:"O que Deus me pede para acolher, mesmo sem entender tudo?",
+des:"Consagrem a casa a São José: reúnam a família diante de uma imagem dele (ou de um desenho), rezem a oração de consagração abaixo e cada um diz o que quer pedir a ele. Rezem pelos pais da família.",
+ora:"São José, guardião da Sagrada Família, eu consagro a vós a minha casa. Protegei o meu marido, os meus filhos e a mim, e guardai-nos como guardastes Jesus e Maria. Amém."},
+
+{t:"Deus reúne o que está disperso",cel:"Sábado da 5ª semana da Quaresma",
+tipo:"1ª leitura",ref:"Ez 37,21-28",v:"Farei com eles uma aliança de paz…",
+exp:"Deus promete reunir o povo espalhado entre as nações e trazê-lo de volta para a sua terra. Promete que não estarão mais divididos e que fará com eles uma aliança de paz eterna. A sua morada estará no meio deles. No Evangelho (Jo 11,45-56), depois da ressurreição de Lázaro, os chefes decidem que Jesus deve morrer, e Caifás diz que é melhor um morrer pelo povo.",
+med:["Caifás falou por cálculo político, mas sem saber disse uma verdade profunda: Jesus morreria para reunir os filhos de Deus dispersos. A cruz é o abraço que junta todos.","Amanhã começa a Semana Santa. É a semana mais importante do ano. Vale organizar a agenda para viver as celebrações com calma."],
+perg:"Como eu quero organizar a minha semana para viver bem a Semana Santa?",
+des:"Façam juntos um planejamento da Semana Santa: anotem os horários da paróquia (Ramos, Quinta, Sexta, Vigília) e preparem os ramos para levar amanhã à procissão.",
+ora:"Senhor, reúne a minha família ao redor da tua cruz e faz conosco uma aliança de paz nesta Semana Santa. Amém."},
+
+{t:"Hosana ao Rei manso",cel:"Domingo de Ramos e da Paixão do Senhor",
+aviso:"Domingo é dia de preceito: participe da Santa Missa com a procissão de Ramos. Começa a Semana Santa.",
+tipo:"Evangelho da procissão",ref:"Mc 11,1-10",v:"Hosana! Bendito o que vem em nome do Senhor!",
+exp:"Jesus manda os discípulos buscarem um jumentinho no qual ninguém tinha montado. Ele entra em Jerusalém montado nele, e o povo estende mantos e ramos pelo caminho, gritando: “Hosana! Bendito o que vem em nome do Senhor!”. Na Missa, lemos a Paixão segundo Marcos (Mc 14,1–15,47): a unção em Betânia, a Ceia, o Getsêmani, a prisão, o julgamento e a morte na cruz.",
+med:["Jesus não entra como um rei poderoso, num cavalo de guerra. Entra num jumentinho, manso e humilde. Ele não vem conquistar pela força: vem conquistar pelo amor.","O mesmo povo que gritou “Hosana” gritaria “Crucifica-o” poucos dias depois. Nesta semana, peça a graça da fidelidade: ficar com Jesus até o fim."],
+perg:"Eu sigo Jesus só nos dias de festa ou também nos dias de cruz?",
+des:"Levem ramos para a Missa. Em casa, coloquem os ramos bentos atrás do crucifixo ou da porta de entrada, como sinal de que Jesus é o Rei da casa.",
+ora:"Hosana, Jesus, Rei manso e humilde! Entra na minha casa e fica comigo nesta Semana Santa até a Páscoa. Amém."},
+
+{t:"Um perfume sem medida",cel:"Segunda-feira Santa",
+tipo:"Evangelho",ref:"Jo 12,1-11",v:"Maria, tomando quase meio litro de perfume de nardo puro e muito caro, ungiu os pés de Jesus e enxugou-os com seus cabelos.",
+exp:"Seis dias antes da Páscoa, Jesus janta em Betânia, na casa de Lázaro, Marta e Maria. Marta serve. Maria derrama um perfume caríssimo nos pés de Jesus e os enxuga com os cabelos, e a casa toda se enche do perfume. Judas reclama do desperdício. Jesus defende Maria: ela fez isso para o dia da sua sepultura. Na primeira leitura (Is 42,1-7), o Servo de Deus não quebra o caniço rachado.",
+med:["Maria não fez contas. Deu o melhor que tinha, sem economizar. O amor verdadeiro tem algo de “exagerado”.","Na mesma casa, Marta serve e Maria adora. As duas coisas cabem na vida de uma mulher de fé: servir e parar aos pés de Jesus."],
+perg:"O que eu posso dar a Jesus nesta semana sem fazer contas?",
+des:"Façam um gesto de carinho “exagerado” por alguém da casa: um bilhete, uma massagem nos pés, um café na cama. Depois conversem sobre como a casa ficou “perfumada”.",
+ora:"Jesus, recebe o meu amor sem medida. Que a minha casa se encha do perfume da tua presença. Amém."},
+
+{t:"Amados mesmo na fraqueza",cel:"Terça-feira Santa",
+tipo:"Evangelho",ref:"Jo 13,21-33.36-38",v:"Darás a tua vida por mim? Em verdade, em verdade te digo: o galo não cantará antes que me tenhas negado três vezes.",
+exp:"Durante a Ceia, Jesus fica perturbado e anuncia que um dos discípulos vai traí-lo. Dá um pedaço de pão a Judas, que sai, e era noite. Depois, Pedro promete dar a vida por Jesus, e Jesus responde que ele vai negá-lo três vezes antes que o galo cante. Na primeira leitura (Is 49,1-6), o Servo diz que Deus o chamou desde o ventre materno.",
+med:["Jesus sabia de tudo: da traição de Judas, da negação de Pedro. E mesmo assim lavou os pés deles e partilhou o pão. O amor dele não depende da nossa perfeição.","Pedro prometeu muito e caiu. Mas depois chorou e voltou. Judas também caiu, mas não voltou. A diferença está em confiar na misericórdia."],
+perg:"Depois de cair, eu volto para Jesus ou me afasto de vergonha?",
+des:"Se ainda não se confessou, este é o momento: procure a confissão antes da Páscoa. Com as crianças, conversem sobre como Pedro foi perdoado.",
+ora:"Jesus, Tu conheces as minhas fraquezas. Quando eu cair, faz-me voltar para Ti como Pedro. Amém."},
+
+{t:"Fiel até o fim",cel:"Quarta-feira Santa",
+tipo:"1ª leitura",ref:"Is 50,4-9a",v:"O Senhor Deus deu-me língua adestrada, para que eu saiba dizer palavras de conforto à pessoa abatida…",
+exp:"O Servo de Deus diz que, a cada manhã, Deus desperta o seu ouvido para escutar como um discípulo. Ele não recua diante dos que o agridem, porque sabe que Deus é o seu auxílio. No Evangelho (Mt 26,14-25), Judas combina com os sumos sacerdotes entregar Jesus por trinta moedas de prata, e os discípulos preparam a Páscoa.",
+med:["Antes de falar, o Servo escuta. Toda manhã, Deus abre o seu ouvido. Por isso as suas palavras consolam quem está abatido.","Judas trocou Jesus por trinta moedas. Vale perguntar com sinceridade: por quais “moedas” eu às vezes troco o tempo com Deus?"],
+perg:"Quem está abatido perto de mim e precisa de uma palavra de conforto?",
+des:"Preparem a casa para o Tríduo Pascal: combinem os horários das celebrações e mandem uma mensagem de carinho para alguém que está passando por um momento difícil.",
+ora:"Senhor, desperta a cada manhã o meu ouvido para te escutar e dá-me palavras que consolem quem está cansado. Amém."},
+
+{t:"Amou-os até o fim",cel:"Quinta-feira Santa · Missa da Ceia do Senhor",
+aviso:"Começa o Tríduo Pascal. À noite, participe da Missa da Ceia do Senhor, com o lava-pés.",
+tipo:"Evangelho",ref:"Jo 13,1-15",v:"Dei-vos o exemplo, para que façais a mesma coisa que eu fiz.",
+exp:"Antes da festa da Páscoa, sabendo que tinha chegado a sua hora, Jesus, que amou os seus até o fim, levanta-se da mesa, tira o manto, pega uma toalha e lava os pés dos discípulos. Pedro não quer deixar, mas Jesus insiste. Depois explica que, se Ele, o Senhor e Mestre, lavou os pés deles, também eles devem lavar os pés uns dos outros. Na segunda leitura (1Cor 11,23-26), Paulo conta a instituição da Eucaristia.",
+med:["Na última noite, Jesus não fez um discurso sobre o amor: lavou pés. Ajoelhou-se como um servo. E nos deixou a Eucaristia, o seu Corpo entregue, para estar sempre conosco.","Na família, lavar os pés tem muitos nomes: cuidar de quem está doente, trocar fralda, servir o jantar, ouvir com paciência. Cada gesto desses é Eucaristia vivida."],
+perg:"Os pés de quem Jesus me pede para lavar hoje?",
+des:"Antes do jantar, façam um lava-pés em família: os pais lavam (ou secam com carinho) os pés ou as mãos de cada filho, e depois quem quiser faz o mesmo. Rezem juntos agradecendo pela Eucaristia.",
+ora:"Jesus, que nos amaste até o fim e te deste na Eucaristia, ensina-me a amar servindo, como Tu. Amém."},
+
+{t:"O amor que vai até a cruz",cel:"Sexta-feira da Paixão do Senhor",
+aviso:"Dia de jejum e abstinência de carne. Participe da Celebração da Paixão, à tarde.",
+tipo:"Paixão",ref:"Jo 18,1–19,42",v:"‘Mulher, este é o teu filho’. Depois disse ao discípulo: ‘Esta é a tua mãe’.",
+exp:"A Igreja lê a Paixão segundo João: a prisão no jardim, as negações de Pedro, o julgamento diante de Pilatos, a coroa de espinhos e a crucificação. Junto à cruz estão Maria, outras mulheres e o discípulo amado. Jesus entrega a sua Mãe ao discípulo e o discípulo à sua Mãe. Depois diz: “Tudo está consumado”, inclina a cabeça e entrega o espírito. Na primeira leitura (Is 52,13–53,12), o Servo carrega as nossas dores.",
+med:["Hoje não há Missa em nenhum lugar do mundo. A Igreja fica em silêncio diante da cruz. É o dia de olhar para Jesus e deixar que o amor dele nos alcance.","Do alto da cruz, Jesus pensou em nós e nos deu a sua Mãe. Maria, de pé junto à cruz, sabe o que é a dor de uma mãe. Ela fica conosco nas nossas dores."],
+perg:"O que eu quero deixar aos pés da cruz de Jesus hoje?",
+des:"Às 15h, a hora em que Jesus morreu, reúnam-se diante do crucifixo para um minuto de silêncio. Cada um pode beijar o crucifixo e agradecer a Jesus por ter dado a vida por nós.",
+ora:"Jesus, eu te adoro e te agradeço. Pela tua cruz, Tu salvaste o mundo e a mim. Maria, Mãe das Dores, fica comigo. Amém."},
+
+{t:"Esperar com Maria",cel:"Sábado Santo · Vigília Pascal",
+aviso:"Durante o dia, silêncio junto ao sepulcro. À noite, participe da Vigília Pascal, a celebração mais bonita do ano.",
+tipo:"Evangelho da Vigília",ref:"Mc 16,1-7",v:"Não vos assusteis! Vós procurais Jesus de Nazaré, que foi crucificado? Ele ressuscitou. Não está aqui.",
+exp:"Passado o sábado, Maria Madalena, Maria, mãe de Tiago, e Salomé compram perfumes para ungir o corpo de Jesus. Bem cedo, no primeiro dia da semana, vão ao túmulo preocupadas: quem vai tirar a pedra? Mas a pedra já está removida. Lá dentro, um jovem vestido de branco anuncia: “Ele ressuscitou! Não está aqui”. Na Vigília, a Igreja percorre toda a história da salvação, da criação ao túmulo vazio.",
+med:["O Sábado Santo é o dia de Maria. Enquanto os discípulos estavam escondidos e com medo, ela guardava a esperança no coração. Ela sabia que Deus não abandona.","As mulheres foram ao túmulo preocupadas com uma pedra grande demais. Quando chegaram, Deus já tinha resolvido. Quantas das nossas preocupações Deus já está resolvendo antes de chegarmos?"],
+perg:"Que “pedra” pesada eu preciso confiar que Deus vai remover?",
+des:"Preparem a casa para a festa da Páscoa: toalha branca, flores, uma vela grande (a “vela pascal” da família) e, se quiserem, ovos coloridos com a frase “Ele está vivo!”.",
+ora:"Maria, Mãe da esperança, espera comigo. Que nesta noite a luz de Cristo ressuscitado ilumine a minha casa. Amém."}
+]};
+
+P.pascoa8={ini:"2027-03-28",resumo:"Oito dias para viver a alegria da Ressurreição, do Domingo de Páscoa ao Domingo da Divina Misericórdia, com o Evangelho de cada dia explicado, uma meditação, um desafio em família e uma oração.",d:[
+{t:"Ele viu e acreditou",cel:"Domingo da Páscoa na Ressurreição do Senhor",
+aviso:"Domingo de Páscoa, dia de preceito: participe da Santa Missa. Cristo ressuscitou, aleluia!",
+tipo:"Evangelho",ref:"Jo 20,1-9",v:"Entrou também o outro discípulo, que tinha chegado primeiro ao túmulo. Ele viu, e acreditou.",
+exp:"No primeiro dia da semana, ainda escuro, Maria Madalena vai ao túmulo e vê a pedra retirada. Corre para avisar Pedro e o discípulo amado. Os dois correm até lá. O discípulo amado chega primeiro, mas espera Pedro entrar. Eles veem as faixas de linho no chão e o pano que cobria a cabeça dobrado num lugar à parte. O discípulo amado viu e acreditou. Na primeira leitura (At 10,34a.37-43), Pedro anuncia: Deus o ressuscitou ao terceiro dia.",
+med:["Na Páscoa, todo mundo corre: Maria Madalena corre, Pedro corre, João corre. A notícia é boa demais para ir devagar. A alegria da Ressurreição dá pressa de anunciar.","João não viu Jesus ainda. Viu só o túmulo vazio e as faixas dobradas. E acreditou. A fé enxerga sinais do amor de Deus onde outros só veem ausência."],
+perg:"Que sinal da vida nova de Jesus eu consigo ver na minha casa hoje?",
+des:"Acendam a “vela pascal” da família no almoço de Páscoa. Antes de comer, cada um diz em voz alta: “Jesus está vivo!” e conta uma coisa pela qual quer agradecer.",
+ora:"Jesus ressuscitado, aleluia! Tu venceste a morte. Enche a minha casa da alegria e da paz da tua Páscoa. Amém."},
+
+{t:"Alegrai-vos!",cel:"Segunda-feira da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Mt 28,8-15",v:"De repente, Jesus foi ao encontro delas, e disse: ‘Alegrai-vos!’",
+exp:"As mulheres saem depressa do túmulo, com medo e muita alegria, correndo para dar a notícia aos discípulos. No caminho, Jesus vai ao encontro delas e diz: “Alegrai-vos!”. Elas se ajoelham e abraçam os seus pés. Jesus as envia para anunciar aos seus irmãos. Enquanto isso, os chefes pagam os soldados para espalharem que o corpo foi roubado. Na primeira leitura (At 2,14.22-33), Pedro anuncia a Ressurreição à multidão.",
+med:["As primeiras pessoas a encontrar Jesus ressuscitado foram mulheres. E foram elas as primeiras enviadas a anunciar. Que honra e que missão!","A oitava da Páscoa é como um domingo de oito dias. A Igreja quer que a gente fique na alegria, sem pressa de voltar ao normal."],
+perg:"A quem Jesus me envia para levar a alegria da Páscoa?",
+des:"Mandem juntos mensagens de Páscoa (um áudio, um desenho, uma foto) para avós, padrinhos e amigos, dizendo: “Jesus está vivo! Feliz Páscoa!”.",
+ora:"Jesus ressuscitado, como as mulheres do Evangelho, eu quero correr para anunciar que estás vivo. Amém."},
+
+{t:"Chamada pelo nome",cel:"Terça-feira da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Jo 20,11-18",v:"Jesus disse: ‘Maria!’ Ela voltou-se e exclamou, em hebraico: ‘Rabuni’ (que quer dizer: Mestre).",
+exp:"Maria Madalena fica chorando junto ao túmulo. Dois anjos perguntam por que chora. Ela se vira e vê Jesus, mas pensa que é o jardineiro. Só quando Ele a chama pelo nome, “Maria!”, ela o reconhece. Jesus a envia aos discípulos, e ela vai anunciar aos discípulos que viu o Senhor. Na primeira leitura (At 2,36-41), três mil pessoas se batizam.",
+med:["Maria Madalena não reconheceu Jesus pela aparência, mas pela voz que dizia o seu nome. Jesus conhece cada um pelo nome.","As lágrimas de Maria não afastaram Jesus. Ele veio justamente até quem chorava. Se você está chorando por algo, Ele está perto."],
+perg:"Eu acredito que Jesus me conhece e me chama pelo nome?",
+des:"Antes de dormir, digam a cada filho, olhando nos olhos e chamando pelo nome: “(Nome), Jesus te ama e te conhece pelo nome”. Contem o significado do nome dele.",
+ora:"Jesus, eu ouço a tua voz chamando o meu nome. Seca as minhas lágrimas e faz de mim mensageira da tua Páscoa. Amém."},
+
+{t:"Jesus caminha conosco",cel:"Quarta-feira da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Lc 24,13-35",v:"Fica conosco, pois já é tarde e a noite vem chegando!",
+exp:"Dois discípulos voltam tristes para Emaús. Jesus se aproxima e caminha com eles, mas eles não o reconhecem. Ele explica as Escrituras pelo caminho. Chegando, eles insistem: “Fica conosco”. À mesa, Jesus toma o pão, abençoa, parte e dá a eles. Então os olhos deles se abrem. Na primeira leitura (At 3,1-10), Pedro cura um homem que pedia esmola na porta do Templo.",
+med:["Jesus caminhou com eles na tristeza sem que eles percebessem. Ele caminha conosco também nos dias em que a fé parece fraca.","Eles reconheceram Jesus ao partir o pão. É na Missa, na Eucaristia, que os nossos olhos se abrem e o coração arde de novo."],
+perg:"Em que caminho triste eu preciso perceber que Jesus está ao meu lado?",
+des:"Façam uma caminhada em família (no bairro, no parque) e terminem com um lanche partilhado. Antes de comer, partam juntos um pão e rezem: “Fica conosco, Senhor”.",
+ora:"Fica conosco, Senhor, porque já é tarde. Caminha com a minha família e abre os nossos olhos para te reconhecer. Amém."},
+
+{t:"A paz esteja convosco",cel:"Quinta-feira da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Lc 24,35-48",v:"Jesus apareceu no meio deles e lhes disse: ‘A paz esteja convosco!’",
+exp:"Os discípulos de Emaús contam aos outros como reconheceram Jesus. Enquanto falam, o próprio Jesus aparece no meio deles e diz: “A paz esteja convosco!”. Eles ficam assustados, pensando ver um fantasma. Jesus mostra as mãos e os pés, come um pedaço de peixe diante deles e abre a mente deles para entenderem as Escrituras. Na primeira leitura (At 3,11-26), Pedro explica a cura do aleijado.",
+med:["A primeira palavra de Jesus ressuscitado aos amigos é paz. Não uma bronca por terem fugido, mas paz. É isso que Ele traz para a nossa casa.","Jesus come peixe com eles: a Ressurreição é real, concreta, presente na vida do dia a dia. Ele está nas nossas refeições, no nosso trabalho, na nossa rotina."],
+perg:"Onde a minha casa mais precisa da paz de Jesus?",
+des:"No jantar, ensinem às crianças a saudação da paz: cada um diz ao outro “A paz esteja com você” e dá um abraço. Façam disso um costume da família na Páscoa.",
+ora:"Jesus ressuscitado, entra na minha casa e diz a cada um de nós: a paz esteja convosco. Amém."},
+
+{t:"É o Senhor!",cel:"Sexta-feira da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Jo 21,1-14",v:"O discípulo a quem Jesus amava disse a Pedro: ‘É o Senhor!’",
+exp:"Pedro e outros discípulos passam a noite pescando no lago de Tiberíades e não pegam nada. De manhã, um homem na praia diz para jogarem a rede do lado direito. A rede fica tão cheia que não conseguem puxar. O discípulo amado reconhece: “É o Senhor!”. Pedro pula na água. Em terra, Jesus já preparou brasas, peixe e pão, e os convida para comer. Na primeira leitura (At 4,1-12), Pedro diz que não há salvação em nenhum outro nome.",
+med:["Depois de uma noite inteira de trabalho sem resultado, Jesus aparece com um conselho simples e um café da manhã pronto. Ele cuida dos nossos cansaços.","O discípulo amado foi o primeiro a reconhecer Jesus. O amor enxerga mais longe. Quem ama Jesus o reconhece nos detalhes do dia."],
+perg:"Em que “noite sem peixe” da minha vida eu preciso ouvir a voz de Jesus?",
+des:"Preparem juntos um café da manhã especial para a família (ou para alguém que trabalhou muito nesta semana), lembrando o café que Jesus preparou na praia.",
+ora:"Senhor, nas minhas noites de cansaço, mostra-me onde lançar a rede. Eu te reconheço: és o Senhor! Amém."},
+
+{t:"Ide pelo mundo inteiro",cel:"Sábado da Oitava da Páscoa",
+tipo:"Evangelho",ref:"Mc 16,9-15",v:"Ide pelo mundo inteiro e anunciai o Evangelho a toda criatura!",
+exp:"Marcos resume as aparições de Jesus ressuscitado: primeiro a Maria Madalena, depois a dois discípulos no caminho, e por fim aos onze, à mesa. Jesus os repreende por não terem acreditado em quem o tinha visto. E, mesmo assim, confia a eles a missão: anunciar o Evangelho a toda criatura. Na primeira leitura (At 4,13-21), Pedro e João dizem: não podemos deixar de falar do que vimos e ouvimos.",
+med:["Os discípulos duvidaram, foram lentos para crer, e mesmo assim Jesus os enviou. Ele não espera que sejamos perfeitos para nos confiar a missão.","O “mundo inteiro” de uma mãe começa em casa: os filhos, o marido, os vizinhos, as amigas do grupo da escola. É ali que anunciamos o Evangelho todos os dias."],
+perg:"Qual é o “mundo inteiro” onde Jesus me envia hoje?",
+des:"Façam juntos um cartão com a frase “Jesus está vivo!” e entreguem a um vizinho, porteiro ou alguém que vocês encontram sempre.",
+ora:"Jesus, eu nem sempre acredito como deveria, mas aqui estou. Envia-me para anunciar a tua Páscoa na minha casa e por onde eu passar. Amém."},
+
+{t:"Jesus, eu confio em vós",cel:"2º Domingo da Páscoa (Domingo da Divina Misericórdia)",
+aviso:"Domingo é dia de preceito: participe da Santa Missa. Hoje termina a Oitava da Páscoa.",
+tipo:"Evangelho",ref:"Jo 20,19-31",v:"Meu Senhor e meu Deus!",
+exp:"Na noite da Páscoa, Jesus aparece aos discípulos trancados por medo, mostra as mãos e o lado, sopra sobre eles o Espírito Santo e lhes dá o poder de perdoar os pecados. Tomé não estava e não acredita. Oito dias depois, Jesus volta e convida Tomé a tocar nas suas feridas. Tomé exclama: “Meu Senhor e meu Deus!”. Jesus chama de felizes os que creem sem ter visto. Na primeira leitura (At 4,32-35), os primeiros cristãos têm um só coração e uma só alma.",
+med:["Jesus volta por causa de Tomé. Ele não desiste de quem duvida. Se alguém da sua família está com a fé fraca, Jesus também vai atrás dessa pessoa.","As feridas de Jesus continuam no corpo ressuscitado. Elas não sumiram: viraram sinal de amor. As nossas feridas, entregues a Ele, também podem virar fonte de misericórdia."],
+perg:"Que dúvida ou ferida eu quero mostrar a Jesus, como Tomé?",
+des:"Rezem juntos o Terço da Misericórdia (ou só a jaculatória “Jesus, eu confio em vós” várias vezes). Se puderem, coloquem uma imagem de Jesus Misericordioso no cantinho de oração.",
+ora:"Meu Senhor e meu Deus! Jesus, eu confio em vós. Derrama a tua misericórdia sobre mim, a minha família e o mundo inteiro. Amém."},
+]};
+
+PLANOS.forEach(function(p){if(p.id==="advento24")p.destaque=false;});
+PLANOS.push(
+{id:"quaresma40",titulo:"Desafio da Quaresma: 40 dias de volta ao coração de Deus",cat:"Quaresma e Páscoa",cor:"lilas",ic:"vela",destaque:true,selo:"Quaresma",ini:P.quaresma40.ini,resumo:P.quaresma40.resumo,d:P.quaresma40.d},
+{id:"pascoa8",titulo:"Oitava da Páscoa: 8 dias de alegria",cat:"Quaresma e Páscoa",cor:"amarelo",ic:"sol",destaque:true,selo:"Páscoa",ini:P.pascoa8.ini,resumo:P.pascoa8.resumo,d:P.pascoa8.d}
+);
+})();
+
 // 30 dias de fé para a tentante: versão completa
 (function(){
 var D=[
@@ -2722,8 +3307,8 @@ intro:"Para pedir a proteção de São José sobre a família, o trabalho, a cas
 o:"São José, pai adotivo de Jesus e esposo de Maria, protetor da Sagrada Família, eu recorro a vós com confiança.\nCuidai da minha casa como cuidastes da casa de Nazaré. Alcançai-me a graça que peço nesta novena (diga a sua intenção).\nSão José, rogai por nós. Amém."}
 ];
 
-// Ensinar meus filhos — histórias, conversas e atividades de dezembro e janeiro
-// mes: 12 = dezembro, 1 = janeiro; quando = sugestão de dia
+// Ensinar meus filhos — histórias, conversas e atividades de dezembro a março
+// mes: 12 = dezembro, 1 = janeiro, 2 = fevereiro, 3 = março; quando = sugestão de dia
 window.FILHOS = [
 {id:"advento",mes:12,quando:"Semana de 29/11",t:"O que é o Advento?",ic:"vela",
 h:"Antes de uma festa de aniversário, a gente arruma a casa, prepara o bolo e fica contando os dias, não é? O Advento é assim: são quatro semanas para preparar a festa do aniversário de Jesus, o Natal!\nA coroa do Advento tem quatro velas. A cada domingo acendemos mais uma, e a luz vai aumentando, porque Jesus, a Luz do mundo, está chegando mais perto. A coroa é redonda como um círculo, sem começo e sem fim, para lembrar que o amor de Deus não acaba nunca.",
@@ -2774,7 +3359,52 @@ o:"São Sebastião, me ajuda a ser corajoso e fiel a Jesus como você foi. Amém
 h:"João Bosco era um padre na Itália que amava muito as crianças e os jovens. Muitos meninos viviam nas ruas, sem família e sem escola. Dom Bosco abriu um lugar onde eles podiam estudar, aprender uma profissão, brincar e rezar.\nEle sabia fazer mágicas, malabarismos e acrobacias para alegrar os meninos e, depois, ensinava sobre Jesus. Ele dizia que ser santo é estar sempre alegre e fazer bem as coisas de cada dia.",
 c:["Por que Dom Bosco brincava com as crianças?","Você acha que dá para ser santo e alegre ao mesmo tempo?"],
 a:"Façam uma tarde de brincadeiras em família e terminem com uma oração de agradecimento pela alegria do dia.",
-o:"São João Bosco, ensina-me a ser alegre e a fazer bem as coisas de cada dia. Amém."}
+o:"São João Bosco, ensina-me a ser alegre e a fazer bem as coisas de cada dia. Amém."},
+{id:"apresentacao",mes:2,quando:"2 de fevereiro",t:"Jesus é apresentado no Templo",ic:"vela",
+h:"Quando Jesus era um bebezinho de quarenta dias, Maria e José o levaram ao Templo de Jerusalém, a casa de Deus, para apresentá-lo e agradecer. Eram pobres, então levaram como oferta dois passarinhos.\nNo Templo vivia um senhor bem velhinho chamado Simeão. Deus tinha prometido a ele que, antes de morrer, ele veria o Salvador. Quando viu o bebê no colo de Maria, Simeão o pegou nos braços, cheio de alegria, e disse: “Agora já posso partir em paz, porque os meus olhos viram a salvação!”. Ele chamou Jesus de luz para todos os povos.\nTambém estava lá Ana, uma senhora de oitenta e quatro anos que rezava no Templo dia e noite. Ela também reconheceu Jesus e começou a contar a todos sobre aquele menino.",
+c:["Por que Simeão ficou tão feliz quando viu Jesus?","Você sabia que, quando você foi batizado, também foi apresentado a Deus na igreja?"],
+a:"Acendam uma vela no jantar e expliquem: Jesus é a luz do mundo. Se tiverem fotos do Batismo das crianças, mostrem e contem como foi o dia em que elas foram apresentadas a Deus.",
+o:"Jesus, luz do mundo, ilumina a minha casa e o meu coração. Eu quero ser todo teu. Amém."},
+{id:"bakhita",mes:2,quando:"8 de fevereiro",t:"Santa Bakhita, a menina que ganhou a liberdade",ic:"estrela",
+h:"Há muito tempo, no Sudão, na África, vivia uma menina alegre que gostava de brincar com a família. Um dia, quando tinha uns nove anos, homens maus a levaram embora e a venderam como escrava. Ela sofreu tanto que até esqueceu o próprio nome. Os homens a chamaram de Bakhita, que quer dizer “sortuda”.\nDepois de muitos anos, Bakhita foi levada para a Itália. Lá, conheceu umas irmãs religiosas que falaram para ela de Jesus. Bakhita descobriu que tinha um Pai no céu que a amava muito e que nunca a tinha abandonado. Ela foi batizada e, com a ajuda das irmãs, conquistou a liberdade.\nBakhita resolveu ficar com as irmãs e virou freira. Ela cuidava da porta do convento e era tão bondosa e sorridente que as crianças a chamavam de “Mãe Morena”. Ela perdoou quem lhe fez mal e dizia que ser filha de Deus era o maior presente da sua vida.",
+c:["Como Bakhita conseguiu continuar bondosa depois de sofrer tanto?","O que quer dizer ser filho ou filha de Deus?"],
+a:"Façam um desenho de Santa Bakhita sorrindo e escrevam embaixo: “Eu sou filho(a) de Deus”. Rezem juntos pelas crianças que não têm liberdade nem família.",
+o:"Santa Bakhita, ensina-me a perdoar e a ser feliz por ser filho(a) de Deus. Cuida das crianças que sofrem. Amém."},
+{id:"quaresma",mes:2,quando:"10 de fevereiro, Quarta-feira de Cinzas",t:"O que é a Quaresma?",ic:"vela",
+h:"Sabia que a festa mais importante dos cristãos não é o Natal? É a Páscoa, o dia em que Jesus ressuscitou! E, como toda festa grande, ela precisa de preparação. Essa preparação se chama Quaresma: são quarenta dias para arrumar o coração.\nA Quaresma começa na Quarta-feira de Cinzas. Nesse dia, o padre faz uma cruzinha de cinzas na nossa testa. As cinzas lembram que somos pequenos, e que precisamos de Deus para tudo. Durante a Quaresma, a igreja fica com a cor roxa, a cor da preparação.\nJesus ensinou três jeitos de preparar o coração: rezar mais (conversar com Deus), fazer jejum (deixar de lado algo de que gostamos, como um doce ou o celular) e fazer caridade (ajudar quem precisa). Quando fazemos essas três coisas com amor, o coração vai ficando prontinho para a alegria da Páscoa.",
+c:["Do que você poderia abrir mão nesta Quaresma, como um presente para Jesus?","Quem a nossa família pode ajudar nestes quarenta dias?"],
+a:"Montem a “caixinha da Quaresma”: encapem uma caixa de sapato com papel roxo. Cada um escreve ou desenha uma renúncia e uma boa ação e coloca dentro. Façam um calendário de 40 quadradinhos para pintar a cada dia até a Páscoa.",
+o:"Jesus, eu quero preparar o meu coração para a tua Páscoa. Ajuda-me a rezar, a dividir e a ser bondoso(a). Amém."},
+{id:"prodigo",mes:2,quando:"27 de fevereiro",t:"O pai que correu para abraçar",ic:"coracao",
+h:"Jesus contou uma história. Um pai tinha dois filhos. Um dia, o mais novo pediu a sua parte da herança e foi embora para bem longe. Lá, gastou todo o dinheiro em festas, até não sobrar nada. Ficou com tanta fome que foi trabalhar cuidando de porcos, e queria até comer a comida deles.\nEntão ele pensou: “Na casa do meu pai, até os empregados têm comida. Vou voltar e pedir desculpas”. E voltou para casa, com vergonha, ensaiando o que ia dizer.\nMas o pai estava esperando por ele todos os dias. Quando o viu de longe, correu, abraçou e beijou o filho. Nem deixou o filho terminar de pedir desculpas: mandou trazer roupa nova, sandálias e um anel, e fez uma grande festa! Jesus contou essa história para mostrar que Deus é assim: quando a gente erra e volta, Ele corre para nos abraçar.",
+c:["Como você acha que o filho se sentiu quando o pai correu para abraçá-lo?","Quando a gente faz algo errado, o que podemos fazer para voltar para Deus?"],
+a:"Brinquem do “abraço do pai”: quando alguém da família pedir desculpas hoje, o outro responde com um abraço bem apertado. Os pais podem contar às crianças sobre a Confissão, o abraço de Deus.",
+o:"Papai do Céu, obrigado(a) porque Tu sempre me esperas e me abraças quando eu volto. Amém."},
+{id:"naama",mes:3,quando:"1º de março",t:"A menina que ajudou um general",ic:"estrela",
+h:"Na Bíblia existe uma menina corajosa, de quem nem sabemos o nome. Ela tinha sido levada para longe da sua terra, Israel, e trabalhava na casa de um general muito importante chamado Naamã.\nNaamã tinha uma doença de pele chamada lepra, que naquele tempo não tinha cura. A menina, mesmo sendo pequena e empregada, teve coragem de falar: “Se o meu senhor fosse ao profeta de Deus que mora em Israel, ele ficaria curado!”.\nNaamã foi. O profeta Eliseu mandou dizer que ele se lavasse sete vezes no rio Jordão. Naamã ficou bravo: esperava algo mais importante! Mas acabou obedecendo, mergulhou sete vezes no rio e saiu com a pele lisinha como a de uma criança. Então ele disse: “Agora sei que o Deus de Israel é o único Deus”. E tudo começou com uma menina que teve coragem de falar de Deus.",
+c:["Por que a menina foi tão importante nessa história?","Você pode falar de Jesus para alguém, mesmo sendo criança?"],
+a:"Na hora do banho, contem a história de Naamã e mergulhem um brinquedo sete vezes na água contando juntos. Conversem sobre um amigo para quem as crianças podem falar de Jesus.",
+o:"Jesus, dá-me coragem para falar de Ti, como aquela menina. Amém."},
+{id:"saojose",mes:3,quando:"19 de março",t:"São José, o pai que cuidou de Jesus",ic:"casa",
+h:"José era carpinteiro em Nazaré. Ele trabalhava com madeira, fazendo mesas, portas e cadeiras. Ia se casar com Maria quando descobriu que ela estava esperando um bebê. Ficou confuso, sem entender. Mas, numa noite, um anjo apareceu num sonho e disse: “José, não tenha medo! Esse bebê vem de Deus. Você vai dar a ele o nome de Jesus”.\nJosé acordou e fez tudo o que o anjo disse. Cuidou de Maria, procurou um lugar para Jesus nascer em Belém, fugiu com a família para o Egito para proteger o Menino e depois voltou para Nazaré.\nJosé ensinou Jesus a trabalhar na carpintaria, a rezar e a ser um homem bom. Na Bíblia, José não fala nenhuma palavra, mas faz tudo com amor. Por isso ele é o padroeiro dos pais e das famílias.",
+c:["O que São José fazia para cuidar de Jesus e de Maria?","Como você pode ajudar o papai (ou quem cuida de você) hoje?"],
+a:"Façam um cartão ou um desenho para o pai, o avô ou o padrinho, agradecendo por cuidar da família. Se der, construam juntos algo simples com madeira, palitos ou peças de montar, lembrando o trabalho de São José.",
+o:"São José, cuida da minha família como cuidaste de Jesus e Maria. Abençoa o meu pai e todos os papais. Amém."},
+{id:"ramos",mes:3,quando:"21 de março, Domingo de Ramos",t:"Hosana! Jesus entra em Jerusalém",ic:"estrela",
+h:"Faltavam poucos dias para a festa da Páscoa, e Jerusalém estava cheia de gente. Jesus pediu aos amigos que buscassem um jumentinho. Ele não escolheu um cavalo grande e bonito, como os reis da época: escolheu um animal simples e manso.\nQuando Jesus entrou na cidade montado no jumentinho, o povo ficou muito feliz! As pessoas estendiam as roupas no chão, como um tapete, e balançavam ramos de árvores, gritando: “Hosana! Bendito o que vem em nome do Senhor!”. Hosana quer dizer “salva-nos!”. As crianças também gritavam e cantavam.\nPor isso, no Domingo de Ramos, levamos ramos para a igreja. Começa a Semana Santa, a semana mais importante do ano, quando lembramos o grande amor de Jesus por nós.",
+c:["Por que Jesus escolheu um jumentinho, e não um cavalo de rei?","Como a gente pode receber Jesus com alegria na nossa casa?"],
+a:"Façam ramos de papel verde (ou peguem galhinhos no jardim) e levem para a Missa. Em casa, encenem a entrada de Jesus em Jerusalém gritando juntos “Hosana!”.",
+o:"Hosana, Jesus! Bendito és Tu, que vens! Eu te recebo com alegria no meu coração. Amém."},
+{id:"semanasanta",mes:3,quando:"25 a 27 de março",t:"Jesus nos amou até o fim",ic:"coracao",
+h:"Na quinta-feira, Jesus jantou com os seus amigos. Antes da comida, fez uma coisa surpreendente: pegou uma bacia com água e uma toalha e lavou os pés de cada um deles, como um servo. Depois, pegou o pão e disse: “Isto é o meu Corpo”. Pegou o cálice e disse: “Isto é o meu Sangue”. Foi a primeira Missa, e é por isso que Jesus está com a gente na Eucaristia até hoje.\nNa sexta-feira, Jesus foi preso por pessoas que não queriam ouvir a mensagem dele. Ele carregou a cruz e morreu nela. Por que Ele aceitou isso? Porque nos amava muito, muito mesmo, e quis dar a vida por nós, para nos salvar e abrir para nós a porta do céu. Maria, a mãe dele, ficou ao lado da cruz o tempo todo.\nNo sábado, tudo ficou em silêncio. Os amigos de Jesus estavam tristes. Mas Maria guardava a esperança no coração. Ela sabia que Deus tinha uma surpresa linda preparada...",
+c:["O que Jesus quis ensinar quando lavou os pés dos amigos?","Como você se sente sabendo que Jesus te ama tanto?"],
+a:"Na quinta-feira, façam um lava-pés em família antes do jantar. Na sexta-feira às 15h, façam um minutinho de silêncio diante do crucifixo e cada um pode dar um beijo nele, dizendo “obrigado, Jesus”.",
+o:"Jesus, obrigado(a) por me amar até o fim. Eu também quero te amar e amar os outros. Amém."},
+{id:"pascoa",mes:3,quando:"28 de março, Páscoa",t:"Jesus está vivo!",ic:"sol",
+h:"No domingo bem cedinho, ainda meio escuro, algumas mulheres que eram amigas de Jesus foram até o túmulo levando perfumes. No caminho, estavam preocupadas: “Quem vai tirar a pedra enorme da entrada?”.\nMas, quando chegaram, a pedra já estava fora do lugar! Lá dentro, um anjo vestido de branco disse: “Não tenham medo! Vocês procuram Jesus? Ele não está aqui. Ele ressuscitou!”. As mulheres correram para contar a todos. Pedro e João também correram até o túmulo e viram que estava vazio.\nDepois, Jesus apareceu aos amigos, comeu com eles e disse: “A paz esteja com vocês!”. Essa é a maior notícia de todas: Jesus venceu a morte e está vivo para sempre! Por isso a Páscoa é a festa mais alegre do ano. Os ovos de Páscoa lembram a vida nova que sai lá de dentro, como Jesus saiu do túmulo.",
+c:["Como as mulheres se sentiram quando o anjo disse que Jesus estava vivo?","Para quem você quer contar hoje que Jesus está vivo?"],
+a:"Façam uma “caça aos ovos” com bilhetinhos dentro de alguns: “Jesus está vivo!”, “A paz esteja com você!”, “Aleluia!”. Acendam uma vela grande na mesa e cantem uma música de Páscoa juntos.",
+o:"Jesus, Tu estás vivo! Aleluia! Obrigado(a) pela alegria da Páscoa. Fica sempre comigo. Amém."}
 ];
 
 // Orações curtinhas para ensinar às crianças
@@ -2864,7 +3494,7 @@ branco:{bg:"var(--lit-branco-c)",bd:"var(--lit-branco)",n:"branco"},
 verde:{bg:"var(--lit-verde-c)",bd:"var(--lit-verde)",n:"verde"},
 vermelho:{bg:"var(--lit-verm-c)",bd:"var(--lit-verm)",n:"vermelho"}
 };
-var TEMPO_CL={advento:"c-lilas",natal:"c-amarelo",comum:"c-azul",quaresma:"c-lilas"};
+var TEMPO_CL={advento:"c-lilas",natal:"c-amarelo",comum:"c-azul",quaresma:"c-lilas",triduo:"c-lilas",pascoa:"c-amarelo"};
 function tempo(s){for(var i=0;i<TEMPOS.length;i++){var t=TEMPOS[i];if(s>=t.ini&&s<=t.fim)return t;}return {id:"comum",nome:"Tempo Comum",sub:"Seguir Jesus no dia a dia",cor:"verde"};}
 function celebra(s){
   if(CAL[s])return CAL[s];
@@ -2968,7 +3598,8 @@ function vTutorial(){
 var DESTAQUES=[
 {id:"advento24",nome:"Desafio do Advento",ini:"2026-11-29",fim:"2026-12-24",aviso:"2026-11-20",quando:"no domingo, 29 de novembro, o primeiro dia do Advento",cor:"roxo",ic:"vela"},
 {id:"anonovo7",nome:"Desafio do Ano Novo",ini:"2027-01-01",fim:"2027-01-07",aviso:"2026-12-25",quando:"em 1º de janeiro",cor:"ouro",ic:"sol"},
-{id:"quaresma40",nome:"Desafio da Quaresma",ini:"2027-02-10",fim:"2027-03-27",aviso:"2027-01-27",quando:"na Quarta-feira de Cinzas, 10 de fevereiro",cor:"roxo",ic:"vela"}
+{id:"quaresma40",nome:"Desafio da Quaresma",ini:"2027-02-10",fim:"2027-03-27",aviso:"2027-01-27",quando:"na Quarta-feira de Cinzas, 10 de fevereiro",cor:"roxo",ic:"vela"},
+{id:"pascoa8",nome:"Oitava da Páscoa",ini:"2027-03-28",fim:"2027-04-04",aviso:"2027-03-28",quando:"no Domingo de Páscoa, 28 de março",cor:"ouro",ic:"sol"}
 ];
 function destaqueAtual(){var s=hoje();for(var i=0;i<DESTAQUES.length;i++){var d=DESTAQUES[i];if(s>=d.aviso&&s<=d.fim){var p=plano(d.id);if(s>=d.ini&&!p)continue;return d;}}return null;}
 function cardDestaque(d){
@@ -3005,7 +3636,9 @@ function cardDestaque(d){
 function linhaTempo(s,t){
   if(t.id==="advento"){var sem=Math.floor(diff("2026-11-29",s)/7)+1;var f=diff(s,"2026-12-25");return "<b>"+sem+"ª semana do Advento</b><span>"+(f===1?"Amanhã é Natal!":"Faltam "+f+" dias para o Natal")+"</span>";}
   if(t.id==="natal"){return "<b>"+(s<="2027-01-01"?"Oitava do Natal":"Deus veio morar entre nós")+"</b><span>"+(s<="2027-01-01"?"Oito dias de festa pelo nascimento de Jesus":"Vivendo a alegria do Natal até o Batismo do Senhor")+"</span>";}
-  if(t.id==="quaresma"){return "<b>"+t.sub+"</b><span>Até a Páscoa, 28 de março</span>";}
+  if(t.id==="quaresma"){var pf=diff(s,"2027-03-28"),qs=Math.floor(diff("2027-02-14",s)/7)+1;return "<b>"+(s<"2027-02-14"?"Começo da Quaresma":s>="2027-03-21"?"Semana Santa":qs+"ª semana da Quaresma")+"</b><span>"+"Faltam "+pf+" dias para a Páscoa"+"</span>";}
+  if(t.id==="triduo"){return "<b>"+(s==="2027-03-25"?"Quinta-feira Santa":s==="2027-03-26"?"Sexta-feira da Paixão":"Sábado Santo")+"</b><span>"+(s==="2027-03-27"?"Hoje à noite, a Vigília Pascal":"Os três dias mais santos do ano")+"</span>";}
+  if(t.id==="pascoa"){return "<b>"+(s<="2027-04-04"?"Oitava da Páscoa":"Cristo ressuscitou, aleluia!")+"</b><span>"+(s<="2027-04-04"?"Oito dias de festa pela Ressurreição de Jesus":"Cinquenta dias de alegria até Pentecostes")+"</span>";}
   if(s<"2026-11-29"){var a=diff(s,"2026-11-29");return "<b>"+(a===1?"Amanhã começa o Advento!":"Faltam "+a+" dias para o Advento")+"</b><span>O Advento começa no domingo, 29 de novembro</span>";}
   if(s<"2027-02-10"&&diff(s,"2027-02-10")<=14){var q=diff(s,"2027-02-10");return "<b>"+(q===1?"Amanhã começa a Quaresma!":"Faltam "+q+" dias para a Quaresma")+"</b><span>Quarta-feira de Cinzas, 10 de fevereiro</span>";}
   return "<b>"+t.sub+"</b><span>Crescer na fé um pouquinho a cada dia</span>";
@@ -3079,17 +3712,17 @@ function vMomento(){
 }
 
 /* ---------- PLANOS ---------- */
-var CATS=["Todos","Advento e Natal","Casamento","Filhos","Maternidade","Lar","Para mim","Nossa Senhora","Ano novo"];
+var CATS=["Todos","Quaresma e Páscoa","Advento e Natal","Casamento","Filhos","Maternidade","Lar","Para mim","Nossa Senhora","Ano novo"];
 function vPlanos(){
   var h=topo()+'<section class="stack"><h1>Planos e desafios</h1><p>Escolha um caminho, faça um dia de cada vez e marque o seu progresso.</p></section>';
   h+='<div class="chips" role="tablist">'+CATS.map(function(c){return '<button class="chip'+(UI.filtro===c?" on":"")+'" data-a="filtro" data-f="'+c+'">'+c+"</button>";}).join("")+"</div>";
   var at=planosAtivos();
-  if(UI.filtro==="Todos"){var dm=hoje()<"2026-12-25"?plano("advento24"):plano("anonovo7");var gm=prog(dm.id);
+  if(UI.filtro==="Todos"){var hj=hoje(),dm=plano(hj<"2026-12-25"?"advento24":hj<"2027-01-27"?"anonovo7":hj<"2027-03-28"?"quaresma40":"pascoa8");var gm=prog(dm.id);
     if(!gm||gm.feitos.length<dm.d.length)h+='<article class="escuro"><div class="row" style="gap:14px"><span class="pic" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none">'+I(dm.ic)+'</span><div style="min-width:0"><div class="eyebrow">Plano do mês</div><h2>'+esc(dm.titulo)+'</h2></div></div><p>'+esc(dm.resumo)+'</p><button class="btn" data-a="plano" data-id="'+dm.id+'">'+(gm?"Continuar":"Conhecer o plano")+"</button></article>";}
   if(at.length&&UI.filtro==="Todos")h+='<section class="stack"><h3>Em andamento</h3>'+at.map(cardAndamento).join("")+"</section>";
   var lista=PLANOS.filter(function(p){return UI.filtro==="Todos"||p.cat===UI.filtro;}).sort(function(a,b){return (b.destaque?1:0)-(a.destaque?1:0);});
   h+='<section class="grade">'+lista.map(function(p){var g=prog(p.id);var n=g?g.feitos.length:0;
-    return '<button class="pcard c-'+p.cor+'" data-a="plano" data-id="'+p.id+'">'+(p.destaque&&!g?'<span class="novo">dezembro</span>':"")+'<span class="pic">'+I(p.ic)+'</span><span class="pdias">'+p.d.length+" dias · "+esc(p.cat)+'</span><span class="ptit">'+esc(p.titulo)+"</span>"+(g?barra(n/p.d.length):"")+"</button>";}).join("")+"</section>";
+    return '<button class="pcard c-'+p.cor+'" data-a="plano" data-id="'+p.id+'">'+(p.destaque&&!g?'<span class="novo">'+esc(p.selo||"novo")+'</span>':"")+'<span class="pic">'+I(p.ic)+'</span><span class="pdias">'+p.d.length+" dias · "+esc(p.cat)+'</span><span class="ptit">'+esc(p.titulo)+"</span>"+(g?barra(n/p.d.length):"")+"</button>";}).join("")+"</section>";
   return h;
 }
 function vPlano(id){
@@ -3266,9 +3899,9 @@ function vFilhos(){
   h+='<div class="estrelas">'+est+'</div><p class="mini">Marque com as crianças. Cada estrelinha é um passo de fé da família.</p></article>';
   var hs=null;FILHOS.forEach(function(f){if(HDATA[f.id]<=s)hs=f;});if(!hs)hs=FILHOS[0];
   h=h.replace('<article class="card c-amarelo"><div class="eyebrow">Rotina','<article class="escuro"><div class="row" style="gap:14px"><span class="pic" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none">'+I(hs.ic)+'</span><div style="min-width:0"><div class="eyebrow">História desta semana</div><h2>'+esc(hs.t)+'</h2></div></div><button class="btn" data-a="historia" data-id="'+hs.id+'">Ler com as crianças</button></article><article class="card c-amarelo"><div class="eyebrow">Rotina');
-  var mes=parse(s).getMonth()+1;var ordem=mes===1||mes===2?[1,12]:[12,1];
+  var mes=parse(s).getMonth()+1;var ordem=[3,2,1,12].filter(function(m){return m!==mes;});if([12,1,2,3].indexOf(mes)>=0)ordem.unshift(mes);var MCL={12:"c-lilas",1:"c-verde",2:"c-azul",3:"c-lilas"};
   ordem.forEach(function(m){var l=FILHOS.filter(function(f){return f.mes===m;});
-    h+='<section class="stack"><h3>Histórias de '+(m===12?"dezembro":"janeiro")+"</h3>"+l.map(function(f){return '<button class="andamento '+(m===12?"c-lilas":"c-verde")+'" data-a="historia" data-id="'+f.id+'"><span class="pic">'+I(f.ic)+'</span><span class="t"><b>'+esc(f.t)+"</b><small>"+esc(f.quando)+"</small></span>"+I("seta")+"</button>";}).join("")+"</section>";});
+    h+='<section class="stack"><h3>Histórias de '+MESES[m-1]+"</h3>"+l.map(function(f){return '<button class="andamento '+MCL[m]+'" data-a="historia" data-id="'+f.id+'"><span class="pic">'+I(f.ic)+'</span><span class="t"><b>'+esc(f.t)+"</b><small>"+esc(f.quando)+"</small></span>"+I("seta")+"</button>";}).join("")+"</section>";});
   h+='<section class="stack"><h3>Orações para ensinar</h3><div class="lista c-amarelo">'+ORACOES_KIDS.map(function(o){return '<details class="item"><summary><b>'+esc(o.t)+"</b>"+I("seta")+"</summary><p>"+esc(o.x)+"</p></details>";}).join("")+"</div></section>";
   return h;
 }
@@ -3284,8 +3917,8 @@ function vHistoria(id){
 
 /* ---------- CALENDÁRIO ---------- */
 var LEG=[["--lit-roxo","Roxo","Advento e Quaresma: tempo de preparar o coração"],["--lit-rosa","Rosa","Domingo da Alegria, quando o Natal (ou a Páscoa) está perto"],["--lit-branco","Branco (dourado)","festas de Jesus, de Nossa Senhora e dos santos, Natal e Páscoa"],["--lit-verde","Verde","Tempo Comum: crescer na fé no dia a dia"],["--lit-verm","Vermelho","santos mártires, que deram a vida por Jesus, e Espírito Santo"]];
-var HDATA={advento:"2026-11-22",nicolau:"2026-12-06",conceicao:"2026-12-08",guadalupe:"2026-12-12",presepio:"2026-12-13",natal:"2026-12-20",reis:"2027-01-03",batismo:"2027-01-10",sebastiao:"2027-01-20",bosco:"2027-01-31"};
-var CAL_MIN="2026-11",CAL_MAX="2027-02";
+var HDATA={advento:"2026-11-22",nicolau:"2026-12-06",conceicao:"2026-12-08",guadalupe:"2026-12-12",presepio:"2026-12-13",natal:"2026-12-20",reis:"2027-01-03",batismo:"2027-01-10",sebastiao:"2027-01-20",bosco:"2027-01-31",apresentacao:"2027-02-01",bakhita:"2027-02-07",quaresma:"2027-02-09",prodigo:"2027-02-21",naama:"2027-02-28",saojose:"2027-03-14",ramos:"2027-03-20",semanasanta:"2027-03-24",pascoa:"2027-03-28"};
+var CAL_MIN="2026-11",CAL_MAX="2027-04";
 function vCal(){
   var s=hoje();if(!UI.calMes){var m=s.slice(0,7);UI.calMes=m<CAL_MIN?CAL_MIN:m>CAL_MAX?CAL_MAX:m;}
   if(!UI.calSel)UI.calSel=s;
@@ -3308,7 +3941,7 @@ function vCal(){
   if(sel&&sel.slice(0,7)===UI.calMes){var c2=CAL[sel];
     if(c2){var cr=COR[c2.cor];h+='<article class="escuro"><div class="eyebrow">'+cap(dataLonga(sel))+"</div><h2>"+esc(c2.t)+'</h2><div class="row" style="flex-wrap:wrap;gap:8px 12px">'+(c2.g?'<span class="tag" style="--tg:'+cr.bg+'">'+esc(c2.g)+"</span>":"")+'<span class="corlit"><i style="background:'+cr.bd+'"></i>cor litúrgica: '+cr.n+"</span></div><p>"+esc(c2.b)+"</p>"+(c2.s?'<p class="santo"><b>Lembramos:</b> '+esc(c2.s)+"</p>":"")+"</article>";}
     else h+='<article class="card"><div class="eyebrow">'+cap(dataLonga(sel))+"</div>"+(CAL_FUTURO[sel]?"<h2>"+esc(CAL_FUTURO[sel])+"</h2>":"")+'<p class="mini">Os detalhes deste dia chegam com a próxima atualização do app.</p></article>';}
-  if(UI.calMes==="2027-02")h+='<article class="card cheio c-lilas"><span class="mao">Em breve</span><p>Fevereiro e a Quaresma 2027 chegam na próxima atualização, com conteúdo novo para cada dia.</p></article>';
+  if(UI.calMes==="2027-04")h+='<article class="card cheio c-lilas"><span class="mao">Em breve</span><p>Abril e o Tempo Pascal chegam na próxima atualização, com conteúdo novo para cada dia.</p></article>';
   h+=leg;
   if(esp.length)h+='<section class="stack"><h3>Datas especiais do mês</h3><div class="datas">'+esp.map(function(k){var c=CAL[k];return '<button data-a="calDia" data-k="'+k+'"><span class="d">'+(+k.slice(8))+"</span><b>"+esc(c?c.t:CAL_FUTURO[k])+"</b></button>";}).join("")+"</div></section>";
   return h;
@@ -3336,8 +3969,8 @@ function vConfig(){
   h+='<article class="card c-verde"><div class="eyebrow">Cópia de segurança</div><p>Seus pedidos, anotações e progresso ficam guardados só neste celular. De vez em quando, salve uma cópia para não perder nada se trocar de aparelho.</p>'+(PREVIA?'':'<button class="btn" data-a="baixarCopia">Salvar cópia no celular</button>')+'<button class="btn sec" data-a="copiarCopia">Copiar cópia (para colar no WhatsApp ou e-mail)</button>';
   h+='<label class="lb" for="restTxt" style="padding-top:6px">Restaurar uma cópia</label><input type="file" id="restArq" accept=".json,.txt,application/json,text/plain" data-in="restArq"><textarea id="restTxt" rows="3" placeholder="...ou cole aqui o texto da cópia"></textarea><button class="btn sec" data-a="restaurar">Restaurar</button></article>';
   h+='<article class="card c-rosa"><div class="eyebrow">Colocar na tela do celular</div><p>Passo a passo bem explicado para iPhone e Android.</p><button class="btn" data-a="tutorial">Ver o passo a passo</button></article>';
-  if(PREVIA)h+='<article class="card cheio c-lilas"><div class="eyebrow">Só na prévia: ver outro dia</div><p class="mini" style="color:var(--tinta)">Para conferir o conteúdo de dezembro e janeiro antes da hora.</p><input type="date" id="dataTeste" min="2026-11-22" max="2027-02-28" value="'+esc(S.dataTeste||"")+'" data-in="dataTeste"><div class="row" style="flex-wrap:wrap"><button class="btn sec peq" data-a="pulaData" data-k="2026-12-08">8/12</button><button class="btn sec peq" data-a="pulaData" data-k="2026-12-13">13/12</button><button class="btn sec peq" data-a="pulaData" data-k="2026-12-25">Natal</button><button class="btn sec peq" data-a="pulaData" data-k="2027-01-03">Epifania</button><button class="btn sec peq" data-a="pulaData" data-k="">Hoje de verdade</button></div></article>';
-  h+='<p class="mini rodape">Meu Ano com Deus 2027 · conteúdo até janeiro de 2027<br>Os próximos meses chegam com as atualizações, no mesmo endereço.</p>';
+  if(PREVIA)h+='<article class="card cheio c-lilas"><div class="eyebrow">Só na prévia: ver outro dia</div><p class="mini" style="color:var(--tinta)">Para conferir o conteúdo de fevereiro e março antes da hora.</p><input type="date" id="dataTeste" min="2026-11-22" max="2027-04-30" value="'+esc(S.dataTeste||"")+'" data-in="dataTeste"><div class="row" style="flex-wrap:wrap"><button class="btn sec peq" data-a="pulaData" data-k="2027-02-01">1/2</button><button class="btn sec peq" data-a="pulaData" data-k="2027-02-10">Cinzas</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-19">São José</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-21">Ramos</button><button class="btn sec peq" data-a="pulaData" data-k="2027-03-28">Páscoa</button><button class="btn sec peq" data-a="pulaData" data-k="">Hoje de verdade</button></div></article>';
+  h+='<p class="mini rodape">Meu Ano com Deus 2027 · conteúdo até março de 2027<br>Os próximos meses chegam com as atualizações, no mesmo endereço.</p>';
   return h;
 }
 
